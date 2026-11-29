@@ -19,7 +19,7 @@ FAQ = [
  ("Do permanent lights come with a remote?","Yes, a remote is included at no extra charge."),
  ("What do permanent lights need for power?","They plug into a regular outdoor outlet at your house. I check where power is available during the free estimate."),
  ("When should I book?","As early as you can. Dates fill up as the holidays get closer, and a free estimate takes only a quick photo or visit."),
- ("How much does it cost?","Professional C9 installation is $7 per linear foot, including installation, January takedown and storage, with a minimum of $700 per home (a typical roofline job starts at about $700). Permanent lights are about $8 to $12 per foot for installation plus about $2.50 to $2.90 per foot for the Govee lights. These are approximate prices. The exact number comes after a free estimate."),
+ ("How much does it cost?","Professional C9 installation is $7 per linear foot, including installation, January takedown and storage, with a minimum order of $400 (a typical whole-roofline home starts at about $700). Permanent lights are about $8 to $12 per foot for installation plus about $2.50 to $2.90 per foot for the Govee lights. These are approximate prices. The exact number comes after a free estimate."),
 ]
 
 BODY = '''
@@ -84,7 +84,7 @@ CALC = '''
   <label class="cc-label" for="cc-ft">Linear feet of roofline: <b id="cc-ftval">150</b> ft</label>
   <input type="range" id="cc-ft" min="50" max="400" step="10" value="150">
   <div class="cc-result" aria-live="polite"><span class="cc-from">Approximate price</span><span class="cc-price" id="cc-price">$1,050</span></div>
-  <p class="cc-note" id="cc-note">$7 per foot, including installation, January takedown and free storage. Minimum $700 per home.</p>
+  <p class="cc-note" id="cc-note">$7 per foot, including installation, January takedown and free storage. Minimum order $400.</p>
   <p class="cc-fine">Approximate prices. The exact number comes after a free estimate.</p>
   <a class="btn-cta" id="cc-sms" href="sms:+16562311836">Text me this quote</a> <a class="btn-ghost-cta" href="/#home">Get a free estimate</a>
 </div>

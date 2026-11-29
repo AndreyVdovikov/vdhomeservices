@@ -160,7 +160,7 @@ nightBtn.addEventListener('click', () => {
   function money(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
   function upd(){
     var f=+ft.value; val.textContent=f; smsUpd(f);
-    if(mode==='pro'){ price.textContent=money(Math.max(700,f*7)); note.textContent='$7 per foot, including installation, January takedown and free storage. Minimum $700 per home.'; }
+    if(mode==='pro'){ price.textContent=money(Math.max(400,f*7)); note.textContent='$7 per foot, including installation, January takedown and free storage. Minimum order $400.'; }
     else { price.textContent=money(f*10.5)+' – '+money(f*14.9); note.textContent='About $8–$12 per foot for installation plus about $2.50–$2.90 per foot for the Govee lights. Remote included.'; }
   }
   var sms=document.getElementById('cc-sms');
