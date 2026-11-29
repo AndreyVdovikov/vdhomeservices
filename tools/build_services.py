@@ -37,9 +37,10 @@ S = [
   title='Christmas Light Installation Wesley Chapel FL – Install, Takedown & Storage',
   desc="Christmas light installation in Wesley Chapel, FL: professional C9 roofline lights, $7 per foot, from $700 per home. Installed, taken down in January and stored. The lights are yours.",
   lead="Professional C9 holiday lighting in any color, cut to fit your home, installed, taken down in January and stored until next season. No tangled wires, no leftover cut ends and no ladder falls for you. Call for a free estimate.",
-  bullets=["Professional C9 roofline lights in any color or color mix you like","Lights cut and measured to fit your roofline and your home","Installation on roofline, eaves, gutters and other areas","No leftover cut pieces, no tangled strands and no climbing a ladder yourself","Take-down in January","Storage until next holiday season, so you do not need to find room in your garage","The lights belong to you, unlike with companies that rent them"],
+  bullets=["Professional C9 roofline lights in any color or color mix you like","Lights cut and measured to fit your roofline and your home","Installation on roofline, eaves, gutters and other areas","No leftover cut pieces, no tangled strands and no climbing a ladder yourself","Take-down in January","Storage until next holiday season, so you do not need to find room in your garage","The lights belong to you, unlike with companies that rent them","4-year guarantee: burned-out bulbs are replaced free","Next year the same lights go back up for $5 per foot"],
   more_tag="How it works", more=("Four steps, <em>no ladder for you</em>",[("📏","Free estimate","Tell me about your home and what you would like lit. The price is $7 per linear foot, from $700 per home, and the estimate is free: call or text (656) 231-1836."),("💡","Cut to fit and installed","Professional C9 lights in the colors you choose, cut to your size and installed neatly with clips made for shingles, gutters, tile and stucco. A typical house takes one to two days, and most are done in one."),("📦","Taken down in January","When the season is over I take everything down, with no tangled strands and nothing left on your roof."),("🏠","Stored for next year","I keep your lights until the next holiday season. They are yours, so next year they are ready to go back up.")]),
-  faq=[("Who owns the lights?","You do. Unlike companies that rent lights and take them back, the lights we install are yours, and we store them for you after take-down."),
+  faq=[("What does the 4-year guarantee cover?","If a bulb burns out within 4 years of installation, I replace it at no charge. The guarantee covers the bulbs on the professional C9 lights I install."),("How much is it to put the lights up again next year?","$5 per linear foot. Your lights are already yours and stored, so you only pay for installation and January takedown, and storage stays free."),
+       ("Who owns the lights?","You do. Unlike companies that rent lights and take them back, the lights we install are yours, and we store them for you after take-down."),
        ("When do you take the lights down and where do they go?","We take them down in January and store them until the next holiday season, ready to be installed again."),
        ("Can I choose the colors?","Yes. Warm white, cool white, multicolor or any color mix that you like. Tell me what you have in mind and we will plan it together."),
        ("How much does Christmas light installation cost?","Professional C9 installation is $7 per linear foot, including takedown in January and storage, and a typical home starts at about $700. The final price depends on your roofline and the areas you want lit. Estimates are free: call or text (656) 231-1836."),
@@ -501,15 +502,31 @@ def page(s):
 '''
     elif s['slug'].startswith('christmas-light-installation'):
         guide = '<section class="sp-sec"><div class="section-wrap"><a class="post-card post-card-s" href="/services/christmas-light-installation/#guide"><div><span class="section-tag">Guide</span><h2>Not sure which lights to choose?</h2><p>Compare store-bought, permanent and professional C9 lights, see real jobs and use the cost calculator.</p><span class="svc-more">Read the complete guide →</span></div></a></div></section>\n'
-    xprice = ''
+    xprice = ''; xrev = ''
     if s['slug'].startswith('christmas-light-installation'):
         calc_href = '#costcalc' if s['slug']=='christmas-light-installation' else '/services/christmas-light-installation/#costcalc'
-        xprice = f'''<section class="sp-sec"><div class="section-wrap"><div class="reveal"><div class="section-tag">Pricing</div><h2 class="section-title">Simple pricing, <em>no surprises</em></h2></div>
+        shield = '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13L32 4z" fill="#1e3a5f"/><path d="M32 9 13 16v14c0 12 8 21 19 25 11-4 19-13 19-25V16L32 9z" fill="none" stroke="#e3b341" stroke-width="2"/><path d="M22 32l7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        xprice = f'''<section class="sp-sec"><div class="section-wrap">
+<div class="xp-guar reveal"><div class="xp-shield">{shield}</div><div><h2>4-year guarantee on every bulb</h2><p>If a bulb burns out in the first 4 years, I replace it at no charge. Fully insured, so your home and your lights are protected.</p></div><div class="xp-badges"><span>100% bulb guarantee</span><span>Fully insured</span><span>4.8 ★ · 48 reviews</span></div></div>
+<div class="reveal" style="margin-top:2.4rem"><div class="section-tag">How it works</div><h2 class="section-title">Installed, taken down, <em>stored until next year</em></h2></div>
+<div class="xp-steps reveal"><div class="xp-step"><b>1</b><h3>We install</h3><p>Lights cut to fit your roofline and clipped on neatly, usually in one day.</p></div><div class="xp-step"><b>2</b><h3>We take down</h3><p>In January everything comes down. Nothing is left on your roof.</p></div><div class="xp-step"><b>3</b><h3>We store</h3><p>Your lights wait for you until next season, so there is nothing to keep in your garage.</p></div></div>
+<div class="reveal" style="margin-top:2.4rem"><div class="section-tag">Pricing</div><h2 class="section-title">Simple pricing, <em>no surprises</em></h2></div>
 <div class="xp-grid reveal">
-<div class="xp-card"><span class="xp-big">$7</span><span class="xp-unit">per linear foot</span><p>Professional C9 lights, installation, January takedown and free storage all included. The lights are yours.</p></div>
-<div class="xp-card"><span class="xp-big">from $700</span><span class="xp-unit">per home, whole roofline</span><p>A typical home with a full roofline and front facade starts at about $700. Bigger or more detailed homes cost more.</p></div>
+<div class="xp-card"><span class="xp-big">$7</span><span class="xp-unit">per linear foot, first season</span><p>Professional C9 lights, installation, January takedown and free storage all included. The lights are yours.</p></div>
+<div class="xp-card"><span class="xp-big">from $700</span><span class="xp-unit">typical home, whole roofline</span><p>A typical home with a full roofline and front facade starts at about $700. Minimum order $400.</p></div>
+<div class="xp-card xp-hi"><span class="xp-big">$5</span><span class="xp-unit">per foot, next year</span><p>Your lights are already yours and in storage, so putting them back up next season costs only $5 per foot.</p></div>
 </div>
 <p class="xp-note reveal"><b>Book early.</b> December dates fill up fast, and a free estimate only takes a quick photo of the house. <a href="{calc_href}">Calculate your price</a> or <a href="sms:{PHONE_TEL}">text a photo to {PHONE_DISPLAY}</a>.</p>
+</div></section>
+'''
+        xrev = '''<section class="sp-sec sp-alt"><div class="section-wrap"><div class="reveal"><div class="section-tag">Reviews</div><h2 class="section-title">48 reviews on Google, Facebook, <em>Yelp and Thumbtack</em></h2></div>
+<div class="xp-rate reveal"><span class="xp-stars">★★★★★</span><b>4.8</b><span>average rating · 26 of the reviews are on Google</span></div>
+<div class="xp-revs">
+<div class="xp-rev reveal"><div class="xp-stars">★★★★★</div><p>Andrew was incredible! Fast response, reasonable priced and fixed everything we needed! We will absolutely use him again!!</p><b>Susan Cline</b><span>Home repairs · Google review</span></div>
+<div class="xp-rev reveal"><div class="xp-stars">★★★★★</div><p>Andrew removed my old cabinets and put in new ones along with a new Formica countertop and sink / faucet. He is polite, honest, and his fees are very reasonable. I highly recommend him.</p><b>Joseph Gabriella</b><span>Cabinets &amp; countertop · Google review</span></div>
+<div class="xp-rev reveal"><div class="xp-stars">★★★★★</div><p>Andrew is great energy and he's fully committed to even finish the toughest jobs! I had a table that was impossible to build and he figured it out even without proper instructions. 100% recommend.</p><b>Alee Malik</b><span>Furniture assembly · Google review</span></div>
+</div>
+<p class="xp-note xp-note-b reveal"><a href="/#reviews">Read all reviews</a> · <a href="https://share.google/M3UsYRjfswcYytOnC" target="_blank" rel="noopener">See them on Google</a></p>
 </div></section>
 '''
     chips = ''.join(f'<span class="area-chip">{esc(a)}</span>' for a in AREAS)
@@ -545,7 +562,7 @@ def page(s):
   </div>
 </section>
 
-{xprice}{art}{guide}{more}{galsec}{estform}<section class="sp-sec{a_why}">
+{xprice}{art}{guide}{more}{galsec}{xrev}{estform}<section class="sp-sec{a_why}">
   <div class="section-wrap">
     <div class="reveal">
       <div class="section-tag">Why Andrew</div>
