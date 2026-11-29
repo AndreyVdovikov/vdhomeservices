@@ -35,7 +35,7 @@ S = [
            ('christmas-lights-c9-warm-white-installed-three-car-garage-home.jpg','Warm white C9 Christmas lights installed along the roofline of a three-car garage home','Finished install on a three-car garage home')],
   video=('/videos/christmas-lights-c9-multicolor-gutter-closeup.mp4','/images/christmas-lights-c9-multicolor-gutter-closeup-poster.jpg','Pink, green and yellow C9 bulbs clipped along a gutter','Multicolor C9 bulbs clipped along a gutter'),
   title='Christmas Light Installation Wesley Chapel FL – Install, Takedown & Storage',
-  desc="Christmas light installation in Wesley Chapel, FL: professional C9 roofline lights, $7 per foot, from $700 per home. Installed, taken down in January and stored. The lights are yours.",
+  desc="Christmas light installation in Tampa Bay and Wesley Chapel, FL: professional C9 roofline lights, $7 per foot, from $700 per home. Installed, taken down in January and stored. The lights are yours.",
   lead="Professional C9 holiday lighting in any color, cut to fit your home, installed, taken down in January and stored until next season. No tangled wires, no leftover cut ends and no ladder falls for you. Call for a free estimate.",
   bullets=["Professional C9 roofline lights in any color or color mix you like","Lights cut and measured to fit your roofline and your home","Installation on roofline, eaves, gutters and other areas","No leftover cut pieces, no tangled strands and no climbing a ladder yourself","Take-down in January","Storage until next holiday season, so you do not need to find room in your garage","The lights belong to you, unlike with companies that rent them","4-year guarantee: burned-out bulbs are replaced free","Next year the same lights go back up for $5 per foot"],
   more_tag="How it works", more=("Four steps, <em>no ladder for you</em>",[("📏","Free estimate","Tell me about your home and what you would like lit. The price is $7 per linear foot, from $700 per home, and the estimate is free: call or text (656) 231-1836."),("💡","Cut to fit and installed","Professional C9 lights in the colors you choose, cut to your size and installed neatly with clips made for shingles, gutters, tile and stucco. A typical house takes one to two days, and most are done in one."),("📦","Taken down in January","When the season is over I take everything down, with no tangled strands and nothing left on your roof."),("🏠","Stored for next year","I keep your lights until the next holiday season. They are yours, so next year they are ready to go back up.")]),
@@ -295,7 +295,7 @@ TD = {
  'picture-hanging': ("Picture & Mirror Hanging Service Wesley Chapel FL", "Picture, mirror and art hanging in Wesley Chapel, FL: gallery walls leveled, heavy mirrors anchored. Free estimate: call or text (656) 231-1836."),
  'furniture-assembly': ("Furniture Assembly Service Wesley Chapel FL – IKEA & More", "Furniture assembly in Wesley Chapel, FL: IKEA, Wayfair, Amazon and Costco beds, dressers and desks built right and anchored. Free estimate: (656) 231-1836."),
  'door-installation': ("Door Installation & Repair Wesley Chapel FL | Local Handyman", "Door installation and repair in Wesley Chapel, FL: French, patio, interior and entry doors hung and adjusted. Free estimate: call or text (656) 231-1836."),
- 'christmas-light-installation': ("Christmas Light Installation Wesley Chapel FL – Install, Takedown & Storage", "Christmas light installation in Wesley Chapel, FL: C9 roofline lights cut to fit, installed, taken down in January and stored. The lights are yours. Free estimate."),
+ 'christmas-light-installation': ("Christmas Light Installation Tampa Bay & Wesley Chapel FL – Install, Takedown & Storage", "Christmas light installation in Tampa Bay, Wesley Chapel, Land O' Lakes and Zephyrhills: C9 roofline lights, $7 per foot, installed, taken down in January and stored. The lights are yours."),
  'christmas-light-installation-land-o-lakes': ("Christmas Light Installation Land O' Lakes FL | Install, Takedown & Storage", "Christmas light installation in Land O' Lakes, FL: C9 lights cut to fit, installed, taken down in January and stored. Free estimate: (656) 231-1836."),
  'tv-shelf-mounting': ("TV Mounting Wesley Chapel FL – Any Size, Over Fireplace, Hidden Wires", "TV mounting in Wesley Chapel, FL: 43 to 98 inch TVs, over fireplaces, lanai walls, hidden wires. Shelves and curtain rods too. Free estimate: (656) 231-1836."),
  'flooring-installation': ("Flooring Installation Wesley Chapel FL – Vinyl Plank & Laminate", "Flooring installation in Wesley Chapel, FL: vinyl plank and laminate floors with baseboards and transitions. Free estimate: (656) 231-1836."),
@@ -537,7 +537,8 @@ def page(s):
   <div class="section-wrap sp-hero-inner">
     <div>
       <div class="sp-crumbs"><a href="/">Home</a> <span>›</span> <a href="/#services">Services</a> <span>›</span> {crumb_parent}{esc(s["short"])}</div>
-      <h1 class="sp-h1">{esc(s["h1"])} in <em>{esc(city)}, FL</em></h1>
+      <h1 class="sp-h1">{esc(s["h1"])} in <em>{"Tampa Bay, FL" if s["slug"]=="christmas-light-installation" else esc(city)+", FL"}</em></h1>
+      {'<p class="sp-towns">Wesley Chapel · Land O&#39; Lakes · Zephyrhills</p>' if s["slug"]=="christmas-light-installation" else ''}
       <p class="sp-lead">{esc(s["lead"])}</p>
       <div class="sp-actions">
         <a class="btn-cta" href="/#home">Get a free estimate</a>
