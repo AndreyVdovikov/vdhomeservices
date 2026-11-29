@@ -533,7 +533,7 @@ def page(s):
     body = f'''<body>
 {nav_html()}
 <main>
-<section class="sp-hero{' sp-hero-xmas' if s['slug'].startswith('christmas-light-installation') else ''}"{" style=\"background-image:linear-gradient(90deg,rgba(6,12,24,.86) 0%,rgba(6,12,24,.55) 45%,rgba(6,12,24,.05) 100%),url('/images/blog/c9-two-story.jpg')\"" if s['slug'].startswith('christmas-light-installation') else ''} >
+<section class="sp-hero{' sp-hero-xmas' if s['slug'].startswith('christmas-light-installation') else ''}"{" style=\"background-image:linear-gradient(90deg,#050a14 0%,#050a14 33%,rgba(5,10,20,.55) 48%,rgba(5,10,20,0) 64%),url('/images/blog/c9-two-story-bright.jpg')\"" if s['slug'].startswith('christmas-light-installation') else ''} >
   <div class="section-wrap sp-hero-inner">
     <div>
       <div class="sp-crumbs"><a href="/">Home</a> <span>›</span> <a href="/#services">Services</a> <span>›</span> {crumb_parent}{esc(s["short"])}</div>
