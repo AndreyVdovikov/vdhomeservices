@@ -955,7 +955,7 @@ a.about-svc{text-decoration:none}a.about-svc:hover{background:var(--blue-mid);co
 .sp-hero-xmas{background-color:#050a14;background-size:auto 104%;background-position:right 62%;background-repeat:no-repeat;min-height:600px;display:flex;align-items:center;padding:130px 0 70px}
 .sp-hero-xmas .sp-hero-inner{grid-template-columns:minmax(0,640px);justify-content:start;width:100%}
 .sp-hero-xmas .sp-hero-icon{display:none}
-@media(max-width:720px){.sp-hero-xmas{min-height:0;padding:100px 0 310px;background-image:linear-gradient(180deg,#050a14 0%,rgba(5,10,20,.82) 42%,rgba(5,10,20,0) 78%),url('/images/blog/c9-two-story-bright.jpg')!important;background-size:100% auto;background-position:center bottom}}
+@media(max-width:720px){.sp-hero-xmas{min-height:0;padding:262px 0 48px;background-image:linear-gradient(180deg,rgba(5,10,20,0) 0,rgba(5,10,20,0) 170px,rgba(5,10,20,.85) 300px,#050a14 370px),url('/images/blog/c9-two-story-bright.jpg')!important;background-size:100% auto;background-position:center 64px;background-repeat:no-repeat}}
 .post .btn-ghost-cta{color:var(--blue-mid);border:2px solid var(--blue-mid);background:transparent}
 .post .btn-cta{display:inline-block;margin:4px 8px 4px 0;background:var(--blue-mid);color:#fff}
 .post-hero{margin:0 0 1.5rem}.post-hero img{width:100%;height:auto;max-height:520px;object-fit:cover;object-position:center 35%;border-radius:18px;display:block}
