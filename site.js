@@ -159,10 +159,12 @@ nightBtn.addEventListener('click', () => {
   var mode='pro';
   function money(n){ return '$'+Math.round(n).toLocaleString('en-US'); }
   function upd(){
-    var f=+ft.value; val.textContent=f;
-    if(mode==='pro'){ price.textContent=money(f*7); note.textContent='About $7 per foot, including installation, January takedown and free storage.'; }
+    var f=+ft.value; val.textContent=f; smsUpd(f);
+    if(mode==='pro'){ price.textContent=money(Math.max(700,f*7)); note.textContent='$7 per foot, including installation, January takedown and free storage. Minimum $700 per home.'; }
     else { price.textContent=money(f*10.5)+' – '+money(f*14.9); note.textContent='About $8–$12 per foot for installation plus about $2.50–$2.90 per foot for the Govee lights. Remote included.'; }
   }
+  var sms=document.getElementById('cc-sms');
+  function smsUpd(f){ if(sms) sms.href='sms:+16562311836?&body='+encodeURIComponent('Hi Andrew, I would like a Christmas lights quote. About '+f+' ft of roofline, '+(mode==='pro'?'professional C9':'permanent lights')+'. My address: '); }
   ft.addEventListener('input',upd);
   root.querySelectorAll('.cc-opt').forEach(function(b){ b.addEventListener('click',function(){
     mode=b.dataset.mode;

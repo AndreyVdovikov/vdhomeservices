@@ -35,14 +35,14 @@ S = [
            ('christmas-lights-c9-warm-white-installed-three-car-garage-home.jpg','Warm white C9 Christmas lights installed along the roofline of a three-car garage home','Finished install on a three-car garage home')],
   video=('/videos/christmas-lights-c9-multicolor-gutter-closeup.mp4','/images/christmas-lights-c9-multicolor-gutter-closeup-poster.jpg','Pink, green and yellow C9 bulbs clipped along a gutter','Multicolor C9 bulbs clipped along a gutter'),
   title='Christmas Light Installation Wesley Chapel FL – Install, Takedown & Storage',
-  desc="Christmas light installation in Wesley Chapel, FL: professional C9 roofline lights in any color, cut to fit, installed, taken down in January and stored. The lights are yours. Free estimate.",
+  desc="Christmas light installation in Wesley Chapel, FL: professional C9 roofline lights, $7 per foot, from $700 per home. Installed, taken down in January and stored. The lights are yours.",
   lead="Professional C9 holiday lighting in any color, cut to fit your home, installed, taken down in January and stored until next season. No tangled wires, no leftover cut ends and no ladder falls for you. Call for a free estimate.",
   bullets=["Professional C9 roofline lights in any color or color mix you like","Lights cut and measured to fit your roofline and your home","Installation on roofline, eaves, gutters and other areas","No leftover cut pieces, no tangled strands and no climbing a ladder yourself","Take-down in January","Storage until next holiday season, so you do not need to find room in your garage","The lights belong to you, unlike with companies that rent them"],
-  more_tag="How it works", more=("Four steps, <em>no ladder for you</em>",[("📏","Free estimate","Tell me about your home and what you would like lit. I give you a clear estimate for free: call or text (656) 231-1836."),("💡","Cut to fit and installed","Professional C9 lights in the colors you choose, cut to your size and installed neatly with clips made for shingles, gutters, tile and stucco. A typical house takes one to two days, and most are done in one."),("📦","Taken down in January","When the season is over I take everything down, with no tangled strands and nothing left on your roof."),("🏠","Stored for next year","I keep your lights until the next holiday season. They are yours, so next year they are ready to go back up.")]),
+  more_tag="How it works", more=("Four steps, <em>no ladder for you</em>",[("📏","Free estimate","Tell me about your home and what you would like lit. The price is $7 per linear foot, from $700 per home, and the estimate is free: call or text (656) 231-1836."),("💡","Cut to fit and installed","Professional C9 lights in the colors you choose, cut to your size and installed neatly with clips made for shingles, gutters, tile and stucco. A typical house takes one to two days, and most are done in one."),("📦","Taken down in January","When the season is over I take everything down, with no tangled strands and nothing left on your roof."),("🏠","Stored for next year","I keep your lights until the next holiday season. They are yours, so next year they are ready to go back up.")]),
   faq=[("Who owns the lights?","You do. Unlike companies that rent lights and take them back, the lights we install are yours, and we store them for you after take-down."),
        ("When do you take the lights down and where do they go?","We take them down in January and store them until the next holiday season, ready to be installed again."),
        ("Can I choose the colors?","Yes. Warm white, cool white, multicolor or any color mix that you like. Tell me what you have in mind and we will plan it together."),
-       ("How do I get an estimate for holiday lighting?","Estimates are free. The price depends on the size of your home and the areas you want lit, so call or text (656) 231-1836 and I will take care of it."),
+       ("How much does Christmas light installation cost?","Professional C9 installation is $7 per linear foot, including takedown in January and storage, and a typical home starts at about $700. The final price depends on your roofline and the areas you want lit. Estimates are free: call or text (656) 231-1836."),
        ("Do you also serve Land O' Lakes?","Yes. See my Christmas light installation page for Land O' Lakes, or call to check your address.")],
   related=['christmas-light-installation-land-o-lakes','fence-repair','painting']),
  dict(slug='christmas-light-installation-land-o-lakes', name="Christmas Light Installation Land O' Lakes", short="Christmas Lights Land O' Lakes", h1='Christmas Light Installation', city="Land O' Lakes", hidden=True, parent='christmas-light-installation', icon='christmas-lights.svg', photo=None,
@@ -501,6 +501,17 @@ def page(s):
 '''
     elif s['slug'].startswith('christmas-light-installation'):
         guide = '<section class="sp-sec"><div class="section-wrap"><a class="post-card post-card-s" href="/services/christmas-light-installation/#guide"><div><span class="section-tag">Guide</span><h2>Not sure which lights to choose?</h2><p>Compare store-bought, permanent and professional C9 lights, see real jobs and use the cost calculator.</p><span class="svc-more">Read the complete guide →</span></div></a></div></section>\n'
+    xprice = ''
+    if s['slug'].startswith('christmas-light-installation'):
+        calc_href = '#costcalc' if s['slug']=='christmas-light-installation' else '/services/christmas-light-installation/#costcalc'
+        xprice = f'''<section class="sp-sec"><div class="section-wrap"><div class="reveal"><div class="section-tag">Pricing</div><h2 class="section-title">Simple pricing, <em>no surprises</em></h2></div>
+<div class="xp-grid reveal">
+<div class="xp-card"><span class="xp-big">$7</span><span class="xp-unit">per linear foot</span><p>Professional C9 lights, installation, January takedown and free storage all included. The lights are yours.</p></div>
+<div class="xp-card"><span class="xp-big">from $700</span><span class="xp-unit">per home, whole roofline</span><p>A typical home with a full roofline and front facade starts at about $700. Bigger or more detailed homes cost more.</p></div>
+</div>
+<p class="xp-note reveal"><b>Book early.</b> December dates fill up fast, and a free estimate only takes a quick photo of the house. <a href="{calc_href}">Calculate your price</a> or <a href="sms:{PHONE_TEL}">text a photo to {PHONE_DISPLAY}</a>.</p>
+</div></section>
+'''
     chips = ''.join(f'<span class="area-chip">{esc(a)}</span>' for a in AREAS)
     body = f'''<body>
 {nav_html()}
@@ -534,7 +545,7 @@ def page(s):
   </div>
 </section>
 
-{art}{guide}{more}{galsec}{estform}<section class="sp-sec{a_why}">
+{xprice}{art}{guide}{more}{galsec}{estform}<section class="sp-sec{a_why}">
   <div class="section-wrap">
     <div class="reveal">
       <div class="section-tag">Why Andrew</div>
