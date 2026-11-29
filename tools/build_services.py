@@ -26,6 +26,14 @@ AREAS_TXT = "Wesley Chapel, Land O' Lakes, Zephyrhills, Dade City, New Tampa, Lu
 
 S = [
  dict(slug='christmas-light-installation', name='Christmas Light Installation', short='Christmas Lights', h1='Christmas Light Installation', icon='christmas-lights.svg', photo=None,
+  gallery_h='Recent Christmas light <em>installs</em>', gallery_r='4/3',
+  gallery=[('christmas-lights-warm-white-roofline-reindeer-night-tampa-bay.jpg','Warm white C9 Christmas lights on the roofline of a stucco home with a wrapped palm tree at night','Warm white roofline and a wrapped palm'),
+           ('christmas-lights-multicolor-c9-garage-roofline-tampa-bay.jpg','Multicolor C9 Christmas lights along a shingle roofline above a garage','Multicolor C9 lights on a garage roofline'),
+           ('christmas-lights-multicolor-c9-two-story-home-tampa-bay.jpg','Two-story home with multicolor C9 Christmas lights on the roofline and down the corners','Two-story home, roofline and corners'),
+           ('christmas-lights-roofline-gable-wreath-dark-shingles-tampa-bay.jpg','Christmas lights on the roofline and gable of a stucco home with a wreath','Roofline and gable with a wreath'),
+           ('christmas-lights-c9-white-bulbs-gable-roofline-closeup.jpg','Close-up of white C9 Christmas bulbs clipped along a gable roofline','Close-up: C9 bulbs along the gable'),
+           ('christmas-lights-c9-warm-white-installed-three-car-garage-home.jpg','Warm white C9 Christmas lights installed along the roofline of a three-car garage home','Finished install on a three-car garage home')],
+  video=('/videos/christmas-lights-c9-multicolor-gutter-closeup.mp4','/images/christmas-lights-c9-multicolor-gutter-closeup-poster.jpg','Pink, green and yellow C9 bulbs clipped along a gutter','Multicolor C9 bulbs clipped along a gutter'),
   title='Christmas Light Installation Wesley Chapel FL – Install, Takedown & Storage',
   desc="Christmas light installation in Wesley Chapel, FL: professional C9 roofline lights in any color, cut to fit, installed, taken down in January and stored. The lights are yours. Free estimate.",
   lead="Professional C9 holiday lighting in any color, cut to fit your home, installed, taken down in January and stored until next season. No tangled wires, no leftover cut ends and no ladder falls for you. Call for a free estimate.",
@@ -471,8 +479,12 @@ def page(s):
         a_why, a_area, a_rel = '', ' sp-alt', ''
     galsec = ''
     if s.get('gallery'):
-        items = ''.join(f'<figure class="sp-gal-item reveal"><img src="/images/{f}" alt="{esc(a)}" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for f,a,c in s['gallery'])
-        galsec = f'<section class="sp-sec"><div class="section-wrap"><div class="reveal"><div class="section-tag">Real jobs</div><h2 class="section-title">{s.get("gallery_h","Recent TV &amp; <em>media walls</em>")}</h2></div><div class="sp-gal" style="--r:{s.get("gallery_r","3/4")}">{items}</div></div></section>'
+        items = ''.join(f'<figure class="sp-gal-item reveal"><img src="/images/{f}" alt="{esc(a)}" width="1200" height="900" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for f,a,c in s['gallery'])
+        vid = ''
+        if s.get('video'):
+            vu, vp, va, vc = s['video']
+            vid = f'<figure class="sp-vid reveal"><video src="{vu}" poster="{vp}" muted loop playsinline controls preload="none" aria-label="{esc(va)}"></video><figcaption>{esc(vc)}</figcaption></figure>'
+        galsec = f'<section class="sp-sec"><div class="section-wrap"><div class="reveal"><div class="section-tag">Real jobs</div><h2 class="section-title">{s.get("gallery_h","Recent TV &amp; <em>media walls</em>")}</h2></div><div class="sp-gal" style="--r:{s.get("gallery_r","3/4")}">{items}</div>{vid}</div></section>'
         if s.get('more'): a_why, a_area, a_rel = ' sp-alt', '', ' sp-alt'
     areas_l = ', '.join(f'<a href="/locations/{l["slug"]}/">{esc(l["name"])}</a>' for l in LOCS)
     art = MD.ARTICLE.replace('{areas}', areas_l) if s.get('article') else ''
