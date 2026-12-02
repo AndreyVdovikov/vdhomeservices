@@ -99,10 +99,23 @@ LOCS = [
   faq=[("Do you install Christmas lights in Odessa?","Yes. I install C9 lights, take them down in January and store them until next season. The lights are yours."),
        ("Can you repair a fence or deck in Odessa?","Yes. I check the posts, boards and structure and tell you honestly whether repair or replacement makes sense. Send a photo for a free estimate.")],
   near=['lutz','land-o-lakes','new-tampa']),
+  dict(slug='st-petersburg', name='St. Petersburg', city='St. Petersburg', group='Pinellas County',
+    intro='Handyman in St. Petersburg, FL: TV mounting, painting, repairs, shelves, hurricane shutters and Christmas lights, with a free estimate.',
+    local='St. Petersburg has many older bungalows and block homes as well as newer condos and townhomes, so the requests are varied: painting and drywall patches in older houses, TV mounting, shelves and curtain rods in condos, and hurricane shutters before storm season. I plan St. Pete jobs as a scheduled visit with a time window, and I confirm the estimate from your photos before I come.',
+    focus=['tv-shelf-mounting','painting','drywall-repair','hurricane-shutters','window-screen-repair','christmas-light-installation'],
+    faq=[('Do you serve St. Petersburg, FL?','Yes. St. Petersburg is within my service area. Call or text (656) 231-1836 with your address and I will confirm the schedule.'),('Can I send photos for an estimate?','Yes. The request form on my website has a photo upload, or you can text photos to (656) 231-1836.')],
+    near=['clearwater','tampa','carrollwood']),
+  dict(slug='clearwater', name='Clearwater', city='Clearwater', group='Pinellas County',
+    intro='Handyman in Clearwater, FL: mounting, painting, repairs, window and door screens, hurricane shutters and Christmas lights, with a free estimate.',
+    local='Clearwater homeowners often ask for TV mounting, shelves, painting, screen repair for lanais and windows, and hurricane shutters. Many homes are close to the water, so humidity and storms shape the work: rotted trim, loose screens and shutters that need to be ready before the season. I schedule Clearwater as a planned visit and give you a clear estimate from photos first.',
+    focus=['tv-shelf-mounting','painting','window-screen-repair','hurricane-shutters','drywall-repair','christmas-light-installation'],
+    faq=[('Do you travel to Clearwater from Wesley Chapel?','Yes. Clearwater is within my service area. Call or text (656) 231-1836 to confirm your address and schedule.'),('Do you do Christmas lights in Clearwater?','Yes. See my Christmas light installation page. The lights are yours, and I take them down and store them in January.')],
+    near=['st-petersburg','tampa','carrollwood']),
 ]
 
 
 # Extra content for the pages that already get search impressions
+BRANDON_PHOTOS = [("tv-mounted-drywall-wall-above-wood-media-console-wesley-chapel.jpg","TV mounted on a drywall wall above a wood media console","A mounted TV, recent work nearby in Wesley Chapel"),("white-kitchen-cabinets-granite-counters-island-wesley-chapel.jpg","White kitchen cabinets with granite counters and an island","A kitchen with painted cabinets, recent work nearby in Wesley Chapel"),("new-wood-fence-straight-pickets-backyard-wesley-chapel.jpg","New wood fence with straight pickets in a backyard","A new wood fence, recent work nearby in Wesley Chapel")]
 EXTRA = {
  'land-o-lakes': dict(
   more=["Land O' Lakes sits right next to Wesley Chapel, so it is one of the easiest areas for me to reach. Homes here range from established neighborhoods, where wood rot, tired paint and soft fence boards are the usual requests, to newer communities, where people want a TV mounted, shelves hung and a media or accent wall built. Many properties have a fenced yard, a lanai or a porch, so fence, deck and porch repairs come up often.",
@@ -125,4 +138,14 @@ EXTRA = {
         ("Do you do Christmas lights in Brandon?","Yes. See my Christmas light installation page. The lights are yours, and I take them down and store them in January.")],
   guides=['how-to-find-a-handyman-wesley-chapel','paint-or-replace-kitchen-cabinets','how-to-mount-a-tv-height-wall-types'],
   photos=[('tv-mounted-drywall-wall-above-wood-media-console-wesley-chapel.jpg','TV mounted on a drywall wall above a wood media console','A mounted TV, recent work nearby in Wesley Chapel'),('white-kitchen-cabinets-granite-counters-island-wesley-chapel.jpg','White kitchen cabinets with granite counters and an island','A kitchen with painted cabinets, recent work nearby in Wesley Chapel'),('new-wood-fence-straight-pickets-backyard-wesley-chapel.jpg','New wood fence with straight pickets in a backyard','A new wood fence, recent work nearby in Wesley Chapel')]),
+  'st-petersburg': dict(
+    more=['St. Petersburg mixes older bungalows and block homes with newer condos and townhomes, so the work is varied. In older houses I do painting, drywall patches, door and trim repairs and screen repair. In condos and newer homes people ask for TV mounting, shelves, curtain rods and accent walls. Before the storm season many owners also book hurricane shutters.','St. Pete is farther from my base in Wesley Chapel, so I schedule it as a planned visit with a time window rather than a quick drop-in. Photos of the job help me give you an accurate estimate and tell you in advance what to expect.'],
+    faq2=[('What jobs do you usually do in St. Petersburg?','A mix of repairs and installations: painting, drywall patches, TV and shelf mounting, window and door screens, hurricane shutters and Christmas lights. Send photos and I will tell you what fits in one visit.'),('Do you do Christmas lights in St. Petersburg?','Yes. See my Christmas light installation page. The price is $7 per foot, and I take the lights down in January and store them for you.')],
+    guides=['how-to-find-a-handyman-wesley-chapel','how-to-mount-a-tv-height-wall-types','paint-or-replace-kitchen-cabinets'],
+    photos=BRANDON_PHOTOS),
+  'clearwater': dict(
+    more=['In Clearwater the weather does a lot of the work for me: humidity, salt air and storms mean loose screens, rotted trim and shutters that need attention. I repair window and door screens, patch and paint, mount TVs and shelves, and install hurricane shutters before the season starts.','Clearwater is farther from my base in Wesley Chapel, so I schedule it as a planned visit with a time window. Send photos of the job first and I will give you an estimate and tell you what to expect.'],
+    faq2=[('What jobs do you usually do in Clearwater?','TV and shelf mounting, painting, drywall patches, screen repair for windows and lanais, hurricane shutters and Christmas lights. Send photos and I will tell you what fits in one visit.'),('Do you do Christmas lights in Clearwater?','Yes. See my Christmas light installation page. The price is $7 per foot, and I take the lights down in January and store them for you.')],
+    guides=['how-to-find-a-handyman-wesley-chapel','how-to-mount-a-tv-height-wall-types','paint-or-replace-kitchen-cabinets'],
+    photos=BRANDON_PHOTOS),
 }
