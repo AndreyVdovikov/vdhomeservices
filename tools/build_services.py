@@ -409,7 +409,7 @@ def footer_html():
     </div>
     <div class="footer-bottom">
       <span>© 2026 Andrew Handyman Services · Wesley Chapel, Florida</span>
-      <a href="https://share.google/M3UsYRjfswcYytOnC" target="_blank" rel="noopener" class="f-badge" style="text-decoration:none">⭐ 4.7 · 26 Google Reviews</a>
+      <a href="https://share.google/M3UsYRjfswcYytOnC" target="_blank" rel="noopener" class="f-badge" style="text-decoration:none">⭐ 4.7 · 28 Google Reviews</a>
     </div>
   </div>
 </footer>
@@ -507,7 +507,7 @@ def page(s):
         calc_href = '#costcalc' if s['slug']=='christmas-light-installation' else '/services/christmas-light-installation/#costcalc'
         shield = '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><path d="M32 4 8 13v17c0 15 10 26 24 30 14-4 24-15 24-30V13L32 4z" fill="#1e3a5f"/><path d="M32 9 13 16v14c0 12 8 21 19 25 11-4 19-13 19-25V16L32 9z" fill="none" stroke="#e3b341" stroke-width="2"/><path d="M22 32l7 7 13-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
         xprice = f'''<section class="sp-sec"><div class="section-wrap">
-<div class="xp-guar reveal"><div class="xp-shield">{shield}</div><div><h2>4-year guarantee on every bulb</h2><p>If a bulb burns out in the first 4 years, I replace it at no charge. Fully insured, so your home and your lights are protected.</p></div><div class="xp-badges"><span>100% bulb guarantee</span><span>Fully insured</span><span>4.8 ★ · 48 reviews</span></div></div>
+<div class="xp-guar reveal"><div class="xp-shield">{shield}</div><div><h2>4-year guarantee on every bulb</h2><p>If a bulb burns out in the first 4 years, I replace it at no charge. Fully insured, so your home and your lights are protected.</p></div><div class="xp-badges"><span>100% bulb guarantee</span><span>Fully insured</span><span>4.8 ★ · 50 reviews</span></div></div>
 <div class="reveal" style="margin-top:2.4rem"><div class="section-tag">How it works</div><h2 class="section-title">Installed, taken down, <em>stored until next year</em></h2></div>
 <div class="xp-steps reveal"><div class="xp-step"><b>1</b><h3>We install</h3><p>Lights cut to fit your roofline and clipped on neatly, usually in one day.</p></div><div class="xp-step"><b>2</b><h3>We take down</h3><p>In January everything comes down. Nothing is left on your roof.</p></div><div class="xp-step"><b>3</b><h3>We store</h3><p>Your lights wait for you until next season, so there is nothing to keep in your garage.</p></div></div>
 <div class="reveal" style="margin-top:2.4rem"><div class="section-tag">Pricing</div><h2 class="section-title">Simple pricing, <em>no surprises</em></h2></div>
@@ -519,9 +519,10 @@ def page(s):
 <p class="xp-note reveal"><b>Book early.</b> December dates fill up fast, and a free estimate only takes a quick photo of the house. <a href="{calc_href}">Calculate your price</a> or <a href="sms:{PHONE_TEL}">text a photo to {PHONE_DISPLAY}</a>.</p>
 </div></section>
 '''
-        xrev = '''<section class="sp-sec sp-alt"><div class="section-wrap"><div class="reveal"><div class="section-tag">Reviews</div><h2 class="section-title">48 reviews on Google, Facebook, <em>Yelp and Thumbtack</em></h2></div>
-<div class="xp-rate reveal"><span class="xp-stars">★★★★★</span><b>4.8</b><span>average rating · 26 of the reviews are on Google</span></div>
+        xrev = '''<section class="sp-sec sp-alt"><div class="section-wrap"><div class="reveal"><div class="section-tag">Reviews</div><h2 class="section-title">50 reviews on Google, Facebook, <em>Yelp and Thumbtack</em></h2></div>
+<div class="xp-rate reveal"><span class="xp-stars">★★★★★</span><b>4.8</b><span>average rating · 28 of the reviews are on Google</span></div>
 <div class="xp-revs">
+<div class="xp-rev reveal"><div class="xp-stars">★★★★★</div><p>Andrew hung our lights, did an amazing job. 5 stars.</p><b>Mike B</b><span>Christmas lights · Google review</span></div>
 <div class="xp-rev reveal"><div class="xp-stars">★★★★★</div><p>Andrew was incredible! Fast response, reasonable priced and fixed everything we needed! We will absolutely use him again!!</p><b>Susan Cline</b><span>Home repairs · Google review</span></div>
 <div class="xp-rev reveal"><div class="xp-stars">★★★★★</div><p>Andrew removed my old cabinets and put in new ones along with a new Formica countertop and sink / faucet. He is polite, honest, and his fees are very reasonable. I highly recommend him.</p><b>Joseph Gabriella</b><span>Cabinets &amp; countertop · Google review</span></div>
 <div class="xp-rev reveal"><div class="xp-stars">★★★★★</div><p>Andrew is great energy and he's fully committed to even finish the toughest jobs! I had a table that was impossible to build and he figured it out even without proper instructions. 100% recommend.</p><b>Alee Malik</b><span>Furniture assembly · Google review</span></div>
@@ -545,7 +546,7 @@ def page(s):
         <a class="btn-ghost-cta" href="tel:{PHONE_TEL}">📞 {PHONE_DISPLAY}</a>
         <a class="btn-ghost-cta" href="sms:{PHONE_TEL}">💬 Text to book</a>
       </div>
-      <a class="sp-rating" href="https://share.google/M3UsYRjfswcYytOnC" target="_blank" rel="noopener">⭐ 4.7 · 26 Google Reviews</a>
+      <a class="sp-rating" href="https://share.google/M3UsYRjfswcYytOnC" target="_blank" rel="noopener">⭐ 4.7 · 28 Google Reviews</a>
     </div>
     <div class="sp-hero-icon"><img src="{ICON(s)}" alt="{esc(s["h1"])}" width="150" height="150"></div>
   </div>
@@ -659,7 +660,7 @@ FAQ = [
  ]),
  ("Licenses, trust & reviews", [
   ("Do you do electrical or plumbing work?","No. Work that legally requires a licensed electrician or plumber is not part of my service. I can tell you what to line up with a licensed professional so your project stays on schedule."),
-  ("Where can I read reviews?","On Google (4.7 stars, 26 reviews), Facebook, Yelp and Thumbtack. All 48 reviews from the four platforms are on the home page in the Reviews section."),
+  ("Where can I read reviews?","On Google (4.7 stars, 28 reviews), Facebook, Yelp and Thumbtack. All 50 reviews from the four platforms are on the home page in the Reviews section."),
   ("What if I am not sure my project is something you do?","Just ask. Call or text (656) 231-1836 or send a photo, and I will tell you honestly whether I can help or who you should call instead."),
  ]),
 ]
@@ -778,7 +779,7 @@ def about_page():
     <div class="reveal">
       <div class="section-tag">Reviews</div>
       <h2 class="section-title">What neighbors <em>say</em></h2>
-      <p class="sp-p">48 reviews across Google, Facebook, Yelp and Thumbtack, with a 4.7 rating on Google. <a href="/#reviews">Read the reviews</a>.</p>
+      <p class="sp-p">50 reviews across Google, Facebook, Yelp and Thumbtack, with a 4.7 rating on Google. <a href="/#reviews">Read the reviews</a>.</p>
     </div>
     <div class="reveal">
       <div class="section-tag">Service area</div>
