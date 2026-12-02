@@ -12,6 +12,9 @@ import links_data as LK
 import realtors_data as RD
 import calc_data as CD
 import zeph_data as ZD
+import pinellas_data as PL
+SETS = [(ZD.LOC, ZD.CITY, ZD.PAGES)] + [(c['LOC'], c['CITY'], c['PAGES']) for c in PL.CITIES]
+SET = {s[0]: s for s in SETS}
 import projects_data as PD
 import media_data as MD
 
@@ -813,9 +816,10 @@ LOC_EXTRA.setdefault(ZD.LOC, {}).setdefault('more', [])
 if not any(t in LOC_EXTRA[ZD.LOC]['more'] for t in ZD.HUB_MORE): LOC_EXTRA[ZD.LOC]['more'] = list(LOC_EXTRA[ZD.LOC]['more']) + ZD.HUB_MORE
 
 def zeph_block(l):
-    if l['slug'] != ZD.LOC: return ''
-    items = ''.join(f'<a href="/locations/{ZD.LOC}/{d["slug"]}/" class="svc-card"><div class="svc-name">{esc(d["title"].split(" | ")[0])}</div><span class="svc-more">Prices & answers →</span></a>' for d in ZD.PAGES)
-    return f'<section class="sp-sec"><div class="section-wrap"><div class="reveal"><div class="section-tag">Zephyrhills pages</div><h2 class="section-title">Most requested in <em>Zephyrhills</em></h2></div><div class="sp-related">{items}</div></div></section>'
+    if l['slug'] not in SET: return ''
+    loc, city, pages = SET[l['slug']]
+    items = ''.join(f'<a href="/locations/{loc}/{d["slug"]}/" class="svc-card"><div class="svc-name">{esc(d["title"].split(" | ")[0])}</div><span class="svc-more">Prices & answers →</span></a>' for d in pages)
+    return f'<section class="sp-sec"><div class="section-wrap"><div class="reveal"><div class="section-tag">{esc(city)} pages</div><h2 class="section-title">Most requested in <em>{esc(city)}</em></h2></div><div class="sp-related">{items}</div></div></section>'
 
 def loc_photos(ex, city):
     ph = ex.get('photos')
@@ -921,22 +925,21 @@ def loc_page(l):
 '''
     return head(title, desc, url, extra) + body
 
-def loc_service_page(d):
-    city = ZD.CITY
-    url = f'{DOMAIN}/locations/{ZD.LOC}/{d["slug"]}/'
+def loc_service_page(d, LOC, city, PAGES):
+    url = f'{DOMAIN}/locations/{LOC}/{d["slug"]}/'
     name = d['title'].split(' | ')[0]
     faq = d['faq'] + [(f'How do I get a free estimate in {city}?', 'Fill in the request form on my website, or call or text (656) 231-1836. Photos help me give you a more accurate estimate. I usually get back to you within a few hours.')]
     ld = biz(city)
     fq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]}
     bc = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":"Home","item":DOMAIN+"/"},
-        {"@type":"ListItem","position":2,"name":f"Handyman in {city}","item":f"{DOMAIN}/locations/{ZD.LOC}/"},
+        {"@type":"ListItem","position":2,"name":f"Handyman in {city}","item":f"{DOMAIN}/locations/{LOC}/"},
         {"@type":"ListItem","position":3,"name":name,"item":url}]}
     extra = ''.join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in (ld, fq, bc))
     paras = ''.join(f'<p class="sp-p">{esc(t)}</p>' for t in d['paras'])
     cards = ''.join(f'<div class="sp-why-card reveal"><div class="wc-icon">{e}</div><b>{esc(t)}</b><p>{esc(x)}</p></div>' for e,t,x in d['cards'])
     links = ''.join(f'<li><a href="{h}">{esc(t)}</a></li>' for h,t in d['links'])
-    others = ''.join(f'<a class="area-chip about-svc" href="/locations/{ZD.LOC}/{o["slug"]}/">{esc(o["title"].split(" in ")[0])}</a>' for o in ZD.PAGES if o['slug'] != d['slug'])
+    others = ''.join(f'<a class="area-chip about-svc" href="/locations/{LOC}/{o["slug"]}/">{esc(o["title"].split(" in ")[0])}</a>' for o in PAGES if o['slug'] != d['slug'])
     det = ''.join(f'<details class="sp-q"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in faq)
     body = f'''<body>
 {nav_html()}
@@ -944,7 +947,7 @@ def loc_service_page(d):
 <section class="sp-hero">
   <div class="section-wrap sp-hero-inner">
     <div>
-      <div class="sp-crumbs"><a href="/">Home</a> <span>›</span> <a href="/locations/{ZD.LOC}/">Handyman in {city}</a> <span>›</span> {esc(d["tag"])}</div>
+      <div class="sp-crumbs"><a href="/">Home</a> <span>›</span> <a href="/locations/{LOC}/">Handyman in {city}</a> <span>›</span> {esc(d["tag"])}</div>
       <h1 class="sp-h1">{d["h1"]}</h1>
       <p class="sp-lead">{esc(d["lead"])}</p>
       <div class="sp-actions">
@@ -969,7 +972,7 @@ def loc_service_page(d):
 <section class="sp-sec">
   <div class="section-wrap sp-two">
     <div class="reveal"><div class="section-tag">Questions</div><h2 class="section-title">Good to <em>know</em></h2><div class="sp-faq">{det}</div></div>
-    <div class="reveal"><div class="section-tag">More in {city}</div><h2 class="section-title">Other <em>{city}</em> jobs</h2><div class="area-chips">{others}</div><p class="sp-p">See everything I do on the <a href="/locations/{ZD.LOC}/">Handyman in {city}</a> page. Based in Wesley Chapel, I serve {city} and nearby areas.</p></div>
+    <div class="reveal"><div class="section-tag">More in {city}</div><h2 class="section-title">Other <em>{city}</em> jobs</h2><div class="area-chips">{others}</div><p class="sp-p">See everything I do on the <a href="/locations/{LOC}/">Handyman in {city}</a> page. Based in Wesley Chapel, I serve {city} and nearby areas.</p></div>
   </div>
 </section>
 <section class="cta-wrap">
@@ -1815,9 +1818,10 @@ def main():
     open('gift/redeem/index.html','w',encoding='utf-8').write(redeem_page())
     os.makedirs(RD.SLUG, exist_ok=True)
     open(RD.SLUG+'/index.html','w',encoding='utf-8').write(realtors_page())
-    for _d in ZD.PAGES:
-        os.makedirs(f'locations/{ZD.LOC}/{_d["slug"]}', exist_ok=True)
-        open(f'locations/{ZD.LOC}/{_d["slug"]}/index.html','w',encoding='utf-8').write(loc_service_page(_d))
+    for _loc, _city, _pages in SETS:
+      for _d in _pages:
+        os.makedirs(f'locations/{_loc}/{_d["slug"]}', exist_ok=True)
+        open(f'locations/{_loc}/{_d["slug"]}/index.html','w',encoding='utf-8').write(loc_service_page(_d, _loc, _city, _pages))
     os.makedirs(CD.SLUG, exist_ok=True)
     open(CD.SLUG+'/index.html','w',encoding='utf-8').write(calc_page())
     os.makedirs('subscription', exist_ok=True)
@@ -1829,7 +1833,7 @@ def main():
         open('posts/'+pr['slug']+'/index.html','w',encoding='utf-8').write(post_page(pr))
     os.makedirs('faq', exist_ok=True)
     open('faq/index.html','w',encoding='utf-8').write(faq_page())
-    urls = [DOMAIN + '/', DOMAIN + '/faq/', DOMAIN + '/about/', f'{DOMAIN}/guides/{GD.SLUG}/',] + [f'{DOMAIN}/guides/{a["slug"]}/' for a in AD.ARTICLES] + [f'{DOMAIN}/blog/', f'{DOMAIN}/subscription/', f'{DOMAIN}/gift/', f'{DOMAIN}/{RD.SLUG}/', f'{DOMAIN}/{CD.SLUG}/', f'{DOMAIN}/posts/'] + [f'{DOMAIN}/posts/{p["slug"]}/' for p in PD.PROJECTS] + [f'{DOMAIN}/services/{s["slug"]}/' for s in S] + [f'{DOMAIN}/locations/{l["slug"]}/' for l in LOCS] + [f'{DOMAIN}/locations/{ZD.LOC}/{d["slug"]}/' for d in ZD.PAGES]
+    urls = [DOMAIN + '/', DOMAIN + '/faq/', DOMAIN + '/about/', f'{DOMAIN}/guides/{GD.SLUG}/',] + [f'{DOMAIN}/guides/{a["slug"]}/' for a in AD.ARTICLES] + [f'{DOMAIN}/blog/', f'{DOMAIN}/subscription/', f'{DOMAIN}/gift/', f'{DOMAIN}/{RD.SLUG}/', f'{DOMAIN}/{CD.SLUG}/', f'{DOMAIN}/posts/'] + [f'{DOMAIN}/posts/{p["slug"]}/' for p in PD.PROJECTS] + [f'{DOMAIN}/services/{s["slug"]}/' for s in S] + [f'{DOMAIN}/locations/{l["slug"]}/' for l in LOCS] + [f'{DOMAIN}/locations/{_l}/{d["slug"]}/' for _l,_c,_p in SETS for d in _p]
     import re as _re, html as _html
     _LM = {f'{DOMAIN}/guides/{a["slug"]}/': a['date'] for a in AD.ARTICLES}
     _LM.update({f'{DOMAIN}/posts/{p["slug"]}/': p['date'] for p in PD.PROJECTS})
