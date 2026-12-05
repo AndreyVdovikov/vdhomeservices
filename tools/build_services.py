@@ -1858,9 +1858,10 @@ def main():
     loc_lines = '\n'.join(f'- [{l["city"]}]({DOMAIN}/locations/{l["slug"]}/)' for l in LOCS)
     art_lines = '\n'.join(f'- [{a["title"]}]({DOMAIN}/guides/{a["slug"]}/)' for a in AD.ARTICLES)
     post_lines = '\n'.join(f'- [{o["title"]}]({DOMAIN}/posts/{o["slug"]}/)' for o in PD.PROJECTS)
+    city_lines = '\n'.join(f'- [{d["title"].split(" | ")[0]}]({DOMAIN}/locations/{_l}/{d["slug"]}/)' for _l,_c,_p in SETS for d in _p)
     llms = f"""# Andrew Handyman Services
 
-> Handyman services in Wesley Chapel, Florida and the northern Tampa Bay area (Land O' Lakes, Zephyrhills, Dade City, New Tampa, Lutz, Odessa, Tampa). Run by Andrew, a local handyman. Free estimates. Phone and text: {PHONE_DISPLAY}. Website: {DOMAIN}/
+> Handyman services in Wesley Chapel, Florida and the northern Tampa Bay area (Land O' Lakes, Zephyrhills, Dade City, New Tampa, Lutz, Odessa, Tampa, plus St. Petersburg and Clearwater). Run by Andrew, a local handyman, based in Wesley Chapel. Rated 4.7 on Google (28 reviews); 50 reviews across Google, Facebook, Yelp and Thumbtack. Free estimates. Phone and text: {PHONE_DISPLAY}. Website: {DOMAIN}/
 
 Notes: Andrew does not do work that legally requires a licensed electrician or plumber. Prices are listed only where stated below; otherwise estimates are free.
 
@@ -1868,6 +1869,8 @@ Notes: Andrew does not do work that legally requires a licensed electrician or p
 {svc_lines}
 
 ## Pricing published on the site
+- TV mounting (standard drywall): $80 up to 55 inches, $120 for 56 to 65 inches, $150 for 66 to 85 inches, $250 for 86 inches and larger. Concrete, brick or block walls add 10 percent. Instant price: {DOMAIN}/{CD.SLUG}/
+- Christmas light installation (professional C9 lights): $7 per linear foot, minimum order $400, a typical whole-roofline home from about $700. Includes installation, takedown in January and storage; the lights belong to the customer. Putting the same lights up again the next year is $5 per foot. 4-year guarantee: burned-out bulbs are replaced free. Price calculator and photos: {DOMAIN}/services/christmas-light-installation/#costcalc
 - Media & accent walls: accent wall with TV mounting and mantel from $1,500; full media wall typically $3,500 to $4,000; large custom projects $6,000 to $10,000+. See {DOMAIN}/services/media-accent-walls/
 - Handyman subscription: Basic $99/month (up to 2 hours), Plus $199/month (up to 4 hours), Home $299/month (up to 6 hours). Unused hours roll over for up to 3 months. See {DOMAIN}/subscription/
 - Gift certificates: $147, $287 or $478 toward handyman work. See {DOMAIN}/gift/
@@ -1875,6 +1878,9 @@ Notes: Andrew does not do work that legally requires a licensed electrician or p
 
 ## Service areas
 {loc_lines}
+
+## City service pages (prices, FAQ, local details)
+{city_lines}
 
 ## Guides and recent projects
 - [How to find a handyman in Wesley Chapel]({DOMAIN}/guides/{GD.SLUG}/)
