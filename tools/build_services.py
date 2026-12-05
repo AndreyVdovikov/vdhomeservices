@@ -324,7 +324,7 @@ def biz(area=None):
          "address":{"@type":"PostalAddress","addressLocality":"Wesley Chapel","addressRegion":"FL","postalCode":"33544","addressCountry":"US"},
          "areaServed":([{"@type":"City","name":area}] if area else [{"@type":"City","name":a} for a in AREAS]),
          "knowsAbout":[x["name"] for x in S if not x.get("hidden")],
-         "hasMap":GBP_URL,"sameAs":[GBP_URL,"https://share.google/M3UsYRjfswcYytOnC","https://www.instagram.com/andrew_vd83/"]}
+         "geo":{"@type":"GeoCoordinates","latitude":28.1835,"longitude":-82.3643},"hasMap":GBP_URL,"sameAs":[GBP_URL,"https://share.google/M3UsYRjfswcYytOnC","https://www.instagram.com/andrew_vd83/"]}
     return b
 
 def esc(t): return html.escape(t, quote=True)
