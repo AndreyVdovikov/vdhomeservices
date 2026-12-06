@@ -90,7 +90,7 @@ S = [
        ("Why does wood rot so quickly in Florida?","Constant humidity, heavy summer rain and unprotected end grain let moisture into the wood. Proper sealing and paint after the repair is what stops it from coming back."),
        ("Can you repair damage on my deck or stairs?","Yes. Rotted deck boards, stair treads and railings are common repairs. Larger structural work may need a permit and I will tell you upfront.")],
   related=['deck-repair','fence-repair','painting']),
- dict(slug='painting', name='Interior & Exterior Painting', short='Painting', h1='Interior & Exterior Painting', icon='painting.svg', photo=None,
+ dict(slug='painting', name='Interior & Exterior Painting', short='Painting', h1='Interior & Exterior Painting', icon='painting.svg', photo=None, yt=('ynG0QwQ6WQ0','Painting a porch ceiling in Wesley Chapel, FL','Watch a porch ceiling painted start to finish'), gallery_h='Porch ceiling <em>painting</em>',
   desc="Interior and exterior painting in Wesley Chapel, FL: walls, ceilings, trim and doors with crisp lines and careful prep. Free estimates from Andrew Handyman Services.",
   lead="Walls, ceilings, trim and exteriors painted with careful prep, crisp lines and a clean finish. I paint homes and rooms for customers in Wesley Chapel and nearby neighborhoods.",
   bullets=["Interior walls, ceilings, trim and baseboards","Doors, door frames and accent walls","Exterior walls, stucco and trim","Prep done right: patching, caulking and priming","Floors and furniture protected, tidy cleanup","Color advice if you are not sure what to pick"],
@@ -502,8 +502,8 @@ def page(s):
         more = f'<section class="sp-sec sp-alt"><div class="section-wrap"><div class="reveal"><div class="section-tag">{esc(s.get("more_tag","Details"))}</div><h2 class="section-title">{mt}</h2></div><div class="sp-why">{mc}</div></div></section>\n'
         a_why, a_area, a_rel = '', ' sp-alt', ''
     galsec = ''
-    if s.get('gallery'):
-        items = ''.join(f'<figure class="sp-gal-item reveal"><img src="/images/{f}" alt="{esc(a)}" width="1200" height="900" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for f,a,c in s['gallery'])
+    if s.get('gallery') or s.get('yt'):
+        items = ''.join(f'<figure class="sp-gal-item reveal"><img src="/images/{f}" alt="{esc(a)}" width="1200" height="900" loading="lazy"><figcaption>{esc(c)}</figcaption></figure>' for f,a,c in s.get('gallery',[]))
         vid = ''
         if s.get('video'):
             vu, vp, va, vc = s['video']
@@ -511,7 +511,7 @@ def page(s):
         if s.get('yt'):
             yid, yt_title, yc = s['yt']
             vid += f'<figure class="sp-vid sp-yt reveal"><iframe src="https://www.youtube-nocookie.com/embed/{yid}" title="{esc(yt_title)}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>{esc(yc)}</figcaption></figure>'
-        galsec = f'<section class="sp-sec"><div class="section-wrap"><div class="reveal"><div class="section-tag">Real jobs</div><h2 class="section-title">{s.get("gallery_h","Recent TV &amp; <em>media walls</em>")}</h2></div><div class="sp-gal" style="--r:{s.get("gallery_r","3/4")}">{items}</div>{vid}</div></section>'
+        galsec = f'<section class="sp-sec"><div class="section-wrap"><div class="reveal"><div class="section-tag">Real jobs</div><h2 class="section-title">{s.get("gallery_h","Recent TV &amp; <em>media walls</em>")}</h2></div>{('<div class="sp-gal" style="--r:'+s.get("gallery_r","3/4")+'">'+items+'</div>') if items else ''}{vid}</div></section>'
         if s.get('more'): a_why, a_area, a_rel = ' sp-alt', '', ' sp-alt'
     areas_l = ', '.join(f'<a href="/locations/{l["slug"]}/">{esc(l["name"])}</a>' for l in LOCS)
     art = MD.ARTICLE.replace('{areas}', areas_l) if s.get('article') else ''
