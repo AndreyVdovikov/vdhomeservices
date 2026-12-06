@@ -287,6 +287,7 @@ S = [
 
  dict(slug='mailbox-replacement-repair', name='Mailbox Replacement & Repair', short='Mailbox Repair', h1='Mailbox Replacement & Repair', icon='mailbox.svg',
   photo=('mailbox-replacement-before-after-wesley-chapel.jpg','Before and after: an old leaning wood mailbox post replaced with a new black mailbox on a new post'), photo_cap='Before and after: mailbox and post replacement',
+  yt=('PGRwVl0YwG4','Installing a new mailbox and post in Wesley Chapel, FL','Watch a mailbox installation start to finish'),
   gallery_h='Mailbox <em>before &amp; after</em>', gallery_r='3/4',
   gallery=[('old-leaning-wood-mailbox-post-before-replacement-wesley-chapel.jpg','Old leaning wood mailbox post with a rusted mailbox and a broken door','Before: leaning post, rusted box'),('rotted-mailbox-post-and-damaged-door-before-repair-wesley-chapel.jpg','Close-up of a rotted mailbox post and a damaged mailbox door','Before: rot and a broken door'),('new-black-mailbox-on-new-post-with-mulch-wesley-chapel.jpg','New black mailbox on a new post with fresh mulch around the base','After: new box, new post, fresh mulch')],
   desc="Mailbox replacement and mailbox repair in Wesley Chapel, FL: new curbside mailboxes, leaning or rotted posts, brick and stucco mailboxes, storm and car damage. Free estimate.",
@@ -507,6 +508,9 @@ def page(s):
         if s.get('video'):
             vu, vp, va, vc = s['video']
             vid = f'<figure class="sp-vid reveal"><video src="{vu}" poster="{vp}" muted loop playsinline controls preload="none" aria-label="{esc(va)}"></video><figcaption>{esc(vc)}</figcaption></figure>'
+        if s.get('yt'):
+            yid, yt_title, yc = s['yt']
+            vid += f'<figure class="sp-vid sp-yt reveal"><iframe src="https://www.youtube-nocookie.com/embed/{yid}" title="{esc(yt_title)}" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><figcaption>{esc(yc)}</figcaption></figure>'
         galsec = f'<section class="sp-sec"><div class="section-wrap"><div class="reveal"><div class="section-tag">Real jobs</div><h2 class="section-title">{s.get("gallery_h","Recent TV &amp; <em>media walls</em>")}</h2></div><div class="sp-gal" style="--r:{s.get("gallery_r","3/4")}">{items}</div>{vid}</div></section>'
         if s.get('more'): a_why, a_area, a_rel = ' sp-alt', '', ' sp-alt'
     areas_l = ', '.join(f'<a href="/locations/{l["slug"]}/">{esc(l["name"])}</a>' for l in LOCS)
