@@ -1145,6 +1145,8 @@ def post_page(pr):
         {"@type":"ListItem","position":2,"name":"Posts","item":DOMAIN+"/posts/"},
         {"@type":"ListItem","position":3,"name":pr['title'],"item":url}]}
     extra = ''.join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in (art, bc))
+    _ph = pr.get('photos', [])
+    pgal = ('<div class="post-gallery' + (' three' if len(_ph)==3 else '') + '">' + ''.join(f'<figure class="post-fig"><img src="/images/{f}" alt="{esc(a)}" loading="lazy"></figure>' for f,a in _ph) + '</div>') if _ph else ''
     body = f'''<body>
 {nav_html()}
 <main>
@@ -1160,7 +1162,7 @@ def post_page(pr):
 <section class="sp-sec">
   <div class="section-wrap">
     <article class="post">
-      {paras}
+      {pgal}{paras}
       <p><a href="/services/{pr['service']}/">More about {esc(pr['svc_name'])} →</a></p>
       <h2>Quick question</h2>
       {faq}
@@ -1247,7 +1249,7 @@ def blog_cards():
     items = [(f'/guides/{a["slug"]}/', a['title'], a['lead'], f'/images/{a["hero"]}', a['hero_alt'], 'Guide') for a in AD.ARTICLES]
     items.append((f'/guides/{GD.SLUG}/', GD.TITLE, GD.LEAD, '/images/hero-andrew.jpg', 'Andrew, handyman in Wesley Chapel', 'Guide'))
     cards = ''.join(f'<a class="blog-card" href="{u}"><img src="{i}" alt="{esc(al)}" width="600" height="400" loading="lazy"{SVGSTYLE if i.endswith(".svg") else ""}><div class="blog-card-b"><span class="blog-tag">{tag}</span><h3>{esc(t)}</h3><p>{esc(l)}</p><span class="blog-more">Read the guide →</span></div></a>' for u,t,l,i,al,tag in items)
-    cards += ''.join(f'<a class="blog-card blog-card-text" href="/posts/{o["slug"]}/"><div class="blog-card-b"><span class="blog-tag">Project · {o["date"]}</span><h3>{esc(o["title"])}</h3><p>{esc(o["svc_name"])}</p><span class="blog-more">Read more →</span></div></a>' for o in PD.PROJECTS)
+    cards += ''.join(f'<a class="blog-card{"" if o.get("photos") else " blog-card-text"}" href="/posts/{o["slug"]}/">' + (f'<img src="/images/{o["photos"][0][0]}" alt="{esc(o["photos"][0][1])}" width="600" height="400" loading="lazy">' if o.get("photos") else '') + f'<div class="blog-card-b"><span class="blog-tag">Project · {o["date"]}</span><h3>{esc(o["title"])}</h3><p>{esc(o["svc_name"])}</p><span class="blog-more">Read more →</span></div></a>' for o in PD.PROJECTS)
     return cards
 
 def blog_page():
