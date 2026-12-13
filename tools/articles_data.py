@@ -472,6 +472,34 @@ ARTICLES.append(dict(
 <div class="sp-faq">{faq}</div>
 '''))
 
+GFORM = '''<section class="sp-sec sp-alt" id="estimate" style="margin-top:2rem;border-radius:18px"><div class="section-wrap">
+<div class="reveal"><div class="section-tag">Free estimate</div><h2 class="section-title">Get one clear price for <em>your job</em></h2></div>
+<p class="sp-p" style="max-width:720px">Tell me what needs to be done and attach a photo if you can. I will get back to you with one flat price. You can also call or text <a href="tel:+16562311836">(656) 231-1836</a>.</p>
+<div id="gfOk" style="display:none;max-width:720px;padding:24px;border-radius:14px;background:#e8f5ec;border:1px solid #bfe3c9"><b>Request received.</b> Thank you. I will contact you soon with your price.</div>
+<form id="gfForm" class="gf" onsubmit="return gfSend(event)" style="max-width:720px">
+<style>.gf label{display:block;font-weight:600;margin:14px 0 6px}.gf input,.gf textarea,.gf select{width:100%;padding:12px 14px;border:1px solid #d9cfbd;border-radius:10px;font:inherit;background:#fff;box-sizing:border-box}.gf textarea{min-height:100px}.gf .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.gf .row{grid-template-columns:1fr}}.gf button.btn-cta{border:0;cursor:pointer;margin-top:18px}</style>
+<div class="row"><div><label for="gfname">Your name</label><input id="gfname" required></div><div><label for="gfphone">Phone</label><input id="gfphone" type="tel" required></div></div>
+<label for="gfcity">City or area</label><input id="gfcity" placeholder="e.g. Wesley Chapel">
+<label for="gfnote">What needs to be done?</label><textarea id="gfnote" required placeholder="Mount a TV, replace a faucet, assemble a dresser..."></textarea>
+<label for="gffiles">Photos (optional)</label><input id="gffiles" type="file" accept="image/*" multiple>
+<button class="btn-cta" type="submit" id="gfBtn">Get my flat price</button>
+</form>
+</div></section>
+<script>
+(function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';s.onload=function(){emailjs.init({publicKey:"AWfp-WF5xgbFiPQ3a"})};document.head.appendChild(s)})();
+var GF_KEY='898415147d3d93549969294a89b294d5';
+function gfShrink(f){return new Promise(function(res){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.82).split(',')[1])};im.onerror=function(){res(null)};im.src=u})}
+function gfUpload(list){return Promise.all(Array.prototype.map.call(list,function(f){return gfShrink(f).then(function(b){if(!b)return null;var fd=new FormData();fd.append('image',b);return fetch('https://api.imgbb.com/1/upload?expiration=15552000&key='+GF_KEY,{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(j){return j&&j.success?j.data.url:null}).catch(function(){return null})})})).then(function(a){return a.filter(Boolean)})}
+function gfSend(e){e.preventDefault();var b=document.getElementById('gfBtn');b.disabled=true;b.textContent='Sending...';
+var v=function(i){return document.getElementById(i).value.trim()},files=document.getElementById('gffiles').files;
+var msg='*** ARTICLE ESTIMATE (hourly vs flat rate) ***\\nArea: '+(v('gfcity')||'not specified')+'\\n\\nJob:\\n'+v('gfnote');
+gfUpload(files).then(function(links){if(links.length)msg+='\\n\\nPhotos:\\n'+links.join('\\n');else if(files.length)msg+='\\n\\n[Customer added photo(s) but they could not be uploaded. Ask by phone/text.]';
+return emailjs.send('service_984008h','template_5dybn6g',{from_name:'[ARTICLE ESTIMATE] '+v('gfname'),phone:v('gfphone'),message:msg,reply_to:v('gfphone')})})
+.then(function(){document.getElementById('gfForm').style.display='none';document.getElementById('gfOk').style.display='block'})
+.catch(function(){b.disabled=false;b.textContent='Get my flat price';alert('Something went wrong. Please call us directly at (656) 231-1836')});return false}
+</script>
+'''
+
 ARTICLES.append(dict(
  slug='handyman-hourly-rate-vs-flat-rate',
  title="What's a Handyman's Hourly Rate? Why Most Quote a Flat Price Instead",
@@ -479,8 +507,9 @@ ARTICLES.append(dict(
  desc="Why a handyman charges more than $30 to $50 an hour, what an independent contractor pays for before he reaches your door, and why a flat rate is fairer for the client than paying by the hour.",
  lead="Almost every client asks about my hourly rate before booking a small repair, and almost every client already has a number in mind. Here is why that number does not work for an independent handyman, and why I quote a flat price instead.",
  date='2026-12-12',
- hero='tv-mounted-drywall-wall-above-wood-media-console-wesley-chapel.jpg',
- hero_alt='TV mounted on a drywall wall above a wood media console in Wesley Chapel',
+ hero='andrew-handyman-thumbs-up-workshop-wesley-chapel.jpg',
+ hero_alt='Andrew, handyman in Wesley Chapel, FL, giving a thumbs up in his workshop',
+ hero_style='max-width:420px;max-height:none;margin:0 auto;object-fit:contain',
  service='tv-shelf-mounting',
  toc=[('rate','The rate people expect'),('behind','What is behind two screws'),('flat','Why I do not quote by the hour'),('fair','Why flat is fairer'),('hard','When hourly makes sense'),('ask','What do you think')],
  faq=[("What is a handyman's hourly rate in Wesley Chapel?","I rarely quote by the hour. For standard jobs like mounting a TV, hanging a shelf, replacing a faucet or assembling a dresser, I give one flat price for the whole job after you tell me what needs to be done. Text a photo to (656) 231-1836 and I will give you a clear number."),
@@ -497,7 +526,7 @@ ARTICLES.append(dict(
 <p>I understand where that surprise comes from. But $30 to $50 an hour is a rate only an employee can afford to work for. He shows up for his shift, the company hands him the tools, the work truck and the insurance, and the company finds the jobs. He just works his hours, and the employer pays for everything else.</p>
 <p>An independent contractor does not have an employer. He pays for all of it himself.</p>
 
-[[fig andrew-handyman-thumbs-up-workshop-wesley-chapel.jpg | Andrew, handyman in Wesley Chapel, FL, in his workshop with tools | Andrew, your handyman in Wesley Chapel.]]
+[[fig tv-mounted-drywall-wall-above-wood-media-console-wesley-chapel.jpg | TV mounted on a drywall wall above a wood media console in Wesley Chapel | A standard job like this has a standard price.]]
 
 <h2 id="behind">What is behind two screws</h2>
 <p>Let's look at what happens before the handyman ever knocks on your door. First, your job had to be found. That is advertising, which a contractor pays for every month whether the leads come in or not. Then someone has to answer your request, message back and forth, clarify the details, agree on a time and fit you into the schedule between other clients.</p>
@@ -527,6 +556,7 @@ ARTICLES.append(dict(
 
 <h2 id="faq">FAQ</h2>
 <div class="sp-faq">{faq}</div>
+{gform}
 """,
 ))
 

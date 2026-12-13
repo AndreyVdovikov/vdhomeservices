@@ -1080,9 +1080,9 @@ def article_page(a):
     faq = ''.join(f'<details class="sp-q"><summary>{esc(q)}</summary><p>{esc(x)}</p></details>' for q,x in a['faq'])
     toc = ''.join(f'<a href="#{i}">{esc(t)}</a>' for i,t in a['toc'])
     areas = ', '.join(f'<a href="/locations/{l["slug"]}/">{esc(l["name"])}</a>' for l in LOCS)
-    body_html = a['body'].replace('{toc}', toc).replace('{areas}', areas).replace('{faq}', faq)
+    body_html = a['body'].replace('{toc}', toc).replace('{areas}', areas).replace('{faq}', faq).replace('{gform}', AD.GFORM)
     body_html = body_html.replace('<table class="post-table">', '<div class="post-table-wrap"><table class="post-table">').replace('</table>', '</table></div>')
-    hero = f'<figure class="post-hero"><img src="/images/{a["hero"]}" alt="{esc(a["hero_alt"])}" width="1200" height="800" loading="eager"></figure>'
+    hero = f'<figure class="post-hero"><img src="/images/{a["hero"]}" alt="{esc(a["hero_alt"])}" width="1200" height="800" loading="eager"{(' style="'+a["hero_style"]+'"') if a.get("hero_style") else ''}></figure>'
     body_html = hero + body_html
     img = f'{DOMAIN}/images/{a["hero"]}'
     art = {"@context":"https://schema.org","@type":"Article","headline":a['title'],"description":a['desc'],"image":img,"datePublished":a['date'],"dateModified":a['date'],
