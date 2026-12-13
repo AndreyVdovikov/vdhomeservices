@@ -472,5 +472,63 @@ ARTICLES.append(dict(
 <div class="sp-faq">{faq}</div>
 '''))
 
+ARTICLES.append(dict(
+ slug='handyman-hourly-rate-vs-flat-rate',
+ title="What's a Handyman's Hourly Rate? Why Most Quote a Flat Price Instead",
+ h1="So, what's your <em>hourly rate?</em>",
+ desc="Why a handyman charges more than $30 to $50 an hour, what an independent contractor pays for before he reaches your door, and why a flat rate is fairer for the client than paying by the hour.",
+ lead="Almost every client asks about my hourly rate before booking a small repair, and almost every client already has a number in mind. Here is why that number does not work for an independent handyman, and why I quote a flat price instead.",
+ date='2026-12-12',
+ hero='tv-mounted-drywall-wall-above-wood-media-console-wesley-chapel.jpg',
+ hero_alt='TV mounted on a drywall wall above a wood media console in Wesley Chapel',
+ service='tv-shelf-mounting',
+ toc=[('rate','The rate people expect'),('behind','What is behind two screws'),('flat','Why I do not quote by the hour'),('fair','Why flat is fairer'),('hard','When hourly makes sense'),('ask','What do you think')],
+ faq=[("What is a handyman's hourly rate in Wesley Chapel?","I rarely quote by the hour. For standard jobs like mounting a TV, hanging a shelf, replacing a faucet or assembling a dresser, I give one flat price for the whole job after you tell me what needs to be done. Text a photo to (656) 231-1836 and I will give you a clear number."),
+      ("Why does a handyman cost more than $30 to $50 an hour?","That range is what an employee earns when a company supplies the tools, the truck, the insurance and the customers. An independent handyman pays for advertising, driving, vehicle costs, tools, liability insurance and his own taxes, and he still has to make a profit to stay in business."),
+      ("Is a flat rate better than paying by the hour?","For standard jobs, yes. You know the final price before work starts, you do not have to watch the clock, and the handyman is not paid less for finishing the job quickly and well."),
+      ("When is an hourly rate or an inspection first the better choice?","When nobody can know what is behind the surface, for example old tile, a wall with a hidden leak or rot that may spread. In those cases we agree on an hourly rate or I give a quote after an inspection."),
+      ("How do I get a flat price for my job?","Tell me what needs to be done, send a photo or a short description by text or through the estimate form, and I will come back with one price. Estimates are free.")],
+ body=r"""
+<p class="post-lead">"So, what's your hourly rate?" I hear this from almost every client who wants to book a small repair: hang a shelf, swap a faucet, assemble a dresser. And almost every time, the person already has a number in mind.</p>
+<div class="post-toc" role="navigation" aria-label="In this article"><b>In this article</b>{toc}</div>
+
+<h2 id="rate">The rate people expect</h2>
+<p>The number is usually somewhere around $30 to $50 an hour, about what a maintenance guy at an apartment complex or a warehouse worker makes. When I quote something different, there is a pause on the line, and then comes the familiar reaction: "A hundred bucks an hour? To put in two screws?"</p>
+<p>I understand where that surprise comes from. But $30 to $50 an hour is a rate only an employee can afford to work for. He shows up for his shift, the company hands him the tools, the work truck and the insurance, and the company finds the jobs. He just works his hours, and the employer pays for everything else.</p>
+<p>An independent contractor does not have an employer. He pays for all of it himself.</p>
+
+[[fig andrew-handyman-thumbs-up-workshop-wesley-chapel.jpg | Andrew, handyman in Wesley Chapel, FL, in his workshop with tools | Andrew, your handyman in Wesley Chapel.]]
+
+<h2 id="behind">What is behind two screws</h2>
+<p>Let's look at what happens before the handyman ever knocks on your door. First, your job had to be found. That is advertising, which a contractor pays for every month whether the leads come in or not. Then someone has to answer your request, message back and forth, clarify the details, agree on a time and fit you into the schedule between other clients.</p>
+<p>Then he gets in the truck and drives. That can easily be half an hour each way, sometimes more. Gas, wear and tear on the vehicle and commercial auto insurance all come out of his own pocket.</p>
+<p>Then there are the tools. A good drill, a hammer drill, a level, a ladder, supplies. All of it breaks, gets lost, wears out and gets bought again. Add liability insurance in case something goes wrong, and add the taxes that nobody pays for a contractor but himself.</p>
+<p>Only after all of that does the handyman pull out his screwdriver and put in your two screws. The job itself takes ten minutes. But by then he has already spent hours of time, effort and money that you never see.</p>
+<p>And there is one more thing people seem shy to say out loud: there has to be a profit in all of this. A business does not exist just to cover its costs and break even. If a handyman makes nothing after expenses, he would be better off working for someone else for that same $30 an hour.</p>
+
+[[fig assembled-four-door-wood-sideboard-cabinet-dining-room-wesley-chapel.jpg | Assembled four-door wood sideboard cabinet in a dining room in Wesley Chapel | A finished job is one price, whether it took an hour or three.]]
+
+<h2 id="flat">Why I do not quote by the hour</h2>
+<p>That is exactly why I almost always work on a flat rate. You tell me what needs to be done, and I give you one price for the whole job. Mounting a TV costs this much, replacing a faucet costs that much.</p>
+<p>For me it is the only way a handyman business makes sense at all. If I charged the $30 to $50 an hour that clients expect, I would be working at a loss: driving, advertising and tools would eat up everything. And if I honestly quote what an hour really costs, clients get scared by the number, even when they would end up paying the same total.</p>
+
+<h2 id="fair">Why flat is fairer</h2>
+<p>A flat rate is fairer to the client, too. You know the final price up front, and you do not have to stand there with a stopwatch wondering if the guy is working too slowly. And the handyman is not penalized for doing the job fast and well. An experienced pro might finish in 20 minutes what takes a beginner two hours. Why should experience earn you less?</p>
+
+[[fig assembled-dark-console-table-against-wall-wesley-chapel.jpg | Assembled dark console table against a wall in Wesley Chapel | Standard jobs have a standard price you can know before the work starts.]]
+
+<h2 id="hard">When hourly makes sense</h2>
+<p>Of course, some jobs are hard to price up front. You never know what you will find behind old tile or inside a wall. In those cases it makes sense to agree on an hourly rate or to quote after an inspection. But for standard tasks, a flat rate works better for everyone.</p>
+
+<h2 id="ask">What do you think</h2>
+<p>I would love to hear from both sides. If you hire service pros, what works better for you: paying by the hour or knowing the total in advance? And if you are a tradesperson yourself, how do you price your work and explain it to clients?</p>
+<p>If you have a repair waiting, skip the guessing. Tell me what needs to be done, send a photo, and I will give you one clear price before I start. I work in Wesley Chapel and around it, including {areas}.</p>
+<p><a class="btn-cta" href="/#home">Get a flat price</a> <a class="btn-ghost-cta" href="sms:+16562311836">&#128172; Text a photo of the job</a></p>
+
+<h2 id="faq">FAQ</h2>
+<div class="sp-faq">{faq}</div>
+""",
+))
+
 for _a in ARTICLES:
     _a['body'] = expand(_a['body'])
