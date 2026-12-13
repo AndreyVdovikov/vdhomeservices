@@ -484,7 +484,7 @@ GFORM = '''<section class="form2-band" id="callback" style="border-radius:18px;m
 <script>
 (function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';s.onload=function(){emailjs.init({publicKey:"AWfp-WF5xgbFiPQ3a"})};document.head.appendChild(s)})();
 function submitForm(inputId,btn,boxId){var el=document.getElementById(inputId),phone=el.value.trim();
-if(phone.replace(/\\D/g,'').length<10){el.style.borderColor='#ef4444';setTimeout(function(){el.style.borderColor=''},2500);return}
+if(phone.replace(/\D/g,'').length<10){el.style.borderColor='#ef4444';setTimeout(function(){el.style.borderColor=''},2500);return}
 var label=btn.innerHTML;btn.innerHTML='⏳ Sending...';btn.disabled=true;
 emailjs.send('service_984008h','template_5dybn6g',{from_name:'Callback request',phone:phone,message:'Customer left only a phone number via the website form. Please call back.',reply_to:phone})
 .then(function(){document.getElementById(boxId).innerHTML='<div class="form2-ok">✓ Got it! Andrew will call you back shortly.</div>'})
