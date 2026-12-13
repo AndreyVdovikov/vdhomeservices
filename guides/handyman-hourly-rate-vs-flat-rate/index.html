@@ -121,31 +121,23 @@
 
 <h2 id="faq">FAQ</h2>
 <div class="sp-faq"><details class="sp-q"><summary>What is a handyman&#x27;s hourly rate in Wesley Chapel?</summary><p>I rarely quote by the hour. For standard jobs like mounting a TV, hanging a shelf, replacing a faucet or assembling a dresser, I give one flat price for the whole job after you tell me what needs to be done. Text a photo to (656) 231-1836 and I will give you a clear number.</p></details><details class="sp-q"><summary>Why does a handyman cost more than $30 to $50 an hour?</summary><p>That range is what an employee earns when a company supplies the tools, the truck, the insurance and the customers. An independent handyman pays for advertising, driving, vehicle costs, tools, liability insurance and his own taxes, and he still has to make a profit to stay in business.</p></details><details class="sp-q"><summary>Is a flat rate better than paying by the hour?</summary><p>For standard jobs, yes. You know the final price before work starts, you do not have to watch the clock, and the handyman is not paid less for finishing the job quickly and well.</p></details><details class="sp-q"><summary>When is an hourly rate or an inspection first the better choice?</summary><p>When nobody can know what is behind the surface, for example old tile, a wall with a hidden leak or rot that may spread. In those cases we agree on an hourly rate or I give a quote after an inspection.</p></details><details class="sp-q"><summary>How do I get a flat price for my job?</summary><p>Tell me what needs to be done, send a photo or a short description by text or through the estimate form, and I will come back with one price. Estimates are free.</p></details></div>
-<section class="sp-sec sp-alt" id="estimate" style="margin-top:2rem;border-radius:18px"><div class="section-wrap">
-<div class="reveal"><div class="section-tag">Free estimate</div><h2 class="section-title">Get one clear price for <em>your job</em></h2></div>
-<p class="sp-p" style="max-width:720px">Tell me what needs to be done and attach a photo if you can. I will get back to you with one flat price. You can also call or text <a href="tel:+16562311836">(656) 231-1836</a>.</p>
-<div id="gfOk" style="display:none;max-width:720px;padding:24px;border-radius:14px;background:#e8f5ec;border:1px solid #bfe3c9"><b>Request received.</b> Thank you. I will contact you soon with your price.</div>
-<form id="gfForm" class="gf" onsubmit="return gfSend(event)" style="max-width:720px">
-<style>.gf label{display:block;font-weight:600;margin:14px 0 6px}.gf input,.gf textarea,.gf select{width:100%;padding:12px 14px;border:1px solid #d9cfbd;border-radius:10px;font:inherit;background:#fff;box-sizing:border-box}.gf textarea{min-height:100px}.gf .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.gf .row{grid-template-columns:1fr}}.gf button.btn-cta{border:0;cursor:pointer;margin-top:18px}</style>
-<div class="row"><div><label for="gfname">Your name</label><input id="gfname" required></div><div><label for="gfphone">Phone</label><input id="gfphone" type="tel" required></div></div>
-<label for="gfcity">City or area</label><input id="gfcity" placeholder="e.g. Wesley Chapel">
-<label for="gfnote">What needs to be done?</label><textarea id="gfnote" required placeholder="Mount a TV, replace a faucet, assemble a dresser..."></textarea>
-<label for="gffiles">Photos (optional)</label><input id="gffiles" type="file" accept="image/*" multiple>
-<button class="btn-cta" type="submit" id="gfBtn">Get my flat price</button>
-</form>
-</div></section>
+<section class="form2-band" id="callback" style="border-radius:18px;margin-top:2rem">
+  <div class="form2-inner">
+    <div><h2 class="form2-title">Want a free estimate?</h2><p class="form2-sub">Leave your number and I'll call you back.</p></div>
+    <div class="form2-box" id="form2Box">
+      <div class="form2-row"><input class="f-input" type="tel" id="fphone2" placeholder="(813) 000-0000" autocomplete="tel" inputmode="tel" aria-label="Your phone number"><button class="btn-send" onclick="submitForm('fphone2',this,'form2Box')">📞 Call Me Back</button></div>
+      <div class="f-quick"><a class="f-q f-q-text" href="sms:+16562311836">💬 Text me</a><a class="f-q f-q-call" href="tel:+16562311836">📞 Call me</a></div>
+    </div>
+  </div>
+</section>
 <script>
 (function(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js';s.onload=function(){emailjs.init({publicKey:"AWfp-WF5xgbFiPQ3a"})};document.head.appendChild(s)})();
-var GF_KEY='898415147d3d93549969294a89b294d5';
-function gfShrink(f){return new Promise(function(res){var u=URL.createObjectURL(f),im=new Image();im.onload=function(){var k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',0.82).split(',')[1])};im.onerror=function(){res(null)};im.src=u})}
-function gfUpload(list){return Promise.all(Array.prototype.map.call(list,function(f){return gfShrink(f).then(function(b){if(!b)return null;var fd=new FormData();fd.append('image',b);return fetch('https://api.imgbb.com/1/upload?expiration=15552000&key='+GF_KEY,{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(j){return j&&j.success?j.data.url:null}).catch(function(){return null})})})).then(function(a){return a.filter(Boolean)})}
-function gfSend(e){e.preventDefault();var b=document.getElementById('gfBtn');b.disabled=true;b.textContent='Sending...';
-var v=function(i){return document.getElementById(i).value.trim()},files=document.getElementById('gffiles').files;
-var msg='*** ARTICLE ESTIMATE (hourly vs flat rate) ***\nArea: '+(v('gfcity')||'not specified')+'\n\nJob:\n'+v('gfnote');
-gfUpload(files).then(function(links){if(links.length)msg+='\n\nPhotos:\n'+links.join('\n');else if(files.length)msg+='\n\n[Customer added photo(s) but they could not be uploaded. Ask by phone/text.]';
-return emailjs.send('service_984008h','template_5dybn6g',{from_name:'[ARTICLE ESTIMATE] '+v('gfname'),phone:v('gfphone'),message:msg,reply_to:v('gfphone')})})
-.then(function(){document.getElementById('gfForm').style.display='none';document.getElementById('gfOk').style.display='block'})
-.catch(function(){b.disabled=false;b.textContent='Get my flat price';alert('Something went wrong. Please call us directly at (656) 231-1836')});return false}
+function submitForm(inputId,btn,boxId){var el=document.getElementById(inputId),phone=el.value.trim();
+if(phone.replace(/\D/g,'').length<10){el.style.borderColor='#ef4444';setTimeout(function(){el.style.borderColor=''},2500);return}
+var label=btn.innerHTML;btn.innerHTML='⏳ Sending...';btn.disabled=true;
+emailjs.send('service_984008h','template_5dybn6g',{from_name:'Callback request',phone:phone,message:'Customer left only a phone number via the website form. Please call back.',reply_to:phone})
+.then(function(){document.getElementById(boxId).innerHTML='<div class="form2-ok">✓ Got it! Andrew will call you back shortly.</div>'})
+.catch(function(){btn.innerHTML=label;btn.disabled=false;alert('Something went wrong. Please call us directly at (656) 231-1836')})}
 </script>
 
 
