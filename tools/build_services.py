@@ -23,7 +23,7 @@ PHONE_DISPLAY = '(656) 231-1836'
 PHONE_TEL = '+16562311836'
 GA_ID = 'G-H9H5NEZSS8'
 GA_SNIPPET = f'<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>\n<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments);}}gtag("js",new Date());gtag("config","{GA_ID}");</script>'
-VER = '20261124a'   # bump to bust browser cache of site.css/site.js
+VER = '20261215a'   # bump to bust browser cache of site.css/site.js
 AREAS = ["Wesley Chapel", "Land O' Lakes", "Zephyrhills", "Dade City", "New Tampa", "Lutz", "Odessa", "Tampa", "St. Petersburg", "Clearwater"]
 AREAS_TXT = "Wesley Chapel, Land O' Lakes, Zephyrhills, Dade City, New Tampa, Lutz, Odessa, Tampa, St. Petersburg, Clearwater"
 
@@ -1537,7 +1537,7 @@ def calc_page():
   </aside>
  </div>
 </div></section>
-<section class="sp-sec sp-alt"><div class="section-wrap rl-wrap"><div class="reveal"><div class="section-tag">TV mounting in Wesley Chapel</div><h2 class="section-title">What decides the <em>price</em></h2></div>{paras(CD.INTRO)}<h3 class="tc-h3">{CD.HOW_H}</h3>{paras(CD.HOW)}<p class="rl-p">See what a finished job looks like on the <a href="/services/tv-shelf-mounting/">TV mounting service page</a>, or read the <a href="/guides/how-to-mount-a-tv-height-wall-types/">guide to TV height and wall types</a>.</p></div></section>
+<section class="sp-sec sp-alt"><div class="section-wrap rl-wrap"><div class="reveal"><div class="section-tag">TV mounting in Wesley Chapel</div><h2 class="section-title">What decides the <em>price</em></h2></div>{paras(CD.INTRO)}<h3 class="tc-h3">{CD.HOW_H}</h3>{paras(CD.HOW)}<p class="rl-p">See what a finished job looks like on the <a href="/services/tv-shelf-mounting/">TV mounting service page</a>, or read the <a href="/guides/how-to-mount-a-tv-height-wall-types/">guide to TV height and wall types</a>. More jobs around the house? Put them all on one list with the <a href="/handyman-job-builder/">job builder</a>.</p></div></section>
 <section class="sp-sec"><div class="section-wrap rl-wrap"><div class="reveal"><div class="section-tag">Size chart</div><h2 class="section-title">{CD.SIZE_H}</h2></div>{paras(CD.SIZE_P)}{tbl}</div></section>
 <section class="sp-sec sp-alt"><div class="section-wrap rl-wrap"><div class="reveal"><div class="section-tag">FAQ</div><h2 class="section-title">TV mounting <em>questions</em></h2></div><div class="sp-faq">{faq}</div></div></section>
 <section class="cta-wrap">
@@ -1560,6 +1560,222 @@ def calc_page():
 </html>
 '''
     return head(CD.TITLE, CD.DESC, url, extra) + body
+
+# ---------------------------------------------------------------- Job builder page
+JB_JS = r'''
+(function(){
+var C = __CFG__;
+var st = {tv:{}, tvOn:false, wall:'drywall', tvAdd:{}, lightsOn:false, feet:150, mediaOn:false, media:C.media[0].id, q:{}};
+C.tiers.forEach(function(t,i){st.tv[i]=0;});
+var $=function(id){return document.getElementById(id)};
+function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
+function tvCount(){var n=0;for(var k in st.tv)n+=st.tv[k];return n;}
+function calc(){
+  var L=[], lo=0, hi=0, open=false, quotes=0;
+  if(st.tvOn && tvCount()>0){
+    var base=0, parts=[];
+    C.tiers.forEach(function(t,i){var n=st.tv[i]; if(n){base+=n*t.price; parts.push(n+' x '+t.label);} });
+    var p=base; if(st.wall==='masonry') p+=Math.round(base*C.masonry)/100;
+    var n=tvCount();
+    C.addons.forEach(function(a){ if(st.tvAdd[a.id]) p+=a.price*n; });
+    var ex=C.addons.filter(function(a){return st.tvAdd[a.id]}).map(function(a){return a.name.toLowerCase()});
+    L.push({name:'TV mounting', det:parts.join(', ')+(st.wall==='masonry'?', masonry wall':'')+(ex.length?', '+ex.join(', '):''), price:money(p)});
+    lo+=p; hi+=p;
+  }
+  if(st.lightsOn){
+    var f=Math.max(0,+st.feet||0), lp=Math.max(C.lmin, f*C.lft);
+    L.push({name:'Christmas lights', det:f+' ft of roofline'+(f*C.lft<C.lmin?' (minimum order)':''), price:money(lp)});
+    lo+=lp; hi+=lp;
+  }
+  if(st.mediaOn){
+    var m=C.media.filter(function(x){return x.id===st.media})[0];
+    L.push({name:'Media / accent wall', det:m.label, price:m.hi?money(m.lo)+'–'+money(m.hi):'from '+money(m.lo)});
+    lo+=m.lo; if(m.hi) hi+=m.hi; else {hi+=m.lo; open=true;}
+  }
+  C.quote.forEach(function(q){
+    if(st.q[q.id]){ quotes++; var n=st.q[q.id], u=q.unit&&(n===1?q.unit.replace(/(ch)es\b/g,'$1').replace(/([^s])s\b/g,'$1'):q.unit); L.push({name:q.name, det:u?(n+' '+u):'', price:'after photo'}); }
+  });
+  return {L:L, lo:lo, hi:hi, open:open, quotes:quotes};
+}
+function render(){
+  var r=calc(), ul=$('jb-lines'); ul.innerHTML='';
+  if(!r.L.length){ ul.innerHTML='<li class="jb-empty">Tick the jobs on the left to build your list.</li>'; }
+  r.L.forEach(function(x){
+    var li=document.createElement('li');
+    li.innerHTML='<span><b></b><i></i></span><em></em>';
+    li.querySelector('b').textContent=x.name; li.querySelector('i').textContent=x.det; li.querySelector('em').textContent=x.price;
+    ul.appendChild(li);
+  });
+  var t;
+  if(r.lo>0){ t=(r.hi>r.lo?money(r.lo)+'–'+money(r.hi):money(r.lo))+(r.open?'+':''); }
+  else t=r.quotes?'Free estimate':'$0';
+  $('jb-total').textContent=t;
+  $('jb-total-l').textContent=r.lo>0?(r.quotes?'Priced jobs so far':'Your estimate'):'Your estimate';
+  $('jb-more').textContent=r.quotes?(r.lo>0?'+ ':'')+r.quotes+' job'+(r.quotes>1?'s':'')+' priced after a photo, free.':'';
+  $('jb-count').textContent=r.L.length;
+  $('jb-bar-n').textContent=r.L.length+(r.L.length===1?' job':' jobs'); $('jb-bar-t').textContent=t; $('jb-bar').classList.toggle('show', r.L.length>0 && !sumVis);
+  var sms=$('jb-sms'); sms.href='sms:'+C.tel+'?&body='+encodeURIComponent('Hi Andrew, my job list: '+listText(r,'; '));
+  document.querySelectorAll('.jb-item').forEach(function(el){ el.classList.toggle('on', !!el.querySelector('.jb-chk').checked); });
+}
+function listText(r,sep){
+  if(!r.L.length) return '(nothing selected yet)';
+  return r.L.map(function(x){return x.name+(x.det?' ('+x.det+')':'')+': '+x.price}).join(sep);
+}
+var sumVis=false; if('IntersectionObserver' in window){ new IntersectionObserver(function(e){ sumVis=e[0].isIntersecting; $('jb-bar').classList.toggle('show', !sumVis && calc().L.length>0); }).observe($('jb-summary')); }
+// wiring
+document.querySelectorAll('.jb-chk').forEach(function(c){
+  c.addEventListener('change',function(){
+    var k=c.dataset.k;
+    if(k==='tv'){ st.tvOn=c.checked; if(c.checked&&!tvCount()) {st.tv[1]=1; $('jb-tvn-1').textContent=1;} }
+    else if(k==='lights') st.lightsOn=c.checked;
+    else if(k==='media') st.mediaOn=c.checked;
+    else st.q[k]=c.checked?(st.q[k]||1):0;
+    if(k!=='tv'&&k!=='lights'&&k!=='media'){ var b=$('jb-qn-'+k); if(b) b.textContent=st.q[k]||1; }
+    render();
+  });
+});
+document.querySelectorAll('.jb-step').forEach(function(b){
+  b.addEventListener('click',function(){
+    var k=b.dataset.k, d=+b.dataset.d;
+    if(k.indexOf('tv-')===0){ var i=+k.slice(3); st.tv[i]=Math.max(0,Math.min(8,st.tv[i]+d)); $('jb-tvn-'+i).textContent=st.tv[i];
+      var c=document.querySelector('.jb-chk[data-k="tv"]'); c.checked=tvCount()>0; st.tvOn=c.checked; }
+    else { st.q[k]=Math.max(1,Math.min(30,(st.q[k]||1)+d)); $('jb-qn-'+k).textContent=st.q[k];
+      var c2=document.querySelector('.jb-chk[data-k="'+k+'"]'); if(!c2.checked){c2.checked=true;} }
+    render();
+  });
+});
+document.querySelectorAll('.jb-wall').forEach(function(b){ b.addEventListener('click',function(){
+  st.wall=b.dataset.w; document.querySelectorAll('.jb-wall').forEach(function(x){x.classList.toggle('on',x===b)}); render(); }); });
+document.querySelectorAll('.jb-tvadd').forEach(function(c){ c.addEventListener('change',function(){
+  st.tvAdd[c.value]=c.checked;
+  if(c.checked && (c.value==='mount'||c.value==='mountf')){ var o=c.value==='mount'?'mountf':'mount'; st.tvAdd[o]=false; var oc=document.querySelector('.jb-tvadd[value="'+o+'"]'); if(oc) oc.checked=false; }
+  render(); }); });
+$('jb-feet').addEventListener('input',function(){ st.feet=this.value; var c=document.querySelector('.jb-chk[data-k="lights"]'); c.checked=true; st.lightsOn=true; render(); });
+document.querySelectorAll('.jb-media').forEach(function(r){ r.addEventListener('change',function(){ st.media=r.value; var c=document.querySelector('.jb-chk[data-k="media"]'); c.checked=true; st.mediaOn=true; render(); }); });
+// standard callback form, with the list attached
+window.submitForm=function(inputId,btn,boxId){
+  var el=$(inputId), phone=el.value.trim();
+  if(phone.replace(/[^0-9]/g,'').length<10){el.style.borderColor='#ef4444';setTimeout(function(){el.style.borderColor=''},2500);return}
+  var r=calc(), label=btn.innerHTML; btn.innerHTML='⏳ Sending...'; btn.disabled=true;
+  var tot=$('jb-total').textContent+($('jb-more').textContent?' '+$('jb-more').textContent:'');
+  emailjs.send('service_984008h','template_5dybn6g',{from_name:'[JOB LIST '+r.L.length+' jobs] Callback request',phone:phone,
+    message:'Job list from the website job builder:\n- '+listText(r,'\n- ')+'\n\nEstimate shown: '+tot+'\nPlease call back.',reply_to:phone})
+  .then(function(){$(boxId).innerHTML='<div class="form2-ok">✓ Got it! Andrew will call you back about your list shortly.</div>'})
+  .catch(function(){btn.innerHTML=label;btn.disabled=false;alert('Something went wrong. Please call directly at (656) 231-1836')});
+};
+render();
+})();
+'''
+
+def builder_page():
+    import builder_data as JB
+    url = f'{DOMAIN}/{JB.SLUG}/'
+    quote = [{'id': s, 'name': n, 'unit': u} for s, n, u, _ in JB.QUOTE]
+    cfg = json.dumps({'tiers': CD.TIERS, 'masonry': CD.MASONRY_PCT, 'addons': CD.ADDONS, 'lft': JB.LIGHTS_PER_FT,
+                      'lmin': JB.LIGHTS_MIN, 'media': JB.MEDIA, 'quote': quote, 'tel': PHONE_TEL})
+    faq = ''.join(f'<details class="sp-q"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in JB.FAQ)
+    fq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in JB.FAQ]}
+    bc = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+        {"@type":"ListItem","position":1,"name":"Home","item":DOMAIN+"/"},{"@type":"ListItem","position":2,"name":"Handyman job builder","item":url}]}
+    app = {"@context":"https://schema.org","@type":"WebApplication","name":"Handyman job builder","url":url,"applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@id":DOMAIN+"/#business"}}
+    extra = ''.join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in (app, fq, bc))
+    paras = lambda L: ''.join(f'<p class="rl-p">{esc(x)}</p>' for x in L)
+    ic = lambda f: f'<img class="jb-ic" src="/images/services/{f}" alt="" width="40" height="40" loading="lazy">'
+    def head_(k, name, f, tag, href):
+        return (f'<label class="jb-head"><input type="checkbox" class="jb-chk" data-k="{k}">{ic(f)}'
+                f'<span class="jb-name"><b>{esc(name)}</b><i>{tag}</i></span><span class="jb-tick" aria-hidden="true"></span></label>')
+    # TV card
+    tvrows = ''.join(f'<div class="jb-row"><span>{esc(t["label"])} <em>${t["price"]}</em></span><span class="jb-stepper"><button type="button" class="jb-step" data-k="tv-{i}" data-d="-1" aria-label="Fewer">−</button><b id="jb-tvn-{i}">0</b><button type="button" class="jb-step" data-k="tv-{i}" data-d="1" aria-label="More">+</button></span></div>' for i, t in enumerate(CD.TIERS))
+    tvadds = ''.join(f'<label class="jb-mini"><input type="checkbox" class="jb-tvadd" value="{a["id"]}"> {esc(a["name"])} <em>+${a["price"]}</em></label>' for a in CD.ADDONS)
+    tv = (f'<div class="jb-item jb-wide">{head_("tv","TV mounting","tv.png","Fixed price by screen size","/services/tv-shelf-mounting/")}'
+          f'<div class="jb-body">{tvrows}<div class="jb-seg"><button type="button" class="jb-wall on" data-w="drywall">Drywall</button><button type="button" class="jb-wall" data-w="masonry">Concrete, brick or block +{CD.MASONRY_PCT}%</button></div>'
+          f'<div class="jb-minis">{tvadds}</div><a class="jb-link" href="/{CD.SLUG}/">Need TV dimensions and height? Full TV calculator →</a></div></div>')
+    lights = (f'<div class="jb-item">{head_("lights","Christmas lights","christmas-lights.svg",f"${JB.LIGHTS_PER_FT} per foot, min ${JB.LIGHTS_MIN}","/services/christmas-light-installation/")}'
+              f'<div class="jb-body"><label class="jb-row">Roofline length <span><input id="jb-feet" type="number" min="0" max="2000" value="150" inputmode="numeric"> ft</span></label>'
+              f'<p class="jb-hint">Install, January takedown and free storage included.</p></div></div>')
+    media = (f'<div class="jb-item">{head_("media","Media or accent wall","media-wall.svg","Priced by the kind of build","/services/media-accent-walls/")}'
+             '<div class="jb-body">' + ''.join(f'<label class="jb-mini"><input type="radio" name="jb-media" class="jb-media" value="{m["id"]}"{" checked" if i==0 else ""}> {esc(m["label"])} <em>{"$"+format(m["lo"],",")+("–$"+format(m["hi"],",") if m["hi"] else "+")}</em></label>' for i, m in enumerate(JB.MEDIA)) + '</div></div>')
+    qcards = ''
+    for s, n, u, f in JB.QUOTE:
+        body = (f'<div class="jb-body"><div class="jb-row"><span>How many {esc(u)}?</span><span class="jb-stepper"><button type="button" class="jb-step" data-k="{s}" data-d="-1" aria-label="Fewer">−</button><b id="jb-qn-{s}">1</b><button type="button" class="jb-step" data-k="{s}" data-d="1" aria-label="More">+</button></span></div></div>') if u else ''
+        qcards += f'<div class="jb-item">{head_(s, n, f, "Price after a photo", "/services/"+s+"/")}{body}</div>'
+    body = f'''<body>
+{nav_html()}
+<main>
+<section class="sp-hero">
+  <div class="section-wrap sp-hero-inner">
+    <div>
+      <div class="sp-crumbs"><a href="/">Home</a> <span>›</span> Job builder</div>
+      <h1 class="sp-h1">{JB.H1}</h1>
+      <p class="sp-lead">{esc(JB.LEAD)}</p>
+    </div>
+  </div>
+</section>
+<section class="sp-sec"><div class="section-wrap">
+ <div class="jb-grid">
+  <div>
+   <h2 class="jb-h2">Fixed-price jobs</h2>
+   <div class="jb-list">{tv}{lights}{media}</div>
+   <h2 class="jb-h2">Repairs and installs <span>free estimate after a photo</span></h2>
+   <div class="jb-list">{qcards}</div>
+  </div>
+  <aside class="tc-right" id="jb-summary">
+   <div class="tc-result">
+    <div class="jb-top"><span>Your list</span><b id="jb-count">0</b></div>
+    <ul class="jb-lines" id="jb-lines"></ul>
+    <div class="tc-total-l" id="jb-total-l">Your estimate</div>
+    <div class="tc-total jb-total" id="jb-total">$0</div>
+    <p class="jb-more" id="jb-more"></p>
+    <p class="tc-note">One visit, one flat price for the whole list, confirmed before any work starts.</p>
+   </div>
+   <section class="form2-band jb-form" id="callback">
+    <div class="form2-inner">
+     <div><h2 class="form2-title">Want a free estimate?</h2><p class="form2-sub">Leave your number and I'll call you back about your list.</p></div>
+     <div class="form2-box" id="form2Box">
+      <div class="form2-row"><input class="f-input" type="tel" id="fphone2" placeholder="(813) 000-0000" autocomplete="tel" inputmode="tel" aria-label="Your phone number"><button class="btn-send" onclick="submitForm('fphone2',this,'form2Box')">📞 Call Me Back</button></div>
+      <div class="f-quick"><a class="f-q f-q-text" id="jb-sms" href="sms:{PHONE_TEL}">💬 Text me</a><a class="f-q f-q-call" href="tel:{PHONE_TEL}">📞 Call me</a></div>
+     </div>
+    </div>
+   </section>
+  </aside>
+ </div>
+</div></section>
+<a class="jb-bar" id="jb-bar" href="#jb-summary"><span><b id="jb-bar-n">0</b> on your list · <b id="jb-bar-t"></b></span><em>Send the list ↓</em></a>
+<section class="sp-sec sp-alt"><div class="section-wrap rl-wrap"><div class="reveal"><div class="section-tag">One visit, whole list</div><h2 class="section-title">Why send the <em>whole list</em></h2></div>{paras(JB.INTRO)}<p class="rl-p">Curious how I price a visit? Read <a href="/guides/handyman-hourly-rate-vs-flat-rate/">why I quote a flat price instead of an hourly rate</a>.</p></div></section>
+<section class="sp-sec"><div class="section-wrap rl-wrap"><div class="reveal"><div class="section-tag">FAQ</div><h2 class="section-title">Job list <em>questions</em></h2></div><div class="sp-faq">{faq}</div></div></section>
+</main>
+{footer_html()}
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>emailjs.init({{ publicKey: "AWfp-WF5xgbFiPQ3a" }});</script>
+<script>{JB_JS.replace('__CFG__', cfg)}</script>
+<script src="/site.js?v={VER}" defer></script>
+</body>
+</html>
+'''
+    return head(JB.TITLE, JB.DESC, url, extra) + body
+
+
+# ---------------------------------------------------------------- Home page blog carousel
+def home_blog_section():
+    items = [(a['date'], f'/guides/{a["slug"]}/', a['title'], a['lead'], f'/images/{a["hero"]}', a['hero_alt'], 'Guide', 'Read the guide →') for a in AD.ARTICLES]
+    items.append((GD.DATE, f'/guides/{GD.SLUG}/', GD.TITLE, GD.LEAD, '/images/hero-andrew.jpg', 'Andrew, handyman in Wesley Chapel', 'Guide', 'Read the guide →'))
+    items += [(p['date'], f'/posts/{p["slug"]}/', p['title'], p['svc_name'], f'/images/{p["photos"][0][0]}', p['photos'][0][1], 'Project', 'See the project →') for p in PD.PROJECTS if p.get('photos')]
+    items.sort(key=lambda x: x[0], reverse=True)
+    cards = ''.join(f'<a class="blog-card" href="{u}"><img src="{i}" alt="{esc(al)}" width="600" height="400" loading="lazy"{SVGSTYLE if i.endswith(".svg") else ""}><div class="blog-card-b"><span class="blog-tag">{tag}</span><h3>{esc(t)}</h3><p>{esc(l)}</p><span class="blog-more">{more}</span></div></a>' for _, u, t, l, i, al, tag, more in items)
+    return ('<section class="pad" id="from-blog"><div class="section-wrap"><div class="rev-block bc-block reveal"><div class="rev-block-head">'
+            '<div><div class="section-tag">From the blog</div><h2 class="section-title">Guides from <em>real jobs</em></h2></div>'
+            '<div class="rev-head-right"><a class="rev-ext" href="/blog/">All guides &amp; projects →</a>'
+            '<button class="rev-arrow" data-dir="-1" aria-label="Previous articles">&#8592;</button><button class="rev-arrow" data-dir="1" aria-label="Next articles">&#8594;</button></div></div>'
+            f'<div class="rev-track bc-track">{cards}</div></div></div>'
+            '<script>(function(){var b=document.querySelector(".bc-block"),t=b.querySelector(".bc-track");b.querySelectorAll(".rev-arrow").forEach(function(a){a.addEventListener("click",function(){t.scrollBy({left:(+a.dataset.dir)*t.clientWidth*0.9,behavior:"smooth"})})})})();</script></section>')
+
+def patch_home():
+    import re as _re
+    h = open('index.html', encoding='utf-8').read()
+    new = home_blog_section()
+    h2, n = _re.subn(r'<section class="pad" id="from-blog">.*?</section>', lambda m: new, h, count=1, flags=_re.S)
+    if n != 1: raise SystemExit('home: #from-blog section not found')
+    if h2 != h: open('index.html', 'w', encoding='utf-8').write(h2)
 
 def subscription_page():
     url = f'{DOMAIN}/subscription/'
@@ -1850,6 +2066,10 @@ def main():
         open(f'locations/{_loc}/{_d["slug"]}/index.html','w',encoding='utf-8').write(loc_service_page(_d, _loc, _city, _pages))
     os.makedirs(CD.SLUG, exist_ok=True)
     open(CD.SLUG+'/index.html','w',encoding='utf-8').write(calc_page())
+    import builder_data as JB
+    os.makedirs(JB.SLUG, exist_ok=True)
+    open(JB.SLUG+'/index.html','w',encoding='utf-8').write(builder_page())
+    patch_home()
     os.makedirs('subscription', exist_ok=True)
     open('subscription/index.html','w',encoding='utf-8').write(subscription_page())
     os.makedirs('posts', exist_ok=True)
@@ -1859,7 +2079,7 @@ def main():
         open('posts/'+pr['slug']+'/index.html','w',encoding='utf-8').write(post_page(pr))
     os.makedirs('faq', exist_ok=True)
     open('faq/index.html','w',encoding='utf-8').write(faq_page())
-    urls = [DOMAIN + '/', DOMAIN + '/faq/', DOMAIN + '/about/', f'{DOMAIN}/guides/{GD.SLUG}/',] + [f'{DOMAIN}/guides/{a["slug"]}/' for a in AD.ARTICLES] + [f'{DOMAIN}/blog/', f'{DOMAIN}/subscription/', f'{DOMAIN}/gift/', f'{DOMAIN}/{RD.SLUG}/', f'{DOMAIN}/{CD.SLUG}/', f'{DOMAIN}/posts/'] + [f'{DOMAIN}/posts/{p["slug"]}/' for p in PD.PROJECTS] + [f'{DOMAIN}/services/{s["slug"]}/' for s in S] + [f'{DOMAIN}/locations/{l["slug"]}/' for l in LOCS] + [f'{DOMAIN}/locations/{_l}/{d["slug"]}/' for _l,_c,_p in SETS for d in _p]
+    urls = [DOMAIN + '/', DOMAIN + '/faq/', DOMAIN + '/about/', f'{DOMAIN}/guides/{GD.SLUG}/',] + [f'{DOMAIN}/guides/{a["slug"]}/' for a in AD.ARTICLES] + [f'{DOMAIN}/blog/', f'{DOMAIN}/subscription/', f'{DOMAIN}/gift/', f'{DOMAIN}/{RD.SLUG}/', f'{DOMAIN}/{CD.SLUG}/', f'{DOMAIN}/handyman-job-builder/', f'{DOMAIN}/posts/'] + [f'{DOMAIN}/posts/{p["slug"]}/' for p in PD.PROJECTS] + [f'{DOMAIN}/services/{s["slug"]}/' for s in S] + [f'{DOMAIN}/locations/{l["slug"]}/' for l in LOCS] + [f'{DOMAIN}/locations/{_l}/{d["slug"]}/' for _l,_c,_p in SETS for d in _p]
     import re as _re, html as _html
     _LM = {f'{DOMAIN}/guides/{a["slug"]}/': a['date'] for a in AD.ARTICLES}
     _LM.update({f'{DOMAIN}/posts/{p["slug"]}/': p['date'] for p in PD.PROJECTS})
@@ -1896,6 +2116,7 @@ Notes: Andrew does not do work that legally requires a licensed electrician or p
 
 ## Pricing published on the site
 - TV mounting (standard drywall): $80 up to 55 inches, $120 for 56 to 65 inches, $150 for 66 to 85 inches, $250 for 86 inches and larger. Concrete, brick or block walls add 10 percent. Instant price: {DOMAIN}/{CD.SLUG}/
+- Several jobs in one visit: build the whole to-do list and send it in one request at {DOMAIN}/handyman-job-builder/
 - Christmas light installation (professional C9 lights): $7 per linear foot, minimum order $400, a typical whole-roofline home from about $700. Includes installation, takedown in January and storage; the lights belong to the customer. Putting the same lights up again the next year is $5 per foot. 4-year guarantee: burned-out bulbs are replaced free. Price calculator and photos: {DOMAIN}/services/christmas-light-installation/#costcalc
 - Media & accent walls: accent wall with TV mounting and mantel from $1,500; full media wall typically $3,500 to $4,000; large custom projects $6,000 to $10,000+. See {DOMAIN}/services/media-accent-walls/
 - Handyman subscription: Basic $99/month (up to 2 hours), Plus $199/month (up to 4 hours), Home $299/month (up to 6 hours). Unused hours roll over for up to 3 months. See {DOMAIN}/subscription/
