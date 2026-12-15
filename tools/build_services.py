@@ -1565,7 +1565,7 @@ def calc_page():
 JB_JS = r'''
 (function(){
 var C = __CFG__;
-var st = {tv:{}, tvOn:false, wall:'drywall', tvAdd:{}, lightsOn:false, feet:150, mediaOn:false, media:C.media[0].id, q:{}};
+var st = {sqft:200, tv:{}, tvOn:false, wall:'drywall', tvAdd:{}, lightsOn:false, feet:150, mediaOn:false, media:C.media[0].id, q:{}};
 C.tiers.forEach(function(t,i){st.tv[i]=0;});
 var $=function(id){return document.getElementById(id)};
 function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
@@ -1592,8 +1592,14 @@ function calc(){
     L.push({name:'Media / accent wall', det:m.label, price:m.hi?money(m.lo)+'–'+money(m.hi):'from '+money(m.lo)});
     lo+=m.lo; if(m.hi) hi+=m.hi; else {hi+=m.lo; open=true;}
   }
-  C.quote.forEach(function(q){
-    if(st.q[q.id]){ quotes++; var n=st.q[q.id], u=q.unit&&(n===1?q.unit.replace(/(ch)es\b/g,'$1').replace(/([^s])s\b/g,'$1'):q.unit); L.push({name:q.name, det:u?(n+' '+u):'', price:'after photo'}); }
+  C.items.forEach(function(q){
+    var n=st.q[q.id]; if(!n) return;
+    var u=q.unit&&(n===1?q.unit.replace(/(ch)es\b/g,'$1').replace(/([^s])s\b/g,'$1'):q.unit), det=u?(n+' '+u):'', pr;
+    if(q.kind==='sqft'){ var a=Math.max(0,+st.sqft||0), v=a*q.rate; det=a+' sq ft'; pr='from '+money(v)+' + materials'; lo+=v; hi+=v; open=true; }
+    else if(q.kind==='table'){ var v2=q.table[String(Math.min(n,q.max))]; pr=money(v2); lo+=v2; hi+=v2; }
+    else if(q.lo==null){ quotes++; pr='after photo'; }
+    else { var a1=q.lo*n, b1=q.hi*n; pr=a1===b1?money(a1):money(a1)+'–'+money(b1); lo+=a1; hi+=b1; }
+    L.push({name:q.name, det:det, price:pr});
   });
   return {L:L, lo:lo, hi:hi, open:open, quotes:quotes};
 }
@@ -1639,7 +1645,7 @@ document.querySelectorAll('.jb-step').forEach(function(b){
     var k=b.dataset.k, d=+b.dataset.d;
     if(k.indexOf('tv-')===0){ var i=+k.slice(3); st.tv[i]=Math.max(0,Math.min(8,st.tv[i]+d)); $('jb-tvn-'+i).textContent=st.tv[i];
       var c=document.querySelector('.jb-chk[data-k="tv"]'); c.checked=tvCount()>0; st.tvOn=c.checked; }
-    else { st.q[k]=Math.max(1,Math.min(30,(st.q[k]||1)+d)); $('jb-qn-'+k).textContent=st.q[k];
+    else { var it=C.items.filter(function(x){return x.id===k})[0]; st.q[k]=Math.max(1,Math.min(it&&it.max||30,(st.q[k]||1)+d)); $('jb-qn-'+k).textContent=st.q[k];
       var c2=document.querySelector('.jb-chk[data-k="'+k+'"]'); if(!c2.checked){c2.checked=true;} }
     render();
   });
@@ -1650,6 +1656,7 @@ document.querySelectorAll('.jb-tvadd').forEach(function(c){ c.addEventListener('
   st.tvAdd[c.value]=c.checked;
   if(c.checked && (c.value==='mount'||c.value==='mountf')){ var o=c.value==='mount'?'mountf':'mount'; st.tvAdd[o]=false; var oc=document.querySelector('.jb-tvadd[value="'+o+'"]'); if(oc) oc.checked=false; }
   render(); }); });
+var sq=$('jb-sqft'); if(sq) sq.addEventListener('input',function(){ st.sqft=this.value; var c=document.querySelector('.jb-chk[data-k="painting"]'); c.checked=true; st.q.painting=1; render(); });
 $('jb-feet').addEventListener('input',function(){ st.feet=this.value; var c=document.querySelector('.jb-chk[data-k="lights"]'); c.checked=true; st.lightsOn=true; render(); });
 document.querySelectorAll('.jb-media').forEach(function(r){ r.addEventListener('change',function(){ st.media=r.value; var c=document.querySelector('.jb-chk[data-k="media"]'); c.checked=true; st.mediaOn=true; render(); }); });
 // standard callback form, with the list attached
@@ -1670,9 +1677,9 @@ render();
 def builder_page():
     import builder_data as JB
     url = f'{DOMAIN}/{JB.SLUG}/'
-    quote = [{'id': s, 'name': n, 'unit': u} for s, n, u, _ in JB.QUOTE]
+    items = [{k: v for k, v in it.items() if k not in ('icon','tag','note')} for it in JB.ITEMS]
     cfg = json.dumps({'tiers': CD.TIERS, 'masonry': CD.MASONRY_PCT, 'addons': CD.ADDONS, 'lft': JB.LIGHTS_PER_FT,
-                      'lmin': JB.LIGHTS_MIN, 'media': JB.MEDIA, 'quote': quote, 'tel': PHONE_TEL})
+                      'lmin': JB.LIGHTS_MIN, 'media': JB.MEDIA, 'items': items, 'tel': PHONE_TEL})
     faq = ''.join(f'<details class="sp-q"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q, a in JB.FAQ)
     fq = {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in JB.FAQ]}
     bc = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -1695,10 +1702,23 @@ def builder_page():
               f'<p class="jb-hint">Install, January takedown and free storage included.</p></div></div>')
     media = (f'<div class="jb-item">{head_("media","Media or accent wall","media-wall.svg","Priced by the kind of build","/services/media-accent-walls/")}'
              '<div class="jb-body">' + ''.join(f'<label class="jb-mini"><input type="radio" name="jb-media" class="jb-media" value="{m["id"]}"{" checked" if i==0 else ""}> {esc(m["label"])} <em>{"$"+format(m["lo"],",")+("–$"+format(m["hi"],",") if m["hi"] else "+")}</em></label>' for i, m in enumerate(JB.MEDIA)) + '</div></div>')
-    qcards = ''
-    for s, n, u, f in JB.QUOTE:
-        body = (f'<div class="jb-body"><div class="jb-row"><span>How many {esc(u)}?</span><span class="jb-stepper"><button type="button" class="jb-step" data-k="{s}" data-d="-1" aria-label="Fewer">−</button><b id="jb-qn-{s}">1</b><button type="button" class="jb-step" data-k="{s}" data-d="1" aria-label="More">+</button></span></div></div>') if u else ''
-        qcards += f'<div class="jb-item">{head_(s, n, f, "Price after a photo", "/services/"+s+"/")}{body}</div>'
+    def per(it):
+        if it.get('tag'): return esc(it['tag'])
+        if it['lo'] is None: return 'Price after a photo'
+        one = it['unit'].replace('ches', 'ch').rstrip('s') if it.get('unit') else 'job'
+        return f"${it['lo']}" + (f"–${it['hi']}" if it['hi'] != it['lo'] else '') + f" per {esc(one.split(' or ')[0])}"
+    def card(it):
+        k = it['kind']; body = ''
+        if k == 'sqft':
+            body = '<label class="jb-row">Area to paint <span><input id="jb-sqft" type="number" min="0" max="20000" value="200" inputmode="numeric"> sq ft</span></label>'
+        elif k in ('count', 'table'):
+            body = f'<div class="jb-row"><span>How many {esc(it["unit"])}?</span><span class="jb-stepper"><button type="button" class="jb-step" data-k="{it["id"]}" data-d="-1" aria-label="Fewer">−</button><b id="jb-qn-{it["id"]}">1</b><button type="button" class="jb-step" data-k="{it["id"]}" data-d="1" aria-label="More">+</button></span></div>'
+            if it.get('max'): body += f'<p class="jb-hint">More than {it["max"]}? Mention it when I call, the price is confirmed after a photo.</p>'
+        if it.get('note'): body += f'<p class="jb-fine">{esc(it["note"])}</p>'
+        body = f'<div class="jb-body">{body}</div>' if body else ''
+        return f'<div class="jb-item">{head_(it["id"], it["name"], it["icon"], per(it), "")}{body}</div>'
+    pcards = ''.join(card(it) for it in JB.ITEMS if it.get('lo') is not None or it['kind'] in ('sqft', 'table'))
+    qcards = ''.join(card(it) for it in JB.ITEMS if it.get('lo', 0) is None)
     body = f'''<body>
 {nav_html()}
 <main>
@@ -1714,9 +1734,9 @@ def builder_page():
 <section class="sp-sec"><div class="section-wrap">
  <div class="jb-grid">
   <div>
-   <h2 class="jb-h2">Fixed-price jobs</h2>
-   <div class="jb-list">{tv}{lights}{media}</div>
-   <h2 class="jb-h2">Repairs and installs <span>free estimate after a photo</span></h2>
+   <h2 class="jb-h2">Jobs with a price</h2>
+   <div class="jb-list">{tv}{pcards}{lights}{media}</div>
+   <h2 class="jb-h2">Bigger repairs <span>free estimate after a photo</span></h2>
    <div class="jb-list">{qcards}</div>
   </div>
   <aside class="tc-right" id="jb-summary">

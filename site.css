@@ -1228,3 +1228,4 @@ a.about-svc{text-decoration:none}a.about-svc:hover{background:var(--blue-mid);co
  .jb-bar em{font-style:normal;font-weight:700;color:#ffd27a;white-space:nowrap}
  .tc-right{position:static}
 }
+.jb-fine{font-size:.72rem;line-height:1.35;color:var(--text-light,#7a8a9c);margin:6px 0 0}
