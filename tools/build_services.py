@@ -1254,8 +1254,13 @@ def blog_cards():
     """All blog entries: long guides first, then project posts."""
     items = [(f'/guides/{a["slug"]}/', a['title'], a['lead'], f'/images/{a["hero"]}', a['hero_alt'], 'Guide') for a in AD.ARTICLES]
     items.append((f'/guides/{GD.SLUG}/', GD.TITLE, GD.LEAD, '/images/hero-andrew.jpg', 'Andrew, handyman in Wesley Chapel', 'Guide'))
-    cards = ''.join(f'<a class="blog-card" href="{u}"><img src="{i}" alt="{esc(al)}" width="600" height="400" loading="lazy"{SVGSTYLE if i.endswith(".svg") else ""}><div class="blog-card-b"><span class="blog-tag">{tag}</span><h3>{esc(t)}</h3><p>{esc(l)}</p><span class="blog-more">Read the guide →</span></div></a>' for u,t,l,i,al,tag in items)
-    cards += ''.join(f'<a class="blog-card{"" if o.get("photos") else " blog-card-text"}" href="/posts/{o["slug"]}/">' + (f'<img src="/images/{o["photos"][0][0]}" alt="{esc(o["photos"][0][1])}" width="600" height="400" loading="lazy">' if o.get("photos") else '') + f'<div class="blog-card-b"><span class="blog-tag">Project · {o["date"]}</span><h3>{esc(o["title"])}</h3><p>{esc(o["svc_name"])}</p><span class="blog-more">Read more →</span></div></a>' for o in PD.PROJECTS)
+    gcards = [f'<a class="blog-card" href="{u}"><img src="{i}" alt="{esc(al)}" width="600" height="400" loading="lazy"{SVGSTYLE if i.endswith(".svg") else ""}><div class="blog-card-b"><span class="blog-tag">{tag}</span><h3>{esc(t)}</h3><p>{esc(l)}</p><span class="blog-more">Read the guide →</span></div></a>' for u,t,l,i,al,tag in items]
+    pcards = [f'<a class="blog-card{"" if o.get("photos") else " blog-card-text"}" href="/posts/{o["slug"]}/">' + (f'<img src="/images/{o["photos"][0][0]}" alt="{esc(o["photos"][0][1])}" width="600" height="400" loading="lazy">' if o.get("photos") else '') + f'<div class="blog-card-b"><span class="blog-tag">Project · {o["date"]}</span><h3>{esc(o["title"])}</h3><p>{esc(o["svc_name"])}</p><span class="blog-more">Read more →</span></div></a>' for o in PD.PROJECTS]
+    # mix guides and projects (alternate) instead of all guides first
+    cards = ''
+    while gcards or pcards:
+        if gcards: cards += gcards.pop(0)
+        if pcards: cards += pcards.pop(0)
     return cards
 
 def blog_page():
@@ -1787,12 +1792,6 @@ def home_blog_section():
     items.append((GD.DATE, f'/guides/{GD.SLUG}/', GD.TITLE, GD.LEAD, '/images/hero-andrew.jpg', 'Andrew, handyman in Wesley Chapel', 'Guide', 'Read the guide →'))
     items += [(p['date'], f'/posts/{p["slug"]}/', p['title'], p['svc_name'], f'/images/{p["photos"][0][0]}', p['photos'][0][1], 'Project', 'See the project →') for p in PD.PROJECTS if p.get('photos')]
     items.sort(key=lambda x: x[0], reverse=True)
-    # mix guides and projects (alternate) so the carousel is not a block of one kind
-    _g = [x for x in items if x[6] == 'Guide']; _p = [x for x in items if x[6] == 'Project']
-    items = []
-    while _g or _p:
-        if _g: items.append(_g.pop(0))
-        if _p: items.append(_p.pop(0))
     cards = ''.join(f'<a class="blog-card" href="{u}"><img src="{i}" alt="{esc(al)}" width="600" height="400" loading="lazy"{SVGSTYLE if i.endswith(".svg") else ""}><div class="blog-card-b"><span class="blog-tag">{tag}</span><h3>{esc(t)}</h3><p>{esc(l)}</p><span class="blog-more">{more}</span></div></a>' for _, u, t, l, i, al, tag, more in items)
     return ('<section class="pad" id="from-blog"><div class="section-wrap"><div class="rev-block bc-block reveal"><div class="rev-block-head">'
             '<div><div class="section-tag">From the blog</div><h2 class="section-title">Guides from <em>real jobs</em></h2></div>'
