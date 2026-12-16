@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Редактор статей — Andrew Handyman</title>
+<link rel="icon" href="/favicon-32.png">
+<link rel="stylesheet" href="/site.css">
+<style>
+:root{--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--bg:#f1f5f9;--acc:#f59e0b;--accd:#b45309;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body.adm{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.adm-top{background:#0f172a;color:#fff;padding:.8rem 1rem;display:flex;align-items:center;gap:.8rem;position:sticky;top:0;z-index:20}
+.adm-top b{font-size:1.05rem;flex:1}
+.adm-top button,.adm-top a{background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:8px;padding:.45rem .8rem;font:inherit;font-size:.9rem;cursor:pointer;text-decoration:none}
+.wrap{max-width:860px;margin:0 auto;padding:1rem}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.1rem;margin-bottom:1rem}
+.card h2{margin:0 0 .6rem;font-size:1.1rem}
+label.f{display:block;font-weight:600;font-size:.9rem;margin:.9rem 0 .25rem}
+label.f small{font-weight:400;color:var(--mut)}
+input[type=text],input[type=date],input[type=password],textarea{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:.65rem .75rem;font:inherit;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--acc)}
+textarea{resize:vertical;min-height:90px}
+#body{min-height:340px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;line-height:1.55}
+.btn{border:0;border-radius:10px;padding:.7rem 1.1rem;font:inherit;font-weight:700;cursor:pointer;background:var(--acc);color:#1c1917}
+.btn.sec{background:#e2e8f0;color:var(--ink);font-weight:600}
+.btn.bad{background:#fee2e2;color:var(--bad);font-weight:600}
+.btn.sm{padding:.4rem .7rem;font-size:.85rem}
+.btn:disabled{opacity:.5;cursor:wait}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.tb{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.4rem}
+.tb button{border:1px solid var(--line);background:#f8fafc;border-radius:8px;padding:.35rem .65rem;font:inherit;font-size:.88rem;cursor:pointer}
+.tb button:hover{border-color:var(--acc)}
+.hint{color:var(--mut);font-size:.85rem;margin:.3rem 0 0}
+.heroprev{margin-top:.5rem;max-width:320px;border-radius:10px;border:1px solid var(--line);display:none}
+.art{display:flex;gap:.7rem;align-items:center;padding:.7rem 0;border-top:1px solid var(--line)}
+.art:first-child{border-top:0}
+.art .t{flex:1;min-width:0}.art .t b{display:block;overflow:hidden;text-overflow:ellipsis}
+.art .t span{color:var(--mut);font-size:.83rem}
+.faqrow{border:1px solid var(--line);border-radius:10px;padding:.6rem;margin-bottom:.6rem;background:#f8fafc}
+.faqrow textarea{min-height:60px;margin-top:.4rem}
+#msg{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);background:#0f172a;color:#fff;padding:.8rem 1.1rem;border-radius:12px;max-width:92vw;z-index:50;display:none;box-shadow:0 8px 30px rgba(0,0,0,.3)}
+#msg.err{background:var(--bad)}#msg.ok{background:var(--ok)}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.6);display:none;align-items:center;justify-content:center;z-index:40;padding:1rem}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:14px;padding:1.2rem;width:100%;max-width:480px}
+.modal img{max-width:100%;max-height:200px;border-radius:8px;display:block;margin-bottom:.4rem}
+.pv{background:#fff;border:1px solid var(--line);border-radius:14px;padding:1.2rem}
+.pv h1{margin-top:0}
+.pv .post-fig img{max-width:100%;height:auto}
+.steps li{margin:.4rem 0}
+code{background:#f1f5f9;padding:.1rem .35rem;border-radius:5px;font-size:.88em}
+.hide{display:none!important}
+</style>
+</head>
+<body class="adm">
+<div class="adm-top">
+  <b>✍️ Редактор статей</b>
+  <a href="/blog/" target="_blank">Блог</a>
+  <button id="btnSettings">⚙︎</button>
+</div>
+<div class="wrap">
+
+  <!-- Настройка доступа -->
+  <section id="vSetup" class="card hide">
+    <h2>Один раз: подключить доступ к сайту</h2>
+    <p>Чтобы редактор мог публиковать, ему нужен «ключ» от репозитория сайта. Ключ хранится только в этом браузере и никуда больше не отправляется, кроме GitHub.</p>
+    <ol class="steps">
+      <li>Откройте <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Fine-grained token</a> (войдите в свой GitHub).</li>
+      <li><b>Token name:</b> <code>site-editor</code>. <b>Expiration:</b> 1 год.</li>
+      <li><b>Repository access → Only select repositories</b> → выберите <code>vdhomeservices</code>.</li>
+      <li><b>Permissions → Repository permissions → Contents: Read and write</b> (больше ничего не нужно).</li>
+      <li>Нажмите <b>Generate token</b>, скопируйте его и вставьте ниже.</li>
+    </ol>
+    <label class="f">Ключ (token)</label>
+    <input type="password" id="tok" placeholder="github_pat_..." autocomplete="off">
+    <div class="row" style="margin-top:.8rem"><button class="btn" id="btnTok">Проверить и сохранить</button></div>
+  </section>
+
+  <!-- Список статей -->
+  <section id="vList" class="hide">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0">Мои статьи</h2><button class="btn" id="btnNew">+ Новая статья</button></div>
+      <div id="list" style="margin-top:.6rem"><p class="hint">Загружаю…</p></div>
+      <p class="hint">Здесь показаны статьи, созданные в этом редакторе. Старые статьи сайта редактирует Claude.</p>
+    </div>
+  </section>
+
+  <!-- Редактор -->
+  <section id="vEdit" class="hide">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2 style="margin:0" id="editTitle">Новая статья</h2><button class="btn sec sm" id="btnBack">← К списку</button></div>
+
+      <label class="f">Заголовок <small>(по-английски, как будет на сайте)</small></label>
+      <input type="text" id="title" maxlength="110" placeholder="How Much Does It Cost to Mount a TV in Wesley Chapel?">
+
+      <label class="f">Короткое описание <small>(1–2 предложения: под заголовком, в карточке блога и в Google)</small></label>
+      <textarea id="lead" maxlength="300" style="min-height:70px"></textarea>
+
+      <div class="row" style="margin-top:.2rem">
+        <div style="flex:1;min-width:150px"><label class="f">Дата</label><input type="date" id="date"></div>
+        <div style="flex:2;min-width:200px"><label class="f">Адрес статьи <small>(создаётся сам)</small></label><input type="text" id="slug" placeholder="how-much-does-it-cost..."></div>
+      </div>
+
+      <label class="f">Главное фото</label>
+      <div class="row"><button class="btn sec" id="btnHero">📷 Выбрать фото</button><span id="heroName" class="hint"></span></div>
+      <img id="heroPrev" class="heroprev" alt="">
+      <label class="f">Что на фото <small>(по-английски, для Google; например: «Handyman mounting a TV on a brick wall in Wesley Chapel»)</small></label>
+      <input type="text" id="heroAlt" maxlength="160">
+    </div>
+
+    <div class="card">
+      <h2>Текст статьи</h2>
+      <div class="tb">
+        <button data-w="h2">Заголовок раздела</button>
+        <button data-w="b"><b>Жирный</b></button>
+        <button data-w="i"><i>Курсив</i></button>
+        <button data-w="ul">• Список</button>
+        <button data-w="a">🔗 Ссылка</button>
+        <button data-w="img">📷 Фото в текст</button>
+      </div>
+      <textarea id="body" placeholder="Пишите обычным текстом. Пустая строка — новый абзац.&#10;&#10;## Заголовок раздела&#10;&#10;Текст раздела..."></textarea>
+      <p class="hint">Пустая строка — новый абзац · <code>## Заголовок</code> — раздел (из них сам соберётся оглавление) · <code>**жирный**</code> · <code>- пункт</code> для списка. Форма «Call me back» и кнопки внизу добавятся сами.</p>
+    </div>
+
+    <div class="card">
+      <h2>Вопросы и ответы <small style="font-weight:400;color:var(--mut)">(необязательно, но хорошо для Google)</small></h2>
+      <div id="faq"></div>
+      <button class="btn sec sm" id="btnFaq">+ Добавить вопрос</button>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button class="btn" id="btnPub">🚀 Опубликовать</button>
+        <button class="btn sec" id="btnPrev">👁 Предпросмотр</button>
+        <button class="btn bad sm hide" id="btnDel">Удалить статью</button>
+      </div>
+      <p class="hint" id="pubHint">После публикации сайт пересобирается сам, статья появится через 3–4 минуты.</p>
+    </div>
+    <div id="pv" class="pv hide"></div>
+  </section>
+</div>
+
+<!-- Окно: подпись к фото -->
+<div class="modal" id="mdImg"><div class="box">
+  <img id="mdPrev" alt="">
+  <label class="f" style="margin-top:.2rem">Что на фото <small>(по-английски, обязательно)</small></label>
+  <input type="text" id="mdAlt" maxlength="160" placeholder="Finished TV mount above a brick fireplace">
+  <label class="f">Подпись под фото <small>(необязательно)</small></label>
+  <input type="text" id="mdCap" maxlength="160">
+  <div class="row" style="margin-top:.9rem"><button class="btn" id="mdOk">Вставить</button><button class="btn sec" id="mdNo">Отмена</button></div>
+</div></div>
+
+<input type="file" id="fileHero" accept="image/*" class="hide">
+<input type="file" id="fileBody" accept="image/*" class="hide">
+<div id="msg"></div>
+
+<script>
+(function(){
+'use strict';
+var REPO='AndreyVdovikov/vdhomeservices', BR='main';
+var $=function(i){return document.getElementById(i)};
+var token=''; try{token=localStorage.getItem('adm_token')||''}catch(e){}
+var pending={};            // имя файла -> {b64, url}
+var cur=null;              // редактируемая статья
+var isNew=true, slugTouched=false;
+
+/* ---------- утилиты ---------- */
+function msg(t,cls,ms){var m=$('msg');m.textContent=t;m.className=cls||'';m.style.display='block';clearTimeout(msg.t);if(ms!==0)msg.t=setTimeout(function(){m.style.display='none'},ms||4000)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function slugify(s){
+  var tr={а:'a',б:'b',в:'v',г:'g',д:'d',е:'e',ё:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'n',о:'o',п:'p',р:'r',с:'s',т:'t',у:'u',ф:'f',х:'h',ц:'c',ч:'ch',ш:'sh',щ:'sch',ы:'y',э:'e',ю:'yu',я:'ya',ь:'',ъ:''};
+  s=String(s).toLowerCase().replace(/[а-яё]/g,function(c){return tr[c]||''});
+  return s.replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,70).replace(/-+$/,'');
+}
+function today(){return new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,10)}
+function show(v){['vSetup','vList','vEdit'].forEach(function(x){$(x).classList.toggle('hide',x!==v)})}
+function clean(s){return String(s).replace(/[|\[\]\n\r]+/g,' ').replace(/\s+/g,' ').trim()}
+
+/* ---------- GitHub API ---------- */
+function gh(path,opt){
+  opt=opt||{};
+  var h={'Authorization':'Bearer '+token,'Accept':opt.raw?'application/vnd.github.raw+json':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+  if(opt.body)h['Content-Type']='application/json';
+  return fetch('https://api.github.com/repos/'+REPO+path,{method:opt.method||'GET',headers:h,body:opt.body?JSON.stringify(opt.body):undefined,cache:'no-store'}).then(function(r){
+    if(r.status===404&&opt.soft)return null;
+    if(!r.ok)return r.text().then(function(t){var e=new Error(r.status+': '+t.slice(0,180));e.status=r.status;throw e});
+    return opt.raw?r.text():r.json();
+  });
+}
+function commit(files,deletes,message,attempt){
+  attempt=attempt||0;
+  var head,baseTree;
+  return gh('/git/ref/heads/'+BR).then(function(ref){head=ref.object.sha;return gh('/git/commits/'+head)}).then(function(c){
+    baseTree=c.tree.sha;
+    return Promise.all(files.map(function(f){
+      return gh('/git/blobs',{method:'POST',body:f.b64?{content:f.b64,encoding:'base64'}:{content:f.text,encoding:'utf-8'}}).then(function(b){return {path:f.path,mode:'100644',type:'blob',sha:b.sha}});
+    }));
+  }).then(function(entries){
+    deletes.forEach(function(p){entries.push({path:p,mode:'100644',type:'blob',sha:null})});
+    return gh('/git/trees',{method:'POST',body:{base_tree:baseTree,tree:entries}});
+  }).then(function(t){
+    return gh('/git/commits',{method:'POST',body:{message:message,tree:t.sha,parents:[head]}});
+  }).then(function(c){
+    return gh('/git/refs/heads/'+BR,{method:'PATCH',body:{sha:c.sha}});
+  }).catch(function(e){
+    if(attempt<2&&(e.status===422||e.status===409))return commit(files,deletes,message,attempt+1); // кто-то успел закоммитить — пробуем ещё раз
+    throw e;
+  });
+}
+
+/* ---------- фото ---------- */
+function prep(file){
+  return createImageBitmap(file,{imageOrientation:'from-image'}).then(function(bmp){
+    var s=Math.min(1,1600/Math.max(bmp.width,bmp.height)),w=Math.round(bmp.width*s),h=Math.round(bmp.height*s);
+    var c=document.createElement('canvas');c.width=w;c.height=h;
+    var x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(bmp,0,0,w,h);
+    var url=c.toDataURL('image/jpeg',.82);
+    return {url:url,b64:url.split(',')[1]};
+  },function(){throw new Error('Не получилось открыть фото. Если это HEIC с айфона — выберите JPG или сделайте скриншот.')});
+}
+function uniqueName(base){
+  base=(slugify(base)||'photo')+'';
+  function tryN(n){
+    var name=base+(n>1?'-'+n:'')+'.jpg';
+    if(pending[name])return tryN(n+1);
+    return gh('/contents/images/'+name+'?ref='+BR,{soft:true}).then(function(r){return r?tryN(n+1):name});
+  }
+  return tryN(1);
+}
+
+/* ---------- разметка → HTML (как на сайте, для предпросмотра) ---------- */
+function inline(t){
+  t=esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*\w])\*([^\s*][^*]*?)\*(?![*\w])/g,'$1<em>$2</em>');
+  t=t.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g,function(m,a,u){u=u.replace(/&amp;/g,'&');return /^(https?:\/\/|\/|tel:|sms:|mailto:|#)/.test(u)?'<a href="'+esc(u)+'">'+a+'</a>':a});
+  return t.replace(/\n/g,'<br>');
+}
+function imgSrc(f){return pending[f]?pending[f].url:'/images/'+f}
+function renderBody(text){
+  var out=[];
+  text.replace(/\r\n/g,'\n').trim().split(/\n\s*\n/).forEach(function(b){
+    b=b.trim();if(!b)return;
+    var m=b.match(/^\[\[fig ([^\]]+)\]\]$/);
+    if(m){var p=m[1].split('|').map(function(x){return x.trim()});out.push('<figure class="post-fig"><img src="'+esc(imgSrc(p[0]))+'" alt="'+esc(p[1]||'')+'">'+(p[2]?'<figcaption>'+esc(p[2])+'</figcaption>':'')+'</figure>');return}
+    if(b.indexOf('## ')===0){out.push('<h2>'+esc(b.slice(3).trim())+'</h2>');return}
+    if(b.indexOf('### ')===0){out.push('<h3>'+esc(b.slice(4).trim())+'</h3>');return}
+    var ls=b.split('\n');
+    if(ls.every(function(l){return /^\s*[-*] /.test(l)})){out.push('<ul>'+ls.map(function(l){return '<li>'+inline(l.replace(/^\s*[-*] /,''))+'</li>'}).join('')+'</ul>');return}
+    out.push('<p>'+inline(b)+'</p>');
+  });
+  return out.join('\n');
+}
+
+/* ---------- FAQ ---------- */
+function addFaq(q,a){
+  var d=document.createElement('div');d.className='faqrow';
+  d.innerHTML='<input type="text" class="fq" placeholder="Вопрос (по-английски)"><textarea class="fa" placeholder="Ответ"></textarea><button class="btn bad sm" style="margin-top:.4rem">Убрать</button>';
+  d.querySelector('.fq').value=q||'';d.querySelector('.fa').value=a||'';
+  d.querySelector('button').onclick=function(){d.remove()};
+  $('faq').appendChild(d);
+}
+function getFaq(){
+  return [].map.call(document.querySelectorAll('.faqrow'),function(r){return [r.querySelector('.fq').value.trim(),r.querySelector('.fa').value.trim()]}).filter(function(x){return x[0]&&x[1]});
+}
+
+/* ---------- состояние формы ---------- */
+function fill(a){
+  cur=a;
+  $('title').value=a.title||'';$('lead').value=a.lead||'';$('date').value=a.date||today();
+  $('slug').value=a.slug||'';$('body').value=a.body||'';$('heroAlt').value=a.hero_alt||'';
+  $('faq').innerHTML='';(a.faq||[]).forEach(function(x){addFaq(x[0],x[1])});
+  setHero(a.hero||'');
+  $('pv').classList.add('hide');
+  $('btnDel').classList.toggle('hide',isNew);
+  $('slug').readOnly=!isNew;
+  $('editTitle').textContent=isNew?'Новая статья':'Редактирование';
+}
+var heroFile='';
+function setHero(f){
+  heroFile=f;
+  $('heroName').textContent=f?f:'не выбрано';
+  var p=$('heroPrev');if(f){p.src=imgSrc(f);p.style.display='block'}else p.style.display='none';
+}
+function collect(){
+  return {slug:$('slug').value.trim(),title:$('title').value.trim(),lead:$('lead').value.trim(),date:$('date').value,
+    hero:heroFile,hero_alt:clean($('heroAlt').value),body:$('body').value.replace(/\r\n/g,'\n').trim(),faq:getFaq()};
+}
+function saveDraft(){if(!isNew)return;try{var d=collect();localStorage.setItem('adm_draft',JSON.stringify(d))}catch(e){}}
+
+/* ---------- экраны ---------- */
+function loadList(){
+  show('vList');$('list').innerHTML='<p class="hint">Загружаю…</p>';
+  gh('/contents/content/articles?ref='+BR,{soft:true}).then(function(files){
+    files=(files||[]).filter(function(f){return /\.json$/.test(f.name)});
+    if(!files.length){$('list').innerHTML='<p class="hint">Пока пусто. Нажмите «Новая статья».</p>';return}
+    return Promise.all(files.map(function(f){return gh('/contents/'+f.path+'?ref='+BR,{raw:true}).then(function(t){try{return JSON.parse(t)}catch(e){return null}})})).then(function(arr){
+      arr=arr.filter(Boolean).sort(function(a,b){return (b.date||'').localeCompare(a.date||'')});
+      $('list').innerHTML='';
+      arr.forEach(function(a){
+        var d=document.createElement('div');d.className='art';
+        d.innerHTML='<div class="t"><b>'+esc(a.title)+'</b><span>'+esc(a.date)+' · /guides/'+esc(a.slug)+'/</span></div><a class="btn sec sm" target="_blank" href="/guides/'+esc(a.slug)+'/">Открыть</a><button class="btn sm">Править</button>';
+        d.querySelector('button').onclick=function(){isNew=false;fill(a);show('vEdit');window.scrollTo(0,0)};
+        $('list').appendChild(d);
+      });
+    });
+  }).catch(function(e){$('list').innerHTML='<p class="hint" style="color:#dc2626">Ошибка: '+esc(e.message)+'</p>'});
+}
+function newArticle(){
+  isNew=true;slugTouched=false;
+  var d=null;try{d=JSON.parse(localStorage.getItem('adm_draft')||'null')}catch(e){}
+  if(d&&d.title&&confirm('Есть неопубликованный черновик «'+d.title+'». Продолжить его? (Фото в черновике не сохраняются, их нужно выбрать заново.)')){
+    d.hero='';fill(d);
+  }else fill({date:today()});
+  show('vEdit');window.scrollTo(0,0);
+}
+
+/* ---------- публикация ---------- */
+function validate(a){
+  if(!a.title)return 'Нужен заголовок';
+  if(!a.lead)return 'Нужно короткое описание';
+  if(!/^[a-z0-9-]{3,}$/.test(a.slug))return 'Адрес статьи: только английские буквы, цифры и дефисы';
+  if(!a.hero)return 'Выберите главное фото';
+  if(!a.hero_alt)return 'Напишите, что на главном фото';
+  if(a.body.length<200)return 'Текст слишком короткий';
+  return '';
+}
+function publish(){
+  var a=collect(),err=validate(a);
+  if(err){msg(err,'err',5000);return}
+  var used=[a.hero],re=/\[\[fig ([^|\]]+)\|/g,m;
+  while((m=re.exec(a.body)))used.push(m[1].trim());
+  var files=[{path:'content/articles/'+a.slug+'.json',text:JSON.stringify(a,null,1)}];
+  used.forEach(function(f,i){if(pending[f]&&used.indexOf(f)===i)files.push({path:'images/'+f,b64:pending[f].b64})});
+  $('btnPub').disabled=true;msg('Публикую…','',0);
+  commit(files,[],(isNew?'Add article: ':'Update article: ')+a.title+'\n\nPublished from /admin/ editor').then(function(){
+    try{localStorage.removeItem('adm_draft')}catch(e){}
+    var wasNew=isNew;isNew=false;$('slug').readOnly=true;$('btnDel').classList.remove('hide');
+    msg('Готово! Сайт пересобирается, статья появится через 3–4 минуты.','ok',9000);
+    if(wasNew)poll('/guides/'+a.slug+'/');
+  }).catch(function(e){
+    msg('Не получилось: '+e.message+(e.status===401||e.status===403?' (проверьте ключ в настройках ⚙︎)':''),'err',9000);
+  }).then(function(){$('btnPub').disabled=false});
+}
+function poll(url){
+  var n=0;(function go(){
+    fetch(url+'?t='+Date.now(),{cache:'no-store'}).then(function(r){
+      if(r.ok){msg('✅ Статья уже на сайте: '+url,'ok',15000);$('pubHint').innerHTML='✅ Опубликовано: <a href="'+url+'" target="_blank">'+url+'</a>';return}
+      if(++n<60)setTimeout(go,15000);
+    }).catch(function(){if(++n<60)setTimeout(go,15000)});
+  })();
+}
+function remove(){
+  var a=collect();
+  if(!confirm('Удалить статью «'+a.title+'» с сайта? Это нельзя отменить.'))return;
+  $('btnDel').disabled=true;msg('Удаляю…','',0);
+  commit([],['content/articles/'+a.slug+'.json','guides/'+a.slug+'/index.html'],'Remove article: '+a.title+'\n\nRemoved from /admin/ editor').then(function(){
+    msg('Удалено. Сайт обновится через пару минут.','ok',7000);loadList();
+  }).catch(function(e){msg('Не получилось: '+e.message,'err',9000)}).then(function(){$('btnDel').disabled=false});
+}
+
+/* ---------- события ---------- */
+$('btnSettings').onclick=function(){$('tok').value='';show('vSetup')};
+$('btnTok').onclick=function(){
+  var t=$('tok').value.trim();if(!t){msg('Вставьте ключ','err');return}
+  token=t;$('btnTok').disabled=true;
+  gh('').then(function(r){
+    if(!r.permissions||!r.permissions.push){throw new Error('У ключа нет права записи (Contents: Read and write)')}
+    try{localStorage.setItem('adm_token',token)}catch(e){}
+    msg('Ключ принят ✅','ok');loadList();
+  }).catch(function(e){token='';msg('Ключ не подошёл: '+e.message,'err',7000)}).then(function(){$('btnTok').disabled=false});
+};
+$('btnNew').onclick=newArticle;
+$('btnBack').onclick=loadList;
+$('btnFaq').onclick=function(){addFaq()};
+$('btnPub').onclick=publish;
+$('btnDel').onclick=remove;
+$('btnPrev').onclick=function(){
+  var a=collect(),pv=$('pv');
+  pv.innerHTML=(a.hero?'<figure class="post-hero"><img src="'+esc(imgSrc(a.hero))+'" alt="" style="max-width:100%"></figure>':'')+'<h1>'+esc(a.title)+'</h1><p><em>'+esc(a.lead)+'</em></p>'+renderBody(a.body)+(a.faq.length?'<h2>FAQ</h2>'+a.faq.map(function(x){return '<p><b>'+esc(x[0])+'</b><br>'+esc(x[1])+'</p>'}).join(''):'');
+  pv.classList.remove('hide');pv.scrollIntoView({behavior:'smooth'});
+};
+$('title').addEventListener('input',function(){if(isNew&&!slugTouched)$('slug').value=slugify($('title').value)});
+$('slug').addEventListener('input',function(){slugTouched=true;this.value=slugify(this.value)});
+['title','lead','date','heroAlt','body'].forEach(function(i){$(i).addEventListener('input',function(){clearTimeout(saveDraft.t);saveDraft.t=setTimeout(saveDraft,600)})});
+
+$('btnHero').onclick=function(){$('fileHero').click()};
+$('fileHero').onchange=function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  var alt=clean($('heroAlt').value)||clean($('title').value);
+  msg('Обрабатываю фото…','',0);
+  prep(f).then(function(p){return uniqueName((alt||'article-photo')+' wesley chapel').then(function(n){pending[n]=p;setHero(n);msg('Фото добавлено','ok')})}).catch(function(e){msg(e.message,'err',7000)});
+};
+
+/* фото внутри текста */
+var insertPos=0,mdName='';
+$('fileBody').onchange=function(){
+  var f=this.files[0];this.value='';if(!f)return;
+  msg('Обрабатываю фото…','',0);
+  prep(f).then(function(p){
+    mdName='__tmp';pending[mdName]=p;$('mdPrev').src=p.url;$('mdAlt').value='';$('mdCap').value='';
+    $('mdImg').classList.add('on');$('msg').style.display='none';$('mdAlt').focus();
+  }).catch(function(e){msg(e.message,'err',7000)});
+};
+$('mdNo').onclick=function(){delete pending['__tmp'];$('mdImg').classList.remove('on')};
+$('mdOk').onclick=function(){
+  var alt=clean($('mdAlt').value),cap=clean($('mdCap').value);
+  if(!alt){msg('Напишите, что на фото — это важно для Google','err');return}
+  var p=pending['__tmp'];$('mdOk').disabled=true;
+  uniqueName(alt+' wesley chapel').then(function(name){
+    delete pending['__tmp'];pending[name]=p;
+    var tok='[[fig '+name+' | '+alt+(cap?' | '+cap:'')+']]';
+    var t=$('body'),v=t.value,pre=v.slice(0,insertPos),post=v.slice(insertPos);
+    t.value=pre+(pre&&!/\n\n$/.test(pre)?(/\n$/.test(pre)?'\n':'\n\n'):'')+tok+'\n\n'+post.replace(/^\n+/,'');
+    $('mdImg').classList.remove('on');saveDraft();msg('Фото вставлено','ok');
+  }).catch(function(e){msg(e.message,'err',6000)}).then(function(){$('mdOk').disabled=false});
+};
+document.querySelector('.tb').addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b)return;
+  var t=$('body'),s=t.selectionStart,en=t.selectionEnd,v=t.value,sel=v.slice(s,en),w=b.getAttribute('data-w'),ins='',a=0,z=0;
+  if(w==='img'){insertPos=s;$('fileBody').click();return}
+  if(w==='h2'){ins=(s&&!/\n\n$/.test(v.slice(0,s))?'\n\n':'')+'## '+(sel||'Заголовок раздела')+'\n\n'}
+  else if(w==='b'){ins='**'+(sel||'текст')+'**'}
+  else if(w==='i'){ins='*'+(sel||'текст')+'*'}
+  else if(w==='ul'){ins=(s&&!/\n\n$/.test(v.slice(0,s))?'\n\n':'')+(sel?sel.split('\n').map(function(l){return '- '+l}).join('\n'):'- пункт 1\n- пункт 2')+'\n\n'}
+  else if(w==='a'){var u=prompt('Куда ведёт ссылка? (например https://... или /services/tv-shelf-mounting/)');if(!u)return;ins='['+(sel||'текст ссылки')+']('+u.trim()+')'}
+  t.value=v.slice(0,s)+ins+v.slice(en);t.focus();t.selectionStart=t.selectionEnd=s+ins.length;saveDraft();
+});
+
+/* ---------- старт ---------- */
+if(token){gh('').then(function(){loadList()},function(){show('vSetup')})}else show('vSetup');
+})();
+</script>
+</body>
+</html>

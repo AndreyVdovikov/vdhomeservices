@@ -6,9 +6,10 @@ import re
 ARTICLES = []
 
 def _fig(m):
-    f, alt, cap = [x.strip() for x in m.group(1).split('|')]
+    f, alt, cap = ([x.strip() for x in m.group(1).split('|')] + ['', ''])[:3]
     cls = 'post-fig'
-    return f'<figure class="{cls}"><img src="/images/{f}" alt="{alt}" loading="lazy"><figcaption>{cap}</figcaption></figure>'
+    fc = f'<figcaption>{cap}</figcaption>' if cap else ''
+    return f'<figure class="{cls}"><img src="/images/{f}" alt="{alt}" loading="lazy">{fc}</figure>'
 
 def _gal(m):
     items = [x.strip().split('|') for x in m.group(1).split(';;')]
@@ -472,7 +473,7 @@ ARTICLES.append(dict(
 <div class="sp-faq">{faq}</div>
 '''))
 
-GFORM = '''<section class="form2-band" id="callback" style="border-radius:18px;margin-top:2rem">
+GFORM = r'''<section class="form2-band" id="callback" style="border-radius:18px;margin-top:2rem">
   <div class="form2-inner">
     <div><h2 class="form2-title">Want a free estimate?</h2><p class="form2-sub">Leave your number and I'll call you back.</p></div>
     <div class="form2-box" id="form2Box">
@@ -599,6 +600,9 @@ ARTICLES.append(dict(
 <div class="sp-faq">{faq}</div>
 """,
 ))
+
+import cms_articles
+cms_articles.load(ARTICLES)
 
 for _a in ARTICLES:
     _a['body'] = expand(_a['body'])

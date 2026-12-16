@@ -1,0 +1,47 @@
+name: Build site
+# Rebuilds the generated pages when an article is published or deleted from /admin/
+# (content/articles/*.json), then commits the result so Render deploys it.
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'tools/**']
+  workflow_dispatch:
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build
+        run: python3 tools/build_services.py
+      - name: Commit generated pages
+        id: commit
+        run: |
+          git config user.name "site-builder"
+          git config user.email "site-builder@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git commit -m "Rebuild site from content [auto]"
+          git pull --rebase
+          git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Wait for Render deploy
+        if: steps.commit.outputs.changed == 'true'
+        run: sleep 150
+      - name: Submit sitemap URLs to IndexNow
+        if: steps.commit.outputs.changed == 'true'
+        run: |
+          python3 - <<'PY'
+          import re, json, urllib.request
+          urls = re.findall(r'<loc>(.*?)</loc>', open('sitemap.xml', encoding='utf-8').read())
+          body = json.dumps({"host": "andrewhandy.com", "key": "b6b0155e47deac67c4bac54657656209", "keyLocation": "https://andrewhandy.com/b6b0155e47deac67c4bac54657656209.txt", "urlList": urls}).encode()
+          req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
+          print(urllib.request.urlopen(req).status, len(urls), "urls")
+          PY
