@@ -1,7 +1,8 @@
 # "Posts" section: project updates from the Google Business Profile, rewritten for the site.
 GBP = 'https://www.google.com/maps?cid=9147118600077160401'
 PROJECTS = [
- dict(slug='kitchen-island-slat-accent-panels', date='2026-11-07', service='media-accent-walls', svc_name='Media & Accent Walls',
+ dict(slug='kitchen-island-slat-accent-panels',
+ photos=[('black-slat-kitchen-island-panels-concept-illustration.jpg','Concept illustration of black slat accent panels on a kitchen island with a marble countertop','Design concept (illustration) of black slat panels on a kitchen island')], date='2026-11-07', service='media-accent-walls', svc_name='Media & Accent Walls',
   title='Black Slat Accent Panels on a Kitchen Island in Wesley Chapel',
   desc='A kitchen island dressed up with black slat accent panels. See the project and get a free estimate from Andrew Handyman Services in Wesley Chapel, FL.',
   paras=["A kitchen island is the first thing people see when they walk in, and a plain white side can feel flat. On this project I covered it with black slat accent panels.",

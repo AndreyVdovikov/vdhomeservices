@@ -1149,7 +1149,7 @@ def post_page(pr):
         {"@type":"ListItem","position":3,"name":pr['title'],"item":url}]}
     extra = ''.join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in (art, bc))
     _ph = pr.get('photos', [])
-    pgal = ('<div class="post-gallery' + (' three' if len(_ph)==3 else '') + '">' + ''.join(f'<figure class="post-fig"><img src="/images/{f}" alt="{esc(a)}" loading="lazy"></figure>' for f,a in _ph) + '</div>') if _ph else ''
+    pgal = ('<div class="post-gallery' + (' three' if len(_ph)==3 else '') + '">' + ''.join(f'<figure class="post-fig"><img src="/images/{x[0]}" alt="{esc(x[1])}" loading="lazy">' + (f'<figcaption>{esc(x[2])}</figcaption>' if len(x)>2 else '') + '</figure>' for x in _ph) + '</div>') if _ph else ''
     body = f'''<body>
 {nav_html()}
 <main>
