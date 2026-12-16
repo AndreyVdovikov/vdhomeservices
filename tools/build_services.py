@@ -1257,10 +1257,16 @@ def blog_cards():
     gcards = [f'<a class="blog-card" href="{u}"><img src="{i}" alt="{esc(al)}" width="600" height="400" loading="lazy"{SVGSTYLE if i.endswith(".svg") else ""}><div class="blog-card-b"><span class="blog-tag">{tag}</span><h3>{esc(t)}</h3><p>{esc(l)}</p><span class="blog-more">Read the guide →</span></div></a>' for u,t,l,i,al,tag in items]
     pcards = [f'<a class="blog-card{"" if o.get("photos") else " blog-card-text"}" href="/posts/{o["slug"]}/">' + (f'<img src="/images/{o["photos"][0][0]}" alt="{esc(o["photos"][0][1])}" width="600" height="400" loading="lazy">' if o.get("photos") else '') + f'<div class="blog-card-b"><span class="blog-tag">Project · {o["date"]}</span><h3>{esc(o["title"])}</h3><p>{esc(o["svc_name"])}</p><span class="blog-more">Read more →</span></div></a>' for o in PD.PROJECTS]
     # mix guides and projects (alternate) instead of all guides first
-    cards = ''
+    mixed = []
     while gcards or pcards:
-        if gcards: cards += gcards.pop(0)
-        if pcards: cards += pcards.pop(0)
+        if gcards: mixed.append(gcards.pop(0))
+        if pcards: mixed.append(pcards.pop(0))
+    # cards that use Andrew's own photo must not sit next to each other: spread them evenly
+    _me = [c for c in mixed if 'src="/images/andrew-' in c or 'src="/images/hero-andrew' in c]
+    _rest = [c for c in mixed if c not in _me]
+    for _k, _c in enumerate(_me):
+        _rest.insert((_k + 1) * len(_rest) // (len(_me) + 1) + _k, _c)
+    cards = ''.join(_rest)
     return cards
 
 def blog_page():
