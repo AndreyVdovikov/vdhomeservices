@@ -1096,7 +1096,7 @@ def article_page(a):
     bc = {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
         {"@type":"ListItem","position":1,"name":"Home","item":DOMAIN+"/"},
         {"@type":"ListItem","position":2,"name":a['title'],"item":url}]}
-    extra = ''.join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in (art, fq, bc))
+    extra = ''.join(f'<script type="application/ld+json">{json.dumps(x)}</script>\n' for x in ((art, fq, bc) if a['faq'] else (art, bc)))
     body = f'''<body>
 {nav_html()}
 <main>
