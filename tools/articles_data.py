@@ -551,5 +551,54 @@ ARTICLES.append(dict(
 """,
 ))
 
+ARTICLES.append(dict(
+ slug='handyman-dont-negotiate-on-price',
+ title="\"Give Me a Good Price\": Why This Handyman Doesn't Negotiate",
+ h1="\"Give me a good price!\" <em>No, thanks.</em>",
+ desc="Why a Wesley Chapel handyman does not negotiate or discount his prices, why he quotes higher for haggling, and how fair pricing leaves room for the customers who value the work.",
+ lead="Every handyman in America dreads the phrase \"give me a good price, I have a lot of work for you.\" Here is why my prices are not \"good,\" and why I am fine with that.",
+ date='2026-12-16',
+ hero='andrew-handyman-thumbs-up-workshop-wesley-chapel.jpg',
+ hero_alt='Andrew, handyman in Wesley Chapel, FL, giving a thumbs up in his workshop',
+ hero_style='max-width:420px;max-height:none;margin:0 auto;object-fit:contain',
+ service='tv-shelf-mounting',
+ toc=[('phrase','The phrase every handyman dreads'),('honest','My prices are not good'),('decision','The decision I made'),('why','Why I see it this way'),('ask','What do you do')],
+ faq=[("Do you give discounts or negotiate your prices?","No. I quote one flat price for the job and I do not negotiate it. The price already covers the driving, the tools, the insurance and the time that you do not see."),
+      ("Why do you quote higher when a customer pushes for a discount?","Because a job that starts with haggling rarely gets easier. A higher quote lets the customer decide whether we are a good match, and it protects the time I keep for customers who value the work."),
+      ("What if my job is big and I have more work for you later?","I am glad to hear about future work, and repeat customers are the best part of the business. But the price for today's job is the same fair flat price, and I will quote the next job the same way."),
+      ("How do I get a price for my job?","Tell me what needs to be done and send a photo by text to (656) 231-1836 or leave your number below. Estimates are free, and you get one clear price before I start.")],
+ body=r"""
+<p class="post-lead">"Give me, give me a good price! I have a lot of work for you!" This is the phrase every handyman in America dreads hearing.</p>
+<div class="post-toc" role="navigation" aria-label="In this article"><b>In this article</b>{toc}</div>
+
+<h2 id="phrase">The phrase every handyman dreads</h2>
+<p>It does not matter what language you speak. Some customers open every conversation this way, and if you work with your hands here, you hear it more often than you would like. Roughly half of the time it is followed by a negotiation over every single dollar, just like at a flea market.</p>
+
+[[fig tv-mounted-drywall-wall-above-wood-media-console-wesley-chapel.jpg | TV mounted on a drywall wall above a wood media console in Wesley Chapel | A finished job at a fair flat price.]]
+
+<h2 id="honest">My prices are not good</h2>
+<p>So let me be honest with you: my prices are not good. Not even close. The price I quote covers the driving, the tools, the insurance, the advertising and the time that nobody sees, and it leaves a profit so that the business can exist next year.</p>
+
+<h2 id="decision">The decision I made</h2>
+<p>I have made a decision: I do not work for "good prices." The moment I hear "give me a discount, please, my friend," there will be no discount. In fact, for these kinds of jobs I deliberately quote a higher price. Let the customer figure out for themselves that we are not a good match and walk peacefully out of my life.</p>
+<p>It sounds harsh, I know. But here is how I see it.</p>
+
+[[fig assembled-four-door-wood-sideboard-cabinet-dining-room-wesley-chapel.jpg | Assembled four-door wood sideboard cabinet in a dining room in Wesley Chapel | Good work takes time, and time has a price.]]
+
+<h2 id="why">Why I see it this way</h2>
+<p>There are more good jobs out there than you could ever physically handle. If you fill your entire week with jobs at "good prices," you will not have any time or energy left for customers who are actually willing to pay what the work is worth. You end up with little money and a lot of tiredness, and half a year later you start to hate your own business. And the promised "lot of work" often turns out to be one shelf and one faucet.</p>
+
+[[fig tv-mounted-above-brick-fireplace-white-mantel-wesley-chapel.jpg | TV mounted above a brick fireplace and white mantel in Wesley Chapel | Customers who value the work get my full attention.]]
+
+<h2 id="ask">What do you do</h2>
+<p>So, what do you do when you hear "give me, give me a good price"? I would love to hear how other tradespeople and customers see it. If you hire service pros, what matters more to you: the lowest number or knowing the job will be done right?</p>
+<p>If you have a repair waiting and you want a fair flat price, tell me what needs to be done, send a photo, and I will give you one clear price before I start. I work in Wesley Chapel and around it, including {areas}.</p>
+<p><a class="btn-cta" href="/#home">Get a flat price</a> <a class="btn-ghost-cta" href="sms:+16562311836">&#128172; Text a photo of the job</a></p>
+
+<h2 id="faq">FAQ</h2>
+<div class="sp-faq">{faq}</div>
+""",
+))
+
 for _a in ARTICLES:
     _a['body'] = expand(_a['body'])
