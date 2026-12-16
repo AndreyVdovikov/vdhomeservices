@@ -548,7 +548,6 @@ ARTICLES.append(dict(
 
 <h2 id="faq">FAQ</h2>
 <div class="sp-faq">{faq}</div>
-{gform}
 """,
 ))
 

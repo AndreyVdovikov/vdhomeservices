@@ -1052,6 +1052,7 @@ def guide_page():
   </div>
 </section>
 {keep_reading(GD.SLUG)}
+{AD.GFORM}
 <section class="cta-wrap">
   <div class="cta-inner">
     <h2 class="cta-title">Need a hand around the house?</h2>
@@ -1117,6 +1118,7 @@ def article_page(a):
   </div>
 </section>
 {keep_reading(a['slug'])}
+{AD.GFORM}
 <section class="cta-wrap">
   <div class="cta-inner">
     <h2 class="cta-title">Need a hand around the house?</h2>
@@ -1176,6 +1178,7 @@ def post_page(pr):
   </div>
 </section>
 {guides_block(LK.POST_GUIDES.get(pr['slug'], []), 'Read <em>more</em>', 'Related guides')}
+{AD.GFORM}
 <section class="cta-wrap">
   <div class="cta-inner">
     <h2 class="cta-title">Have a similar project?</h2>
