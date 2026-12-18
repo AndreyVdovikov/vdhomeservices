@@ -18,7 +18,7 @@ FAQ = [
 ]
 
 BODY = '''
-<p class="post-lead">Finding a handyman in Wesley Chapel is easy. Finding a good one, who shows up when he says, does the job he quoted and cleans up after, is harder. I'm Andrew, I'm a handyman here, and this is the checklist I would use if I were hiring someone for my own house.</p>
+<p class="post-lead">Finding a handyman in Wesley Chapel is easy. Finding a good one, who shows up when he says, does the job he quoted and cleans up after, is harder. I'm Andrew, I'm a handyman here, and this is the checklist I would use if I were hiring someone for my own house. If you already know what you need, see my <a href="/locations/wesley-chapel/">handyman services in Wesley Chapel, FL</a>.</p>
 
 <div class="post-toc" role="navigation" aria-label="In this guide"><b>In this guide</b>{toc}</div>
 
@@ -48,6 +48,8 @@ BODY = '''
 
 <h2 id="areas">Where I work</h2>
 <p>I work in Wesley Chapel and around it, including: {areas}.</p>
+
+<p>Ready to book? See all my <a href="/locations/wesley-chapel/">handyman services in Wesley Chapel, FL</a> or send a photo of the job for a free estimate.</p>
 
 <h2 id="faq">FAQ</h2>
 <div class="sp-faq">{faq}</div>

@@ -1,6 +1,20 @@
 # -*- coding: utf-8 -*-
 # Location pages: slug, name (menu), city (H1), group, intro, local, focus, faq, near
 LOCS = [
+ dict(slug='wesley-chapel', name='Wesley Chapel', city='Wesley Chapel', group='Wesley Chapel',
+  title='Handyman Services in Wesley Chapel, FL | Andrew Handyman',
+  desc='Need a reliable handyman in Wesley Chapel, FL? Andrew Handyman Services does drywall, doors, carpentry, TV mounting and home repairs. Free estimate.',
+  h1_html='Trusted Handyman Services in <em>Wesley Chapel, FL</em>',
+  intro="Handyman services for Wesley Chapel homeowners: TV and shelf mounting, drywall and door repair, carpentry, wood rot and siding repair, painting and furniture assembly, from a handyman who lives and works here.",
+  local="I live and work in Wesley Chapel, so most of my day is spent within a few minutes of the jobs I am quoting. Many homes here are newer builds in master-planned communities, so the requests are often about making a house feel finished: TVs and shelves, accent walls, trim, small drywall and paint touch-ups. The rest is Florida wear and tear, like doors that stick in the humidity, rot around windows and siding, and tired fences and porches.",
+  focus=['tv-shelf-mounting','drywall-repair','door-installation','carpentry','wood-rot-repair','painting','furniture-assembly','picture-hanging','media-accent-walls','baseboard-molding-trim'],
+  hoods=[('epperson-wesley-chapel','Epperson'),('wiregrass-ranch-wesley-chapel','Wiregrass Ranch'),('meadow-pointe-wesley-chapel','Meadow Pointe')],
+  hoods_other=['Seven Oaks','Lexington Oaks','Watergrass','Estancia'],
+  faq=[("How much does a handyman cost in Wesley Chapel?","Estimates are free, and the price depends on the job: what has to be done, the materials and how long it takes. Send a photo through the form or text (656) 231-1836 and I will give you a clear number before I start."),
+       ("How fast can you come out?","I live in Wesley Chapel, so I can usually look at a job quickly. I get back to most requests within a few hours, and photos help me give an accurate estimate faster."),
+       ("Do you work with HOA rules in Wesley Chapel?","For exterior changes such as paint colors, fences or porch work, check your HOA guidelines first. I am happy to work with the approved colors and materials."),
+       ("What jobs do you do most often in Wesley Chapel?","TV and shelf mounting, drywall and door repairs, trim and carpentry, wood rot and siding repair, painting, furniture assembly and accent walls. If your job is not on the list, text me a photo and I will tell you if I can help.")],
+  near=['epperson-wesley-chapel','wiregrass-ranch-wesley-chapel','meadow-pointe-wesley-chapel','land-o-lakes','zephyrhills','lutz']),
  dict(slug='epperson-wesley-chapel', name='Epperson (Wesley Chapel)', city='Epperson, Wesley Chapel', group='Wesley Chapel',
   intro="Handyman services for homeowners in Epperson, the master-planned community in Wesley Chapel known for its large lagoon. I help new residents settle in and keep their homes looking sharp.",
   local="Epperson is a newer community, so most of my work here is about making a new house feel finished: mounting TVs, hanging shelves and curtain rods, building accent walls, patching small drywall dings and touching up paint. Since I live and work in Wesley Chapel, I can usually fit these jobs into your schedule without a long wait.",
@@ -117,6 +131,7 @@ LOCS = [
 # Extra content for the pages that already get search impressions
 BRANDON_PHOTOS = [("tv-mounted-drywall-wall-above-wood-media-console-wesley-chapel.jpg","TV mounted on a drywall wall above a wood media console","A mounted TV, recent work nearby in Wesley Chapel"),("white-kitchen-cabinets-granite-counters-island-wesley-chapel.jpg","White kitchen cabinets with granite counters and an island","A kitchen with painted cabinets, recent work nearby in Wesley Chapel"),("new-wood-fence-straight-pickets-backyard-wesley-chapel.jpg","New wood fence with straight pickets in a backyard","A new wood fence, recent work nearby in Wesley Chapel")]
 EXTRA = {
+ 'wesley-chapel': dict(guides=['how-to-find-a-handyman-wesley-chapel','rotted-window-sill-siding-trim-repair-tampa-bay','accent-wall-ideas-slat-shiplap-panels-florida'], photos=[('floor-to-ceiling-dark-wood-media-wall-tv-wesley-chapel.jpg','Floor-to-ceiling dark wood media wall with a TV in Wesley Chapel','A media wall built in Wesley Chapel'),('french-double-doors-installed-trimmed-florida-home-wesley-chapel.jpg','French double doors installed and trimmed in a Wesley Chapel home','French doors installed and trimmed'),('porch-platform-new-railing-posts-balusters-wesley-chapel.jpg','New porch platform with railing, posts and balusters in Wesley Chapel','A porch rebuilt with new railing')]),
  'land-o-lakes': dict(
   more=["Land O' Lakes sits right next to Wesley Chapel, so it is one of the easiest areas for me to reach. Homes here range from established neighborhoods, where wood rot, tired paint and soft fence boards are the usual requests, to newer communities, where people want a TV mounted, shelves hung and a media or accent wall built. Many properties have a fenced yard, a lanai or a porch, so fence, deck and porch repairs come up often.",
         "Because the drive is short, I can usually look at a job quickly and give you a clear estimate before I schedule anything. The fastest way is to send photos of the problem through the form or by text. If it is a repair, such as soft wood around a window or a damaged fence section, I will tell you what is happening, what it needs and whether it can wait."],

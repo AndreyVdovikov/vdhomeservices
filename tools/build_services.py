@@ -166,17 +166,19 @@ S = [
        ("Can you anchor a dresser or bookcase to the wall?","Yes. Anchoring tall furniture is a good idea, especially with kids or pets in the house. I use the right anchors for the wall."),
        ("Do you assemble outdoor furniture?","Yes. Patio sets, benches and outdoor storage are fine.")],
   related=['picture-hanging','tv-shelf-mounting','media-accent-walls']),
- dict(slug='door-installation', name='Door Installation & Repair', short='Door Installation', h1='Door Installation & Repair', icon='door.svg',
+ dict(slug='door-installation', name='Door Repair & Installation', short='Door Repair', h1='Door Repair & Installation', icon='door.svg',
   photo=('french-double-doors-installed-trimmed-florida-home-wesley-chapel.jpg','French double doors installed and trimmed in a Florida home'), photo_cap='Real job photo: French door installation',
   title='Door Installation Wesley Chapel FL – French Doors, Patio & Interior Doors',
   desc="Door installation and repair in Wesley Chapel, FL: French doors, patio doors, interior and entry doors hung, trimmed and adjusted. Lock replacement too. Free estimate.",
-  lead="French doors, patio doors, entry and interior doors installed, trimmed and adjusted so they open smoothly and close tight. Door repair and lock replacement too, in Wesley Chapel and nearby. Call for a free estimate.",
-  bullets=["French door and patio door installation","Interior door hanging and replacement","Entry door replacement, hung level and plumb","Door trim and casing around the new door","Doors that stick, rub or will not latch, adjusted","Lock, deadbolt and handle replacement","Weatherstripping and door sweeps so the door closes tight"],
-  more_tag="Door installation", more=("Square, plumb and <em>closing right</em>",[("📏","Level and plumb","A door only works well if the opening is square. I check the frame, shim it and set the door so it swings freely and closes evenly."),("🚪","French and patio doors","Double doors need careful alignment so both leaves meet in the middle. I hang them, set the hardware and trim around them."),("🔧","Sticking doors","Rubs, gaps and latches that miss are usually a quick fix. I adjust the hinges, strike plate or door and tell you honestly what is needed."),("🔑","Locks and hardware","New deadbolts, handles and locks fitted and lined up so the key turns smoothly and the door latches every time.")]),
+  lead="Doors that stick, rub, will not latch or leak air get fixed, and new French, patio, entry and interior doors get hung, trimmed and adjusted so they open smoothly and close tight. Wesley Chapel and Tampa Bay. Call or text for a free estimate.",
+  bullets=["Sticking, rubbing and swollen doors adjusted","Hinges replaced and tightened, sagging doors re-hung","Damaged door frames, jambs and casing repaired","Sliding, patio and pocket door adjustment","Lock, deadbolt, handle and strike plate replacement","Weatherstripping and door sweeps so the door closes tight","French door and patio door installation","Interior and entry door hanging and replacement, trimmed and plumb"],
+  more_tag="Door installation", more=("Common door repairs <em>we fix</em>",[("💧","Humidity-swollen doors","Florida humidity makes wood and fiberglass doors swell and rub. I find where it binds, adjust or plane it and seal the edges so it keeps closing right."),("🔩","Hinges and frames","Sagging doors and loose hinges pull the door out of square. I tighten, shim or replace hinges and repair the jamb and casing around them."),("🔑","Locks and hardware","New deadbolts, handles and strike plates fitted and lined up so the key turns smoothly and the door latches every time."),("🌬️","Weatherstripping","Gaps let in air, light and bugs. New weatherstripping and sweeps close them and help the door seal tight."),("📏","Level and plumb","A door only works well if the opening is square. I check the frame, shim it and set the door so it swings freely and closes evenly."),("🚪","French and patio doors","Double doors need careful alignment so both leaves meet in the middle. I hang them, set the hardware and trim around them."),("🔧","Sticking doors","Rubs, gaps and latches that miss are usually a quick fix. I adjust the hinges, strike plate or door and tell you honestly what is needed."),("🔑","Locks and hardware","New deadbolts, handles and locks fitted and lined up so the key turns smoothly and the door latches every time.")]),
   faq=[("How much does door installation cost?","Estimates are free. The price depends on the type of door (French, patio, entry or interior), the size of the opening and what trim or repair is needed around it. Call or text (656) 231-1836 and I will give you a clear number."),
        ("Do I buy the door myself?","You can bring your own door or I can help you choose one that fits the opening. I confirm the size before ordering, so there are no surprises."),
        ("Can you install a French door where there is only a window or wall?","Cutting a new opening in a wall is structural work. I tell you honestly what I can do and when you need a contractor for that part."),
        ("Do I need a permit to replace a door?","Replacing a door in the same opening usually does not, but rules depend on your city or county and the type of door. I tell you upfront what applies before we start."),
+       ("Why do doors stick in Florida?","Humidity makes door slabs and frames swell, and houses settle slightly, so hinges loosen and the door starts to rub. Most of the time it is a quick fix: tightening or shimming the hinges, adjusting the strike plate or easing the edge, then sealing it."),
+       ("Can you repair a damaged door frame?","Often, yes. Small cracks, soft spots and damaged casing can be repaired and painted. If the frame is badly rotted I tell you what it needs and whether it should be replaced."),
        ("Can you fix a door that sticks or will not close?","Yes. Most sticking doors come down to hinges, the strike plate or swollen wood, and are a quick fix. I look at it and tell you what it needs.")],
   related=['painting','drywall-repair','wood-rot-repair']),
  dict(slug='flooring-installation', name='Flooring Installation', short='Flooring', h1='Flooring Installation', icon='floor.svg', photo=None,
@@ -263,6 +265,19 @@ S = [
        ("Can you help with other safety fixes?","Yes. Non-slip stair treads, loose railings, a wobbly step and similar repairs are all things I can fix during the same visit."),
        ("Are you a medical equipment supplier?","No. I install the equipment you or your care team choose and I can help you pick sizes and positions. For medical advice, ask a doctor or an occupational therapist.")],
   related=['door-installation','flooring-installation','furniture-assembly']),
+ dict(slug='carpentry', name='Carpentry', short='Carpentry', h1='Carpenter Handyman Services', icon='trim.svg',
+  photo=('built-in-wood-shelving-green-cabinets-butcher-block-led-wesley-chapel.jpg','Built-in wood shelving with LED lighting between green cabinets and a butcher block counter'), photo_cap='Real job photo: built-in shelving with LED lighting',
+  gallery_h='Recent <em>carpentry jobs</em>', gallery_r='4/3', gallery=[('porch-platform-new-railing-posts-balusters-wesley-chapel.jpg','New porch platform with railing, posts and balusters','New Porch Railing'),('porch-new-pressure-treated-deck-boards-posts-wesley-chapel.jpg','New pressure-treated deck boards and posts on a porch','New Deck Boards'),('dark-stained-wood-plank-tv-wall-mantel-electric-wesley-chapel.jpg','Dark stained wood plank TV wall with a mantel','Wood Plank Accent Wall'),('new-vinyl-plank-floor-bedroom-white-baseboards-wesley-chapel.jpg','New white baseboards in a bedroom','New Baseboards')],
+  desc="Carpenter handyman in Wesley Chapel, FL: trim, baseboards, crown molding, shelving, wood repair and accent walls. Small and mid-size jobs. Free estimate.",
+  lead="A carpenter handyman for the wood jobs around your house: trim and baseboards, crown molding, built-in shelving, accent walls, wood repair and porch or deck carpentry. Wesley Chapel and Tampa Bay, one person from estimate to finished job. Send a photo for a free estimate.",
+  bullets=["Baseboards, crown molding and door and window casing","Built-in shelving, floating shelves and custom woodwork","Accent walls: slat, shiplap and wood panel walls","Wainscoting, chair rail and decorative wall trim","Rotted trim, fascia, soffit and sill wood repaired and sealed","Deck boards, porch steps and railings repaired or replaced","Wood fence boards and posts replaced","Doors, frames and trim adjusted and re-fitted"],
+  more_tag="Carpentry", more=("Why hire a carpenter <em>handyman</em>",[("🔨","Right-sized for your job","Trim, shelves, a wall of wood or a rotted board do not need a big crew. I take small and mid-size carpentry jobs and do them properly."),("🧰","One person, start to finish","I measure, cut, install, fill, caulk and paint. You deal with one person, not a chain of subcontractors."),("📐","Finish carpentry detail","Tight corners, even reveals and clean joints are what separate a finished room from a rough one. I take the time to get them right."),("💧","Florida-ready materials","Humidity and rain are hard on wood. I recommend PVC or treated material where it will get wet and seal and paint exterior wood so the repair lasts.")]),
+  faq=[("What carpentry work do you do?","Finish and repair carpentry around the house: baseboards, crown molding, door and window trim, built-in and floating shelves, accent walls, wood rot repair, and deck and porch boards and railings. Send a photo and I will tell you what it needs."),
+       ("Why hire a handyman instead of a large contractor?","For small and mid-size jobs it is usually simpler. One person looks at the work, gives you a clear estimate, schedules it and does it, without the overhead of a big company."),
+       ("Do you build custom shelving and accent walls?","Yes. I build built-in shelving, floating shelves and slat, shiplap or wood panel accent walls. See my media and accent walls page and my guide on accent wall ideas for what is possible."),
+       ("Can you repair rotted wood around windows and doors?","Yes. I cut out the rotted section, replace it with new wood or PVC, then seal and paint it. I also check why the wood rotted so the problem does not come back."),
+       ("How do I get a carpentry estimate?","Estimates are free. Send a photo and rough measurements through the form or text (656) 231-1836, and I will give you a clear number before I start.")],
+  related=['baseboard-molding-trim','wood-rot-repair','media-accent-walls','deck-repair']),
  dict(slug='baseboard-molding-trim', name='Baseboard, Molding & Trim', short='Baseboard & Trim', h1='Baseboard, Molding & Trim', icon='trim.svg', photo=None, gallery_h='Recent <em>baseboard jobs</em>', gallery_r='4/3', gallery=[('new-vinyl-plank-floor-bedroom-white-baseboards-wesley-chapel.jpg','New vinyl plank floor in a bedroom with white baseboards','New Baseboards, Bedroom'),('new-vinyl-plank-floor-meeting-baseboard-under-window-wesley-chapel.jpg','New vinyl plank floor meeting the baseboard under a window','Floor Meeting Baseboard')],
   desc="Baseboard, crown molding, door casing and trim installation in Wesley Chapel, FL. New trim cut, nailed, caulked and painted. Free estimate.",
   lead="Trim is what makes a room look finished. I install and replace baseboards, crown molding, door and window casing and chair rail in Wesley Chapel, Land O' Lakes, Zephyrhills and nearby, then caulk, fill and paint it. Send a photo for a free estimate.",
@@ -309,6 +324,7 @@ S = [
 ]
 # Search-snippet overrides (title / meta description) written for click-through
 TD = {
+ 'carpentry': ("Carpenter Handyman Wesley Chapel FL | Trim & Wood Repair", "Carpenter handyman in Wesley Chapel, FL: trim, baseboards, crown molding, shelving, wood repair and accent walls. Small and mid-size jobs. Free estimate."),
  'drywall-repair': ("Drywall Repair Wesley Chapel FL – Holes, Cracks, Water Damage", "Drywall repair in Wesley Chapel, FL: holes, cracks, water damage and texture matching, smooth and paint-ready. Free estimate: (656) 231-1836."),
  'wood-rot-repair': ("Wood Rot Repair Wesley Chapel FL – Sills, Siding, Trim, Posts", "Rotted wood repair in Wesley Chapel and Tampa Bay: window sills, siding, trim, posts and steps repaired, sealed and painted. Free estimate: (656) 231-1836."),
  'painting': ("Interior & Exterior Painting Wesley Chapel FL | Free Estimate", "Interior and exterior painting in Wesley Chapel, FL: walls, ceilings, trim and doors with careful prep. Free estimate from a local handyman: (656) 231-1836."),
@@ -319,7 +335,7 @@ TD = {
  'fence-repair': ("Fence Repair Wesley Chapel FL – Pickets, Posts, Gates", "Fence repair in Wesley Chapel, FL: broken pickets, leaning posts and damaged gates fixed fast. Send photos for a free estimate: (656) 231-1836."),
  'picture-hanging': ("Picture & Mirror Hanging Service Wesley Chapel FL", "Picture, mirror and art hanging in Wesley Chapel, FL: gallery walls leveled, heavy mirrors anchored. Free estimate: call or text (656) 231-1836."),
  'furniture-assembly': ("Furniture Assembly Service Wesley Chapel FL – IKEA & More", "Furniture assembly in Wesley Chapel, FL: IKEA, Wayfair, Amazon and Costco beds, dressers and desks built right and anchored. Free estimate: (656) 231-1836."),
- 'door-installation': ("Door Installation & Repair Wesley Chapel FL | Local Handyman", "Door installation and repair in Wesley Chapel, FL: French, patio, interior and entry doors hung and adjusted. Free estimate: call or text (656) 231-1836."),
+ 'door-installation': ("Door Repair & Installation Handyman | Wesley Chapel FL", "Door repair and installation in Wesley Chapel and Tampa Bay: sticking doors, hinges, frames, locks, weatherstripping and new doors. Free estimate."),
  'christmas-light-installation': ("Christmas Light Installation Tampa Bay & Wesley Chapel FL – Install, Takedown & Storage", "Christmas light installation in Tampa Bay, Wesley Chapel, Land O' Lakes and Zephyrhills: C9 roofline lights, $7 per foot, installed, taken down in January and stored. The lights are yours."),
  'christmas-light-installation-land-o-lakes': ("Christmas Light Installation Land O' Lakes FL | Install, Takedown & Storage", "Christmas light installation in Land O' Lakes, FL: C9 lights cut to fit, installed, taken down in January and stored. Free estimate: (656) 231-1836."),
  'tv-shelf-mounting': ("TV Mounting Wesley Chapel FL – Any Size, Over Fireplace, Hidden Wires", "TV mounting in Wesley Chapel, FL: 43 to 98 inch TVs, over fireplaces, lanai walls, hidden wires. Shelves and curtain rods too. Free estimate: (656) 231-1836."),
@@ -854,6 +870,16 @@ def loc_photos(ex, city):
     fig = ''.join(f'<figure style="margin:0"><img src="/images/{f}" alt="{esc(a)}" width="600" height="400" loading="lazy" style="width:100%;height:auto;border-radius:14px;display:block"><figcaption style="font-size:.82rem;color:var(--text-light);margin-top:6px">{esc(c)}</figcaption></figure>' for f,a,c in ph)
     return f'<section class="sp-sec"><div class="section-wrap"><div class="reveal"><div class="section-tag">Real work</div><h2 class="section-title">Recent work <em>near {esc(city)}</em></h2></div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">{fig}</div></div></section>'
 
+def hoods_block(l):
+    if not l.get('hoods'): return ''
+    chips = ''.join(f'<a class="area-chip about-svc" href="/locations/{s}/">{esc(n)}</a>' for s,n in l['hoods'])
+    other = ', '.join(l.get('hoods_other', []))
+    more = f'<p class="sp-p">I also work in {esc(other)} and the rest of Wesley Chapel.</p>' if other else ''
+    return ('<section class="sp-sec"><div class="section-wrap"><div class="reveal"><div class="section-tag">Neighborhoods</div>'
+            '<h2 class="section-title">Wesley Chapel neighborhoods <em>we serve</em></h2>'
+            '<p class="sp-p">Pick your neighborhood for local details, or send a request from anywhere in Wesley Chapel.</p>'
+            f'<div class="area-chips">{chips}</div>{more}</div></div></section>')
+
 def loc_page(l):
     url = f'{DOMAIN}/locations/{l["slug"]}/'
     city = l['city']
@@ -862,6 +888,9 @@ def loc_page(l):
     _intro = l["intro"].split('. ')[0].rstrip('.') + '.'
     desc = f'{_intro} Free estimate: (656) 231-1836.'
     if len(desc) > 158: desc = f'Handyman in {city}, FL: repairs, painting, mounting, fences and decks from a local handyman in Wesley Chapel. Free estimate: (656) 231-1836.'
+    if l.get('title'): title = l['title']
+    if l.get('desc'): desc = l['desc']
+    hub_link = '<p class="sp-p"><a href="/locations/wesley-chapel/">All Wesley Chapel handyman services →</a></p>' if l['group']=='Wesley Chapel' and l['slug']!='wesley-chapel' else ''
     ex = LOC_EXTRA.get(l['slug'], {})
     faq = l['faq'] + ex.get('faq2', []) + [(f'How do I get a free estimate in {city}?', 'Fill in the request form on my website, or call or text (656) 231-1836. Photos help me give you a more accurate estimate. I usually get back to you within a few hours.')]
     ld = biz(city)
@@ -880,7 +909,7 @@ def loc_page(l):
   <div class="section-wrap sp-hero-inner">
     <div>
       <div class="sp-crumbs"><a href="/">Home</a> <span>›</span> Handyman in {esc(city)}</div>
-      <h1 class="sp-h1">Handyman in <em>{esc(city)}, FL</em></h1>
+      <h1 class="sp-h1">{l.get('h1_html') or f'Handyman in <em>{esc(city)}, FL</em>'}</h1>
       <p class="sp-lead">{esc(l["intro"])}</p>
       <div class="sp-actions">
         <a class="btn-cta" href="/#home">Get a free estimate</a>
@@ -913,6 +942,7 @@ def loc_page(l):
     <div class="sp-related">{cards}</div>
   </div>
 </section>
+{hoods_block(l)}
 {loc_photos(ex, city)}
 {zeph_block(l)}
 {guides_block(ex.get('guides', ['rotted-window-sill-siding-trim-repair-tampa-bay','how-to-find-a-handyman-wesley-chapel','deck-repair-or-replace-florida']), 'Helpful <em>guides</em>', 'Before you call')}
@@ -928,7 +958,7 @@ def loc_page(l):
       <h2 class="section-title">Also serving <em>nearby</em></h2>
       <p class="sp-p">Based in Wesley Chapel, I also work in:</p>
       <div class="area-chips">{near}</div>
-      <p class="sp-p">Not sure I cover your address? Call or text {PHONE_DISPLAY} and I will let you know.</p>
+      {hub_link}<p class="sp-p">Not sure I cover your address? Call or text {PHONE_DISPLAY} and I will let you know.</p>
     </div>
   </div>
 </section>

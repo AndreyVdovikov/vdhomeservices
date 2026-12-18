@@ -22,6 +22,7 @@ GUIDE_LINKS = {
 
 # service -> guides
 SERVICE_GUIDES = {
+ 'carpentry': [G_ACCENT, G_ROT, G_DECK],
  'tv-shelf-mounting': [G_TV, G_MEDIA, G_ACCENT],
  'media-accent-walls': [G_MEDIA, G_ACCENT, G_TV],
  'deck-repair': [G_DECK, G_HIRE],
