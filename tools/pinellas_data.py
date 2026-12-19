@@ -88,3 +88,22 @@ CITIES = [
       [('When should I book hurricane shutters?', 'Before the season. Hurricane season runs June 1 to November 30, and booking early gives you more choice.'), ('Do you serve Clearwater?', 'Yes. Call or text (656) 231-1836 with your address and I will confirm the schedule.')]),
  ]),
 ]
+
+# SEO: strengthen the St. Petersburg hurricane shutter page ("St. Pete" is how people search for it)
+for _c in CITIES:
+    if _c['LOC'] != 'st-petersburg':
+        continue
+    for _d in _c['PAGES']:
+        if _d['slug'] != 'hurricane-shutters':
+            continue
+        _d['title'] = 'Hurricane Shutter Installation | St. Pete & St. Petersburg FL'
+        _d['desc'] = 'Hurricane shutter installation in St. Pete and St. Petersburg, FL: custom-fit, measured and mounted before storm season. Free estimate: (656) 231-1836.'
+        _d['h1'] = 'Hurricane Shutter Installation in <em>St. Pete (St. Petersburg), FL</em>'
+        _d['paras'] = _d['paras'] + [
+            'Before any shutter goes up I look at the wall it is fastened to. Block, stucco and wood walls each need different anchors, and rotted wood around a window frame has to be repaired first or the shutter has nothing solid to hold. If I find soft wood, I tell you and can fix it in the same visit.']
+        _d['cards'] = _d['cards'] + [('🪵', 'Rot fixed first', 'Soft wood around windows and doors repaired before shutters are fastened to it.')]
+        _d['links'] = _d['links'] + [('/posts/hurricane-shutter-installation/', 'Project: hurricane shutter installation')]
+        _d['faq'] = _d['faq'] + [
+            ('What do you check before installing hurricane shutters?', 'I measure each opening, check that it is square and look at the wall and frame around it, including any rot or damage. Then I choose anchors that suit the wall and confirm the plan with you.'),
+            ('Can you install shutters on block, stucco or wood walls?', 'Yes. The wall type decides the anchors and the method, and I check it before I quote so there are no surprises on installation day.'),
+            ('Can you repair rotted wood around my windows before the shutters go on?', 'Yes. Rotted frames and trim can be repaired in the same visit, so the shutters are fastened to solid material.')]

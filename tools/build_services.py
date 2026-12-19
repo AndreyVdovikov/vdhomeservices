@@ -13,7 +13,8 @@ import realtors_data as RD
 import calc_data as CD
 import zeph_data as ZD
 import pinellas_data as PL
-SETS = [(ZD.LOC, ZD.CITY, ZD.PAGES)] + [(c['LOC'], c['CITY'], c['PAGES']) for c in PL.CITIES]
+import local_pages_data as LP
+SETS = [(ZD.LOC, ZD.CITY, ZD.PAGES)] + [(c['LOC'], c['CITY'], c['PAGES']) for c in PL.CITIES] + [(c['LOC'], c['CITY'], c['PAGES']) for c in LP.CITIES]
 SET = {s[0]: s for s in SETS}
 import projects_data as PD
 import media_data as MD
@@ -86,11 +87,12 @@ S = [
  dict(slug='wood-rot-repair', name='Wood Rot & Damage Repair', short='Wood Rot Repair', h1='Wood Rot & Damage Repair', icon='wood.svg', gallery_h='Wood rot <em>repair in action</em>', yt=('FTCnNPlhF4U','Wood rot repair in Wesley Chapel, FL','Watch rotted wood repaired start to finish'), photo=('deck-repair-wesley-chapel.jpg','Before and after repair of rotted wooden steps and railing'),
   desc="Rotted or damaged wood repair in Wesley Chapel, FL: trim, door and window frames, posts and steps. Andrew Handyman Services repairs it before it spreads.",
   lead="Florida humidity and summer rain are hard on wood. I repair or replace rotted and damaged wooden elements inside and outside your home before the damage spreads.",
-  bullets=["Rotted trim, fascia boards and exterior siding sections","Door frames, jambs and window casings","Porch posts, railings and wooden steps","Wood filler and hardener for small damaged areas","Full board replacement where repair is not enough","Primed and painted to match so the repair is protected"],
-  faq=[("Do you repair or replace rotted wood?","Small damaged spots can often be repaired. When the wood is too far gone I replace the board. I show you what I find and explain which option makes sense."),
+  bullets=["Rotted window sills repaired or replaced, in Tampa, Wesley Chapel and nearby","Rotted trim, fascia boards and exterior siding sections","Door frames, jambs and window casings","Porch posts, railings and wooden steps","Wood filler and hardener for small damaged areas","Full board replacement where repair is not enough","Primed and painted to match so the repair is protected"],
+  faq=[("Can you repair a rotted window sill?","Yes. I cut out the rotted part, repair or replace the sill, seal it and paint it, and I check why water got in so the rot does not come back. I do rotted window sill repair in Tampa, Wesley Chapel and around Tampa Bay."),
+       ("Do you repair or replace rotted wood?","Small damaged spots can often be repaired. When the wood is too far gone I replace the board. I show you what I find and explain which option makes sense."),
        ("Why does wood rot so quickly in Florida?","Constant humidity, heavy summer rain and unprotected end grain let moisture into the wood. Proper sealing and paint after the repair is what stops it from coming back."),
        ("Can you repair damage on my deck or stairs?","Yes. Rotted deck boards, stair treads and railings are common repairs. Larger structural work may need a permit and I will tell you upfront.")],
-  related=['deck-repair','fence-repair','painting']),
+  related=['siding-repair','deck-repair','fence-repair','painting']),
  dict(slug='painting', name='Interior & Exterior Painting', short='Painting', h1='Interior & Exterior Painting', icon='painting.svg', photo=('black-front-door-painted-craftsman-six-lite-with-smart-lock-wesley-chapel.jpg','Front door painted black with a six-lite craftsman design and a smart lock in Wesley Chapel'), photo_cap='A front door painted black in Wesley Chapel', yt=('ynG0QwQ6WQ0','Painting a porch ceiling in Wesley Chapel, FL','Watch a porch ceiling painted start to finish'), gallery_h='Porch ceiling <em>painting</em>',
   desc="Interior and exterior painting in Wesley Chapel, FL: walls, ceilings, trim and doors with crisp lines and careful prep. Free estimates from Andrew Handyman Services.",
   lead="Walls, ceilings, trim and exteriors painted with careful prep, crisp lines and a clean finish. I paint homes and rooms for customers in Wesley Chapel and nearby neighborhoods.",
@@ -147,8 +149,10 @@ S = [
   desc="Picture and mirror hanging in Wesley Chapel, FL: gallery walls laid out and leveled, heavy mirrors and large art anchored to the wall. Free estimate from Andrew Handyman Services.",
   lead="Pictures, mirrors, canvases and gallery walls hung level, centered and secure, on drywall, brick, block and tile. Moving in or redecorating in Wesley Chapel? Send me a photo of the wall for a free estimate.",
   bullets=["Pictures, frames and canvases of any size, hung level and at the right height","Gallery walls planned first, then hung, so the spacing looks right","Heavy mirrors and large art anchored with the correct hardware for the wall","Shadow boxes, wall clocks, wreaths, picture ledges and wall decor","Hanging on drywall, brick, block and tile","Old hooks and nails removed, small nail holes patched on request","Move-in day: the whole house done in one visit"],
-  more_tag="Picture hanging", more=("Planned first, <em>then drilled</em>",[("📐","Layout before holes","For a gallery wall I plan the arrangement on the floor or with paper templates, so the first nail goes in the right place and not the third."),("🪞","Heavy mirrors","A big mirror can weigh far more than it looks. I use anchors rated for the weight and the wall, not a nail and hope."),("🧱","Brick, block and tile","Not every wall is drywall. I use the right bit and anchor for each surface so nothing cracks or pulls out."),("🏠","Move-in day","New house, empty walls. Give me the list and I hang everything in one visit: art, mirrors, shelves and more.")]),
-  faq=[("How much does it cost to hang pictures?","Estimates are free. The price depends on how many pieces there are, how big and heavy they are and what the wall is made of. Text me a photo at (656) 231-1836 and I will give you a clear number."),
+  more_tag="Picture hanging", more=("Heavy mirrors <em>and wall mounting</em>",[("🪞","Heavy mirrors anchored right","Bathroom mirrors, large wall mirrors and heavy framed floor-style mirrors are mounted into studs where possible, or with anchors rated for the weight in drywall, block and plaster."),("🛡️","Secured so they do not fall","A heavy mirror on the wrong hardware comes down eventually. I match the fasteners to the weight and the wall, and level it so it hangs straight."),("📐","Layout before holes","For a gallery wall I plan the arrangement on the floor or with paper templates, so the first nail goes in the right place and not the third."),("🪞","Heavy mirrors","A big mirror can weigh far more than it looks. I use anchors rated for the weight and the wall, not a nail and hope."),("🧱","Brick, block and tile","Not every wall is drywall. I use the right bit and anchor for each surface so nothing cracks or pulls out."),("🏠","Move-in day","New house, empty walls. Give me the list and I hang everything in one visit: art, mirrors, shelves and more.")]),
+  faq=[("How do you hang a heavy mirror on drywall?","I look for studs first and fasten into them when the position works. When it does not, I use anchors rated for the mirror's weight, mark the position with a level and hang it so it sits flat and secure. If a wall is not suitable, I tell you before I drill."),
+       ("Can you hang a large bathroom mirror?","Yes. I check the wall behind the mirror, use the right hardware for tile, drywall or moisture-prone walls and set it level and centered over the vanity."),
+       ("How much does it cost to hang pictures?","Estimates are free. The price depends on how many pieces there are, how big and heavy they are and what the wall is made of. Text me a photo at (656) 231-1836 and I will give you a clear number."),
        ("Can you hang a heavy mirror?","Yes. I check the wall, pick anchors rated for the weight and hang it level. If a wall is not a good place for something that heavy, I tell you before I drill."),
        ("Can you plan a gallery wall for me?","Yes. We choose the layout together, I mark it out and then hang everything level with even spacing. If you already have a picture in mind, I can follow it."),
        ("Will you fill the old nail holes?","Small nail holes can be patched when I remove old hangers. If you want paint matched, I can do that too through my drywall and painting services."),
@@ -219,8 +223,10 @@ S = [
   desc="Appliance repair in Wesley Chapel, FL: dishwashers, garbage disposals, microwaves, ovens, refrigerators, washers and dryers repaired or replaced. Free estimate.",
   lead="Dishwasher not draining, disposal humming, oven not heating or a fridge that stopped making ice? I repair and replace household appliances for homes in Wesley Chapel, Land O' Lakes, Zephyrhills and nearby. Call or text for a free estimate.",
   bullets=["Dishwasher repair: not draining, not cleaning, leaking door, won't start","Dishwasher replacement: old unit out, new one in on the existing connections","Garbage disposal replacement and jams, leaks and humming units fixed","Over-the-range and built-in microwave repair and installation","Ovens, ranges and cooktops: burners, bake and broil elements, igniters, doors and knobs","Refrigerators: ice makers, door seals, fans, thermostats and drain problems","Washers and dryers: belts, pumps, door latches, hookups and dryer vents","Range hoods and vent fans installed or replaced","Honest advice when a repair is not worth it and replacement makes more sense"],
-  more_tag="Appliance repair", more=("Fix it or replace it, <em>honestly</em>",[("🔍","Find the problem first","I check what is actually wrong before I quote a part, so you do not pay for guesses."),("💲","Repair or replace?","If a 15-year-old dishwasher needs a pump and a control board, I tell you a new one may cost about the same and last longer."),("🔄","New appliance installed","Bought a new dishwasher, disposal, microwave or range? I take out the old one, install the new one and haul the old unit away on request."),("🏷️","Most major brands","Whirlpool, GE, Samsung, LG, Frigidaire, Maytag, KitchenAid, Bosch and other common household brands.")]),
-  faq=[("How much does appliance repair cost?","Estimates are free. The price depends on the appliance, the problem and the part needed. Text a photo or a short video of the problem and the model number to (656) 231-1836 and I will tell you what to expect."),
+  more_tag="Appliance repair", more=("Fix it or replace it, <em>honestly</em>",[("🔍","Find the problem first","I check what is actually wrong before I quote a part, so you do not pay for guesses."),("💲","Repair or replace?","If a 15-year-old dishwasher needs a pump and a control board, I tell you a new one may cost about the same and last longer."),("🍽️","Dishwasher repair and installation","Dishwasher not draining, not cleaning, leaking or not starting? I diagnose it and repair it, or install a new one on the existing water, drain and power hookups, level it and test for leaks."),("🔄","New appliance installed","Bought a new dishwasher, disposal, microwave or range? I take out the old one, install the new one and haul the old unit away on request."),("🏷️","Most major brands","Whirlpool, GE, Samsung, LG, Frigidaire, Maytag, KitchenAid, Bosch and other common household brands.")]),
+  faq=[("Why is my dishwasher not draining?","Common causes are a clogged filter or drain hose, a blocked garbage disposal connection or a failed drain pump. I check them in that order and tell you what the fix costs before I do it."),
+       ("Is it worth repairing an old dishwasher?","It depends on the age and the part. A clogged drain or a worn door seal is a cheap repair. If the pump and control board are both failing on an old unit, a new dishwasher may make more sense, and I tell you honestly which is better."),
+       ("How much does appliance repair cost?","Estimates are free. The price depends on the appliance, the problem and the part needed. Text a photo or a short video of the problem and the model number to (656) 231-1836 and I will tell you what to expect."),
        ("Can you replace my garbage disposal?","Yes. I remove the old disposal and install the new one on the existing sink drain and power connection, then test it for leaks. If there is no outlet or switch under the sink, a licensed electrician needs to add it first."),
        ("Do you install new dishwashers?","Yes. I take out the old dishwasher and install the new one on the existing water, drain and power hookups, level it and check for leaks."),
        ("Do you repair refrigerators that are not cooling?","Many cooling problems are caused by a failed fan, a thermostat, a defrost part or dirty coils, and those I can fix. Refrigerant (sealed system) work requires EPA certification, so if the problem is there I tell you honestly and point you to the right specialist."),
@@ -278,6 +284,40 @@ S = [
        ("Can you repair rotted wood around windows and doors?","Yes. I cut out the rotted section, replace it with new wood or PVC, then seal and paint it. I also check why the wood rotted so the problem does not come back."),
        ("How do I get a carpentry estimate?","Estimates are free. Send a photo and rough measurements through the form or text (656) 231-1836, and I will give you a clear number before I start.")],
   related=['baseboard-molding-trim','wood-rot-repair','media-accent-walls','deck-repair']),
+ dict(slug='siding-repair', name='Siding Repair', short='Siding Repair', h1='Rotten Siding Repair & Replacement', icon='wood.svg', photo=None,
+  gallery_h='Exterior <em>trim repair</em>', gallery_r='4/3', gallery=[('torn-vinyl-trim-by-window-before-repair-wesley-chapel.jpg','Torn vinyl trim by a window before repair','Before: Damaged Trim'),('vinyl-trim-by-window-after-repair-wesley-chapel.jpg','Vinyl trim by a window after repair','After: Trim Repaired'),('deck-repair-wesley-chapel.jpg','Before and after repair of rotted wooden steps and railing','Rotted Wood Repaired')],
+  desc="Stop moisture damage fast. Siding rot repair, board replacement, caulking and exterior wood repair in Odessa, Wesley Chapel, Riverview, Lutz and Tampa Bay.",
+  lead="Soft, swollen or rotted siding repaired before water gets into the wall. I cut out the damage, replace boards or panels, seal the joints and paint to match, in Wesley Chapel, Odessa, Lutz, Riverview and Tampa Bay. Send a photo for a free estimate.",
+  bullets=["Rotted wood siding boards cut out and replaced","Swollen or damaged fiber cement (Hardie) boards repaired or replaced","Damaged joints, corner boards and trim around windows and doors","Gaps and cracked caulk sealed so water stays out","Rot at the bottom of the wall, near the ground and around roof edges","Soffit and fascia wood repaired where it meets the siding","New material primed and painted to match the house","The source of the moisture checked, so the repair lasts"],
+  more_tag="Siding repair", more=("How I repair <em>rotten siding</em>",[("🔍","Find all the damage","I probe the wood and check around the soft spot. Rot usually goes further than what you can see, so I find the edge before I cut."),("🪚","Cut back to sound material","Rotted siding is removed back to solid wood, and I look at the wall behind it before I close it up."),("🛡️","Seal the water out","New boards or panels go in, joints and edges are sealed and flashing and caulk gaps are fixed, so water does not get back in."),("🎨","Primed and painted","Every cut edge is sealed and the repair is painted to match, which is what makes it last in Florida weather.")]),
+  faq=[("Why does siding rot in Florida?","Constant humidity, heavy summer rain and gaps where water gets behind the boards. Siding near the ground, corners and the edges of windows and doors rots first, especially once caulk and paint wear out."),
+       ("Do I have to replace all of my siding, or can it be repaired locally?","Most of the time the damage is local and only the rotted boards or panels need to be replaced. If the damage is widespread, I tell you honestly and show you what I found."),
+       ("Can you repair damaged Hardie board or fiber cement siding?","Yes. Swollen, cracked or water-damaged fiber cement boards can be repaired or replaced, then sealed and painted. I check what caused the damage first."),
+       ("How long does a siding repair take?","A few damaged boards are often done in a day. Larger repairs take longer, and I tell you the schedule when I give you the estimate."),
+       ("How do I get a siding repair estimate?","Estimates are free. Send photos of the damage through the form or text (656) 231-1836, and I will tell you what to expect before I come out.")],
+  related=['wood-rot-repair','painting','carpentry','window-screen-repair']),
+ dict(slug='commercial-handyman', name='Commercial Handyman', short='Commercial', h1='Commercial Handyman & Facility Maintenance', icon='shelving.svg', photo=None,
+  desc="Dependable commercial handyman services for offices, retail stores, restaurants and HOAs in Wesley Chapel and Tampa Bay. Drywall, doors, fixtures and maintenance.",
+  lead="Repairs and maintenance for offices, shops, restaurants, medical offices, HOAs and rental properties in Wesley Chapel and Tampa Bay. One reliable person for the small jobs that keep a business looking and working right. Call or text for a free estimate.",
+  bullets=["Drywall repair and patching in offices and storefronts","Door repair, hardware and door closers","Shelving, signs, TVs and display mounting","Interior painting and touch-ups","Office furniture and fixture assembly","Baseboards, trim and wood repair","Ceiling tile and light fixture replacement (non-electrical work only)","Common-area repairs for HOAs and property managers"],
+  more_tag="Commercial", more=("Maintenance without <em>the runaround</em>",[("🏢","Offices and retail","Patch the wall, fix the door, hang the sign, mount the TV. Small repairs that keep a space presentable."),("🍽️","Restaurants and shops","Quick fixes to shelving, doors, trim and fixtures, scheduled so they do not get in the way of customers."),("🏘️","HOAs and properties","Common-area repairs and turnovers for HOAs, property managers and landlords. See also my page for realtors and property managers."),("🗓️","Scheduling that fits","Ask about timing, including before or after business hours, and I will tell you what I can do.")]),
+  faq=[("What kinds of businesses do you work with?","Offices, retail stores, restaurants, medical and professional offices, HOAs and rental properties in Wesley Chapel and around Tampa Bay."),
+       ("Do you do ongoing maintenance or only one-time jobs?","Both. Many customers call for a list of small repairs at once, and some keep me on call for regular upkeep. Tell me what you need and I will suggest what makes sense."),
+       ("Can you work outside business hours?","Ask me. Depending on the job I can schedule around your hours, and I tell you what is possible when we set the visit."),
+       ("Do you do electrical or plumbing work?","I handle repairs and installations that do not require a licensed electrician or plumber. If a job needs one, I tell you upfront."),
+       ("How do I get an estimate?","Estimates are free. Send a short list of what needs doing, with photos, to (656) 231-1836 or through the form, and I will give you a clear price.")],
+  related=['drywall-repair','door-installation','painting','tv-shelf-mounting']),
+ dict(slug='wallpaper-installation', name='Wallpaper Installation', short='Wallpaper', h1='Wallpaper Installation Services', icon='painting.svg', photo=None,
+  desc="Clean, bubble-free wallpaper installation and removal in Carrollwood, Odessa, Wesley Chapel and Tampa Bay. Accent walls, peel-and-stick, vinyl and traditional.",
+  lead="Wallpaper hung straight, matched and bubble-free, and old wallpaper removed. Accent walls and full rooms in Wesley Chapel, Odessa, Carrollwood and across Tampa Bay. Send a photo of the wall and the paper for a free estimate.",
+  bullets=["Accent walls and full-room wallpaper installation","Peel-and-stick wallpaper","Vinyl and non-woven wallpaper","Traditional pasted wallpaper","Old wallpaper removed and the wall repaired","Wall prep: patching, smoothing and priming","Pattern layout planned so seams and repeats line up","Clean trimming at corners, ceilings and baseboards"],
+  more_tag="Wallpaper", more=("Wallpaper that <em>stays flat</em>",[("🧱","Wall prep first","Holes patched, texture smoothed and the wall primed, so the paper sticks and lies flat."),("📐","Layout planned","The pattern is centered and the seams are placed where they will be least visible."),("🔄","Peel-and-stick or traditional","I hang peel-and-stick, vinyl and traditional pasted wallpaper, and recommend what suits the wall and how long you want it to last."),("🧽","Old paper removed","Old wallpaper taken off, the paste cleaned away and the wall repaired and ready for new paper or paint.")]),
+  faq=[("How much does wallpaper installation cost?","Estimates are free. The price depends on the wall size, the type of paper, the pattern and whether old wallpaper has to be removed. Send a photo and the wall measurements to (656) 231-1836 and I will give you a clear number."),
+       ("Can you install peel-and-stick wallpaper?","Yes. It needs a clean, smooth wall to hold well, so I prepare the surface first and then hang it straight and flat."),
+       ("Can you remove old wallpaper?","Yes. I remove the old paper and paste, repair the wall and prepare it for new wallpaper or paint."),
+       ("Do I buy the wallpaper myself?","You can choose and buy the wallpaper. Tell me the pattern and I will tell you how many rolls to get, because the pattern repeat affects how much you need."),
+       ("Do you hang wallpaper on accent walls?","Yes. A single accent wall is one of the most common jobs, and it changes a room without redoing the whole space.")],
+  related=['painting','drywall-repair','media-accent-walls']),
  dict(slug='baseboard-molding-trim', name='Baseboard, Molding & Trim', short='Baseboard & Trim', h1='Baseboard, Molding & Trim', icon='trim.svg', photo=None, gallery_h='Recent <em>baseboard jobs</em>', gallery_r='4/3', gallery=[('new-vinyl-plank-floor-bedroom-white-baseboards-wesley-chapel.jpg','New vinyl plank floor in a bedroom with white baseboards','New Baseboards, Bedroom'),('new-vinyl-plank-floor-meeting-baseboard-under-window-wesley-chapel.jpg','New vinyl plank floor meeting the baseboard under a window','Floor Meeting Baseboard')],
   desc="Baseboard, crown molding, door casing and trim installation in Wesley Chapel, FL. New trim cut, nailed, caulked and painted. Free estimate.",
   lead="Trim is what makes a room look finished. I install and replace baseboards, crown molding, door and window casing and chair rail in Wesley Chapel, Land O' Lakes, Zephyrhills and nearby, then caulk, fill and paint it. Send a photo for a free estimate.",
@@ -324,6 +364,10 @@ S = [
 ]
 # Search-snippet overrides (title / meta description) written for click-through
 TD = {
+ 'siding-repair': ("Rotten Siding Repair & Replacement | Wesley Chapel & Odessa", "Stop moisture damage fast. Siding rot repair, board replacement, caulking and exterior wood repair in Odessa, Wesley Chapel, Riverview, Lutz and Tampa Bay."),
+ 'commercial-handyman': ("Commercial Handyman Services | Offices, Retail & HOAs", "Dependable commercial handyman for offices, retail, restaurants and HOAs in Wesley Chapel and Tampa Bay. Drywall, doors, fixtures and ongoing maintenance."),
+ 'wallpaper-installation': ("Wallpaper Installation | Carrollwood, Odessa & Wesley Chapel", "Clean, bubble-free wallpaper installation and removal in Carrollwood, Odessa, Wesley Chapel and Tampa Bay. Accent walls, peel-and-stick, vinyl and traditional."),
+ 'picture-hanging': ("Picture & Mirror Hanging Services | Heavy Wall Mounting", "Professional picture and heavy mirror hanging in Wesley Chapel and Tampa Bay. Precise leveling, secure stud and drywall anchors and gallery wall installation."),
  'carpentry': ("Carpenter Handyman Wesley Chapel FL | Trim & Wood Repair", "Carpenter handyman in Wesley Chapel, FL: trim, baseboards, crown molding, shelving, wood repair and accent walls. Small and mid-size jobs. Free estimate."),
  'drywall-repair': ("Drywall Repair Wesley Chapel FL – Holes, Cracks, Water Damage", "Drywall repair in Wesley Chapel, FL: holes, cracks, water damage and texture matching, smooth and paint-ready. Free estimate: (656) 231-1836."),
  'wood-rot-repair': ("Wood Rot Repair Wesley Chapel FL – Sills, Siding, Trim, Posts", "Rotted wood repair in Wesley Chapel and Tampa Bay: window sills, siding, trim, posts and steps repaired, sealed and painted. Free estimate: (656) 231-1836."),
@@ -333,7 +377,6 @@ TD = {
  'hurricane-shutters': ("Hurricane Shutter Installation Wesley Chapel FL | Free Estimate", "Hurricane shutter installation in Wesley Chapel, FL: roll-down, accordion and motorized shutters. Get ready before storm season: (656) 231-1836."),
  'deck-repair': ("Deck Repair Wesley Chapel FL – Boards, Railings, Stairs", "Deck and porch repair in Wesley Chapel, FL: new boards, loose railings, stairs and posts, plus staining and sealing. Free estimate: (656) 231-1836."),
  'fence-repair': ("Fence Repair Wesley Chapel FL – Pickets, Posts, Gates", "Fence repair in Wesley Chapel, FL: broken pickets, leaning posts and damaged gates fixed fast. Send photos for a free estimate: (656) 231-1836."),
- 'picture-hanging': ("Picture & Mirror Hanging Service Wesley Chapel FL", "Picture, mirror and art hanging in Wesley Chapel, FL: gallery walls leveled, heavy mirrors anchored. Free estimate: call or text (656) 231-1836."),
  'furniture-assembly': ("Furniture Assembly Service Wesley Chapel FL – IKEA & More", "Furniture assembly in Wesley Chapel, FL: IKEA, Wayfair, Amazon and Costco beds, dressers and desks built right and anchored. Free estimate: (656) 231-1836."),
  'door-installation': ("Door Repair & Installation Handyman | Wesley Chapel FL", "Door repair and installation in Wesley Chapel and Tampa Bay: sticking doors, hinges, frames, locks, weatherstripping and new doors. Free estimate."),
  'christmas-light-installation': ("Christmas Light Installation Tampa Bay & Wesley Chapel FL – Install, Takedown & Storage", "Christmas light installation in Tampa Bay, Wesley Chapel, Land O' Lakes and Zephyrhills: C9 roofline lights, $7 per foot, installed, taken down in January and stored. The lights are yours."),
@@ -641,6 +684,7 @@ def page(s):
   </div>
 </section>
 
+{svc_local_block(s['slug'])}
 {guides_block(LK.SERVICE_GUIDES.get(s['slug'], []))}
 {('<section class="rl-banner"><div class="section-wrap"><b>Wondering what TV mounting costs?</b> <a href="/tv-mounting-cost-calculator/">Try the TV mounting cost calculator →</a></div></section>' if s['slug']=='tv-shelf-mounting' else '')}
 <section class="rl-banner"><div class="section-wrap"><b>Realtor, property manager or senior move agency?</b> <a href="/realtors-property-managers/">See move-in, move-out and turnover repairs →</a></div></section>
@@ -879,6 +923,15 @@ def hoods_block(l):
             '<h2 class="section-title">Wesley Chapel neighborhoods <em>we serve</em></h2>'
             '<p class="sp-p">Pick your neighborhood for local details, or send a request from anywhere in Wesley Chapel.</p>'
             f'<div class="area-chips">{chips}</div>{more}</div></div></section>')
+
+def svc_local_block(slug, post=False):
+    pages = [(loc, city, d) for loc, city, ps in SETS for d in ps if d.get('svc') == slug]
+    if not pages: return ''
+    chips = ''.join(f'<a class="area-chip about-svc" href="/locations/{loc}/{d["slug"]}/">{esc(city)}</a>' for loc, city, d in pages)
+    if post:
+        return f'<p class="sp-p">Local pages: <span class="area-chips">{chips}</span></p>'
+    return ('<section class="sp-sec"><div class="section-wrap"><div class="reveal"><div class="section-tag">Local pages</div>'
+            f'<h2 class="section-title">Find it <em>in your city</em></h2><div class="area-chips">{chips}</div></div></div></section>')
 
 def loc_page(l):
     url = f'{DOMAIN}/locations/{l["slug"]}/'
@@ -1199,6 +1252,7 @@ def post_page(pr):
     <article class="post">
       {pgal}{paras}
       <p><a href="/services/{pr['service']}/">More about {esc(pr['svc_name'])} →</a></p>
+      {svc_local_block(pr['service'], True)}
       <h2>Quick question</h2>
       {faq}
       <p>This project was also posted on my <a href="{PD.GBP}" target="_blank" rel="noopener">Google Business Profile</a>.</p>

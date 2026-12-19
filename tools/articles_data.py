@@ -433,6 +433,7 @@ ARTICLES.append(dict(
  ],
  body='''
 <p class="post-lead">Soft wood around a window is one of the most common things I am called for in Tampa Bay homes. A sill that crumbles under a thumb, siding that bubbles at the bottom, trim that has gone dark and spongy: all of it is usually water, and all of it gets worse the longer it waits. This guide shows how to check how far the damage goes, what can be repaired, what has to be replaced, and how to make sure the new wood does not rot the same way.</p>
+<p>Need it fixed? See my <a href="/services/siding-repair/">rotten siding repair</a> and <a href="/services/wood-rot-repair/">wood rot repair</a> pages, including rotted window sill repair in Tampa and across Tampa Bay.</p>
 
 <div class="post-toc" role="navigation" aria-label="In this guide"><b>In this guide</b>{toc}</div>
 

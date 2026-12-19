@@ -1,0 +1,67 @@
+# -*- coding: utf-8 -*-
+# City + service landing pages added for local search demand (same page shape as pinellas_data.py).
+# Each city: LOC (matches a slug in locations_data.LOCS), CITY (display name), PAGES (list of dicts).
+
+def _contact(city):
+    return ('How do I get a free estimate in %s?' % city, 'Call or text (656) 231-1836 or send the request form with a photo of the job. I will tell you what to expect before I schedule anything.')
+
+CITIES = [
+ dict(LOC='wesley-chapel', CITY='Wesley Chapel', PAGES=[
+  dict(slug='drywall-repair', svc='drywall-repair',
+   title='Drywall Repair in Wesley Chapel, FL | Andrew Handyman',
+   desc='Drywall repair in Wesley Chapel, FL: holes, cracks, water damage and texture matching, finished and paint-ready. Free estimate: (656) 231-1836.',
+   h1='Drywall Repair in <em>Wesley Chapel, FL</em>',
+   lead='Holes, cracks, popped nails and water-damaged drywall repaired in Wesley Chapel homes, then smoothed, textured to match and ready for paint.',
+   tag='Drywall repair', h2='Walls that look <em>like nothing happened</em>',
+   paras=["Most drywall damage in Wesley Chapel comes from a few predictable things: doorknob holes, anchors left behind after a TV or shelf comes down, cracks from settling and the occasional leak. I cut out what is damaged, patch it, tape, mud and sand it smooth and match the texture around it so the repair does not show.",
+          "If the cause is water, I look for the source first. A patch over a wet wall only hides the problem, so I tell you what I find before I close anything up. When you want the wall finished, I can prime and paint it too, so you do not have to call a second person."],
+   cards=[('🕳️','Holes and cracks','Small dings to large holes patched, taped and sanded smooth.'),('🎨','Texture matched','Knockdown, orange peel or smooth, blended into the wall around it.'),('💧','Water damage checked','The cause is found first, then the damaged section is replaced.')],
+   links=[('/services/drywall-repair/','Drywall repair'),('/services/painting/','Interior & exterior painting'),('/locations/wesley-chapel/','Handyman in Wesley Chapel')],
+   faq=[('How much does drywall repair cost in Wesley Chapel?','Estimates are free. The price depends on the size and number of repairs, the texture and whether painting is included. Text a photo of the damage to (656) 231-1836 and I will give you a clear number.'),
+        ('Can you match the wall texture?','Yes. I match the existing texture, such as knockdown or orange peel, and blend the patch so it disappears once painted.'),
+        _contact('Wesley Chapel')]),
+  dict(slug='siding-repair', svc='siding-repair',
+   title='Siding Rot Repair in Wesley Chapel, FL | Andrew Handyman',
+   desc='Siding rot repair in Wesley Chapel, FL: rotted boards cut out, replaced, sealed and painted. Stop moisture damage early. Free estimate: (656) 231-1836.',
+   h1='Siding Rot Repair in <em>Wesley Chapel, FL</em>',
+   lead='Soft, swollen or rotted siding repaired in Wesley Chapel before moisture gets into the wall. Damaged sections are replaced, sealed and painted to match.',
+   tag='Siding repair', h2='Fix the rot, <em>then keep the water out</em>',
+   paras=["Wesley Chapel summers bring heavy rain and constant humidity, and siding takes the hit around windows, doors, corners and the bottom of the wall. Rot usually starts small: a soft spot, peeling paint or a swollen board. Caught early, it is a local repair instead of a bigger job.",
+          "I cut the damaged section back to sound material, check what is behind it, replace the board or panel and seal the joints. Then it is primed and painted so the repair is protected. If water keeps getting in from a gap or bad caulk, I fix that too, or the rot comes back."],
+   cards=[('🔍','Damage found first','Soft areas checked so the whole problem is repaired, not just what you can see.'),('🪚','Local repair','Only the damaged boards or panels are replaced, not the whole wall.'),('🎨','Sealed and painted','Joints sealed and new material painted so it holds up in Florida weather.')],
+   links=[('/services/siding-repair/','Siding repair'),('/services/wood-rot-repair/','Wood rot & damage repair'),('/guides/rotted-window-sill-siding-trim-repair-tampa-bay/','Guide: rotted sills, siding & trim'),('/locations/wesley-chapel/','Handyman in Wesley Chapel')],
+   faq=[('Do I need to replace all my siding if some of it is rotted?','Usually not. If the rot is local, the damaged boards or panels can be replaced and the rest left alone. I tell you honestly if the damage is widespread.'),
+        ('How much does siding rot repair cost in Wesley Chapel?','Estimates are free. The price depends on how much is damaged, the type of siding and what is behind it. Text photos to (656) 231-1836 and I will tell you what to expect.'),
+        _contact('Wesley Chapel')]),
+ ]),
+ dict(LOC='odessa', CITY='Odessa', PAGES=[
+  dict(slug='siding-repair', svc='siding-repair',
+   title='Rotten Siding Repair in Odessa, FL | Andrew Handyman',
+   desc='Rotten siding repair in Odessa, FL: rot cut out, boards replaced, sealed and painted. Siding rot repair for Odessa homes. Free estimate: (656) 231-1836.',
+   h1='Rotten Siding Repair in <em>Odessa, FL</em>',
+   lead='Rotted, swollen or soft siding repaired on Odessa homes: damaged sections replaced, sealed and painted so the problem does not come back.',
+   tag='Siding repair', h2='Siding rot repair <em>for Odessa homes</em>',
+   paras=["Odessa has many established homes with wood and fiber cement siding, and years of humidity and summer rain take a toll. The common trouble spots are the bottom courses, corners, and the areas around windows, doors and roof edges, where water sits or runs.",
+          "I remove the rotted material back to solid wood, check the wall behind it, install new boards or panels and seal the joints and edges. Then I prime and paint it so it is protected and blends in. If the rot started because of a gap, bad caulk or a splash-back problem, I point it out and fix it so you are not repairing the same spot next year."],
+   cards=[('🏡','Wood and fiber cement','Rotted wood siding and swollen or damaged fiber cement boards repaired.'),('🪚','Only what is damaged','Local repairs instead of replacing the whole wall.'),('🛡️','Sealed against water','Joints, corners and edges sealed so moisture stays out.')],
+   links=[('/services/siding-repair/','Siding repair'),('/services/wood-rot-repair/','Wood rot & damage repair'),('/locations/odessa/','Handyman in Odessa'),('/guides/rotted-window-sill-siding-trim-repair-tampa-bay/','Guide: rotted sills, siding & trim')],
+   faq=[('Can rotten siding be repaired instead of replaced?','Often, yes. If the rot is limited to some boards or panels, I replace only those and seal and paint them. I show you what I find so you can decide.'),
+        ('Why does siding rot in Odessa?','Constant humidity, heavy rain and gaps where water gets behind the siding. Siding near the ground, corners and window edges rots first, especially if caulk and paint have worn out.'),
+        _contact('Odessa')]),
+ ]),
+ dict(LOC='carrollwood', CITY='Carrollwood', PAGES=[
+  dict(slug='wallpaper-installation', svc='wallpaper-installation',
+   title='Wallpaper Installation in Carrollwood, FL | Andrew Handyman',
+   desc='Wallpaper installation in Carrollwood, FL: peel-and-stick, vinyl and traditional wallpaper hung clean and bubble-free, plus removal. Free estimate.',
+   h1='Wallpaper Installation in <em>Carrollwood, FL</em>',
+   lead='Wallpaper installer for Carrollwood homes: accent walls, peel-and-stick, vinyl and traditional wallpaper hung straight, matched and bubble-free, and old wallpaper removed.',
+   tag='Wallpaper installation', h2='Straight seams, <em>clean corners</em>',
+   paras=["Wallpaper only looks good if the wall under it is right. I check the wall, patch and smooth it, prime where needed and plan the layout so the pattern is centered and the seams land in the least visible places. Then I hang the paper, trim it clean at the corners and edges and smooth out bubbles.",
+          "I hang accent walls and full rooms, in peel-and-stick, vinyl and traditional paper. If there is old wallpaper on the wall, I can remove it and prepare the wall before the new paper goes up. Send a photo of the wall and the paper you have in mind and I will give you a clear estimate."],
+   cards=[('📐','Layout first','Pattern centered and planned before the first strip goes up.'),('🧱','Wall prepared','Patched, smoothed and primed so the paper sticks and lies flat.'),('✂️','Clean finish','Tight seams, trimmed corners and no bubbles.')],
+   links=[('/services/wallpaper-installation/','Wallpaper installation'),('/services/painting/','Interior painting'),('/services/drywall-repair/','Drywall repair'),('/locations/carrollwood/','Handyman in Carrollwood')],
+   faq=[('Do you install peel-and-stick wallpaper?','Yes. Peel-and-stick, vinyl and traditional pasted wallpaper. Peel-and-stick still needs a clean, smooth wall to hold well, and I prepare the surface first.'),
+        ('Can you remove old wallpaper?','Yes. I remove it, clean off the paste, repair the wall and prepare it for new paper or paint.'),
+        _contact('Carrollwood')]),
+ ]),
+]
