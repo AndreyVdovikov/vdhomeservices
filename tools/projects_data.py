@@ -1,6 +1,19 @@
 # "Posts" section: project updates from the Google Business Profile, rewritten for the site.
 GBP = 'https://www.google.com/maps?cid=9147118600077160401'
 PROJECTS = [
+
+ dict(slug='overhead-garage-storage-rack-installation',
+ photos=[('overhead-garage-storage-rack-installed-ceiling-wesley-chapel.jpg','Overhead garage storage rack installed on the ceiling in a Wesley Chapel garage','An overhead rack installed and ready for boxes.'),('overhead-garage-storage-rack-ceiling-brackets-angle-view-wesley-chapel.jpg','Ceiling brackets of an overhead garage storage rack seen from an angle','Brackets lag-bolted into the ceiling joists.')], date='2026-12-20', service='garage-closet-shelving', svc_name='Garage & Closet Shelving',
+  title='Overhead Garage Storage Rack Installation: What It Really Takes',
+  desc="Installing an overhead garage storage rack takes 2-3 hours: assembly, finding the ceiling joists and hanging it level. A Wesley Chapel handyman explains.",
+  paras=["At first glance, an overhead garage storage rack looks like a simple job. Bolt four brackets to the ceiling, drop in the platform, done. I thought so too, until I started installing them.",
+         "In reality, one rack takes me about 2-3 hours. First it has to be assembled: uprights, frames, wire decks and a whole bag of bolts. Then you have to find the ceiling joists, because that's the only thing it can be anchored to. Drywall won't hold that kind of weight, and this rack is going to carry boxes, a Christmas tree and everything else that didn't fit in the house.",
+         "The joists were the trickiest part. The only way I got everything straight was with a laser level and several stud finders. One stud finder says one thing, another says something else, and a couple of times the drill went into empty space. I had to patch those extra holes in the ceiling afterward.",
+         "Then you drill, drive long lag screws straight into the joists so the whole thing holds solid, and hang the rack on the hooks. The frame has to be perfectly level, otherwise over time everything slowly slides to one side.",
+         "But it's worth it: the car fits in the garage again, and the boxes aren't piled up along the walls anymore.",
+         "If you need overhead garage storage in the Tampa Bay area, reach out. I'll help you pick the right model, assemble it, find the joists and hang it level and secure. [Pricing and details on the garage storage page](/services/garage-closet-shelving/)."],
+  faq=[("Can an overhead garage rack be mounted into drywall?","No. Drywall will not hold that weight. The rack has to be anchored with long lag screws into the ceiling joists."),
+       ("How long does it take to install an overhead garage storage rack?","About 2-3 hours per rack, including assembling it, finding the joists and hanging it level.")]),
  dict(slug='kitchen-island-slat-accent-panels',
  photos=[('black-slat-kitchen-island-panels-concept-illustration.jpg','Concept illustration of black slat accent panels on a kitchen island with a marble countertop','Design concept (illustration) of black slat panels on a kitchen island')], date='2026-11-07', service='media-accent-walls', svc_name='Media & Accent Walls',
   title='Black Slat Accent Panels on a Kitchen Island in Wesley Chapel',

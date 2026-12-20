@@ -2,7 +2,7 @@
 """Generates /services/<slug>/index.html pages, shared nav/footer snippets and sitemap.xml.
 Run from the repo root:  python3 tools/build_services.py
 """
-import os, sys, json, html
+import os, sys, json, html, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from locations_data import LOCS, EXTRA as LOC_EXTRA
 import blog_data as BL
@@ -1222,7 +1222,7 @@ def article_page(a):
 
 def post_page(pr):
     url = f'{DOMAIN}/posts/{pr["slug"]}/'
-    paras = ''.join(f'<p>{esc(x)}</p>' for x in pr['paras'])
+    paras = ''.join('<p>' + re.sub(r'\[([^\]]+)\]\((/[^)\s]*)\)', r'<a href="\2">\1</a>', esc(x)) + '</p>' for x in pr['paras'])
     faq = ''.join(f'<details class="sp-q"><summary>{esc(q)}</summary><p>{esc(a)}</p></details>' for q,a in pr['faq'])
     others = ''.join(f'<li><a href="/posts/{o["slug"]}/">{esc(o["title"])}</a></li>' for o in PD.PROJECTS if o['slug'] != pr['slug'])
     art = {"@context":"https://schema.org","@type":"BlogPosting","headline":pr['title'],"description":pr['desc'],"datePublished":pr['date'],"dateModified":pr['date'],
