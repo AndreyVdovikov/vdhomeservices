@@ -933,6 +933,19 @@ def svc_local_block(slug, post=False):
     return ('<section class="sp-sec"><div class="section-wrap"><div class="reveal"><div class="section-tag">Local pages</div>'
             f'<h2 class="section-title">Find it <em>in your city</em></h2><div class="area-chips">{chips}</div></div></div></section>')
 
+KEY_CITIES = ['wesley-chapel','zephyrhills','dade-city','land-o-lakes']
+def key_cities_block():
+    chips = ''.join(f'<a class="area-chip about-svc" href="/locations/{c}/">Handyman in {esc(next(x["city"] for x in LOCS if x["slug"]==c))}</a>' for c in KEY_CITIES)
+    return ('<section class="sp-sec"><div class="section-wrap"><div class="section-tag">Service area</div>'
+            f'<h2 class="section-title">Handyman help <em>near you</em></h2><div class="area-chips">{chips}</div></div></section>\n')
+
+def with_cities(h):
+    # put the block just before the final call to action (or the end of <main>)
+    mark = '<section class="cta-wrap">' if '<section class="cta-wrap">' in h else '</main>'
+    a, m, b = h.rpartition(mark)
+    if not m: raise SystemExit('with_cities: no insertion point')
+    return a + key_cities_block() + m + b
+
 def loc_page(l):
     url = f'{DOMAIN}/locations/{l["slug"]}/'
     city = l['city']
@@ -2163,17 +2176,17 @@ def main():
     for s in S:
         d = os.path.join('services', s['slug'])
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(page(s))
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(with_cities(page(s)))
     for l in LOCS:
         d = os.path.join('locations', l['slug']); os.makedirs(d, exist_ok=True)
         open(os.path.join(d,'index.html'),'w',encoding='utf-8').write(loc_page(l))
     os.makedirs('about', exist_ok=True)
     open('about/index.html','w',encoding='utf-8').write(about_page())
     os.makedirs('guides/'+GD.SLUG, exist_ok=True)
-    open('guides/'+GD.SLUG+'/index.html','w',encoding='utf-8').write(guide_page())
+    open('guides/'+GD.SLUG+'/index.html','w',encoding='utf-8').write(with_cities(guide_page()))
     for a in AD.ARTICLES:
         os.makedirs('guides/'+a['slug'], exist_ok=True)
-        open('guides/'+a['slug']+'/index.html','w',encoding='utf-8').write(article_page(a))
+        open('guides/'+a['slug']+'/index.html','w',encoding='utf-8').write(with_cities(article_page(a)))
     os.makedirs('blog', exist_ok=True)
     open('blog/index.html','w',encoding='utf-8').write(blog_page())
     os.makedirs('gift/redeem', exist_ok=True)
@@ -2204,6 +2217,7 @@ def main():
     import re as _re, html as _html
     _LM = {f'{DOMAIN}/guides/{a["slug"]}/': a['date'] for a in AD.ARTICLES}
     _LM.update({f'{DOMAIN}/posts/{p["slug"]}/': p['date'] for p in PD.PROJECTS})
+    _LM.update({f'{DOMAIN}/locations/{c}/': '2026-12-24' for c in ('zephyrhills','dade-city','land-o-lakes')})
     def _imgs(u):
         path = u.replace(DOMAIN, '').strip('/')
         f = os.path.join(path, 'index.html') if path else 'index.html'
