@@ -2217,7 +2217,7 @@ def main():
     import re as _re, html as _html
     _LM = {f'{DOMAIN}/guides/{a["slug"]}/': a['date'] for a in AD.ARTICLES}
     _LM.update({f'{DOMAIN}/posts/{p["slug"]}/': p['date'] for p in PD.PROJECTS})
-    _LM.update({f'{DOMAIN}/locations/{c}/': '2026-12-24' for c in ('zephyrhills','dade-city','land-o-lakes')})
+    _LM.update({f'{DOMAIN}/locations/{c}/': '2026-12-24' for c in ('zephyrhills','dade-city','land-o-lakes','wesley-chapel/wallpaper-installation')})
     def _imgs(u):
         path = u.replace(DOMAIN, '').strip('/')
         f = os.path.join(path, 'index.html') if path else 'index.html'
