@@ -605,5 +605,76 @@ ARTICLES.append(dict(
 import cms_articles
 cms_articles.load(ARTICLES)
 
+ARTICLES.append(dict(
+ slug='pool-cage-lanai-screen-repair-florida',
+ title="Pool Cage Screen Repair: How to Replace a Torn Lanai Panel in Florida",
+ h1="Pool cage and lanai <em>screen repair</em>: how to replace a torn panel",
+ desc="How to fix a torn or popped pool cage or lanai screen in Florida: what you can do yourself, how to pick the right spline and mesh, how to replace one panel, and when to call an enclosure company.",
+ lead="A torn or popped screen usually does not mean a new pool cage. Here is how to tell what is wrong, how to replace one low panel yourself, and which parts of the job are better left alone.",
+ date='2026-12-24',
+ hero='wall-mounted-tv-screened-lanai-florida-wesley-chapel.jpg',
+ hero_alt='Screened lanai with a paver floor and a wall-mounted TV at a Florida home in Wesley Chapel',
+ service='window-screen-repair',
+ toc=[('wrong','What went wrong'),('parts','Which panels you can do'),('spline','Spline: round or flat'),('mesh','Which mesh to buy'),('replace','Replacing one panel'),('mistakes','Where it goes wrong'),('permit','Permits and pool safety'),('care','Making it last'),('call','When to call someone'),('faq','FAQ')],
+ faq=[
+  ("Can I replace one pool cage screen panel without redoing the whole cage?","Yes. Each panel is held in its own section of the frame, so one torn panel can be replaced while the rest stay as they are. The new mesh may look a little darker or cleaner than the old panels around it until it weathers."),
+  ("What size spline does a pool cage use?","There is no single size. Some frames take round spline and many newer cages take flat spline, and the thickness depends on the groove. Pull out a few inches of the old spline and take it to the store to match it."),
+  ("Can I just push the old spline back in?","If the screen is not torn and the spline is still soft, a popped corner can often be rolled back in. If the spline is hard, cracked or shrunken, use new spline, because the old piece will come out again."),
+  ("What is the best screen for a lanai in Florida?","Standard 18x14 fiberglass mesh suits most panels. A finer 20x20 mesh helps with no-see-ums but lets less air through, and a tougher polyester mesh makes sense on low panels if you have a dog or a cat."),
+  ("Do I need a permit to rescreen a pool cage in Pasco County?","Pasco County lists re-screening among the jobs that do not need a building permit, but that list does not apply in special flood hazard areas. Work on the frame is a different matter. Other counties have their own rules, so check with your building department first."),
+  ("Do you repair pool cage and lanai screens?","I repair small lanai screen panels, sections and screen doors. Roof panels, a whole-cage rescreen and frame repairs belong to a screen enclosure company, and I will tell you if that is what you need. Text a photo to (656) 231-1836 for a free estimate."),
+ ],
+ body='''
+<p class="post-lead">You walk out with your coffee and one panel of the lanai is flapping in the breeze. Maybe it was the storm, maybe the dog, maybe ten years of Florida sun. Either way the mosquitoes have already found it. The good news is that a single low panel is a reasonable weekend job, and even if you would rather not do it yourself, it helps to know what you are looking at.</p>
+<p>If you just want it fixed, here is my <a href="/services/window-screen-repair/">screen repair</a> page. Otherwise, read on.</p>
+
+<div class="post-toc" role="navigation" aria-label="In this guide"><b>In this guide</b>{toc}</div>
+
+<h2 id="wrong">What went wrong</h2>
+<p>Look at the edge of the panel before you look at the hole. The screen is not glued or stapled to the frame. It is pressed into a groove in the aluminum and held there by a rubbery cord called spline. When the cord dries out in the sun, it shrinks and lets go, and the screen comes loose along one side even though the mesh is still in one piece. That is a popped panel, and it is the easiest repair of all: if the mesh is still sound, you can roll it back in with new spline.</p>
+<p>A tear is different. A small hole can be patched for a while, but a rip that runs toward the frame will keep growing, so the panel needs new mesh. Then press the screen gently with a finger in a few places. If it feels brittle, or if several panels have gone at once, the sun has worn out the whole batch, and replacing them one at a time turns into a hobby.</p>
+<p>Finally, check the frame. Bent beams, loose posts, rusted-through screws or a slack cable mean the problem is bigger than the screen, and new mesh will not fix it.</p>
+
+<h2 id="parts">Which panels you can do</h2>
+<p>A lanai is the covered patio attached to the house, and a pool cage is the tall aluminum enclosure with a screen roof. The panels work the same way in both. What changes is how far you can fall. A low wall panel that you can reach from the ground or a short stepladder is fair game for a careful homeowner, and so is the screen door.</p>
+<p>Roof panels are not. The mesh will not hold a person, the beams are not a walkway, and there is concrete or water underneath. Never stand or kneel on the roof of a cage to reach a panel. That work belongs to a screen enclosure company with the right equipment.</p>
+
+[[fig pool-cage-screen-panel-parts-diagram.png | Diagram of a Florida pool cage showing roof panels, wall panels, the kick plate and the screen door | The parts of a typical pool cage. Yours may have more beams or no kick plate, but the idea is the same.]]
+
+<h2 id="spline">Spline: round or flat</h2>
+<p>This is the part that sends people back to the store. Window screens use round spline, and so do many older enclosures. Many newer Florida pool cages use flat spline, and the two do not swap. Even within round spline there are several thicknesses, and only one of them will sit properly in your groove. Too thin and the panel pops out in the first good wind. Too thick and you will fight it for an hour and may tear the new mesh.</p>
+<p>So do not guess from the internet. Pull out a few inches of the old spline, put it in your pocket and match it at the store. Old spline shrinks, so if you are stuck between two sizes, try a short piece of each in the groove before you cut any screen.</p>
+
+[[fig screen-spline-round-flat-frame-groove-diagram.png | Diagram comparing round spline and flat spline holding a screen in the frame groove | A cut through the frame. The spline wedges the screen into the groove, which is why its shape and size matter so much.]]
+
+<h2 id="mesh">Which mesh to buy</h2>
+<p>For most panels, the standard 18x14 fiberglass mesh is the right answer. The numbers are the count of threads per inch in each direction. If you live near a pond, a lake or a wetland and the no-see-ums walk straight through your screen, look at 20x20 mesh. It is finer and stops more of them, but it also slows the breeze and is a little darker to look through. If a dog or a cat is the reason you are reading this, put a tougher pet-resistant polyester mesh in the low panels and leave the rest alone.</p>
+<p>Do not fill a whole cage with a much denser material, such as heavy shade fabric, without asking an enclosure company first. Wind passes through ordinary screen. The less it can pass through, the harder it pushes on the frame.</p>
+
+<h2 id="replace">Replacing one panel</h2>
+<p>You need mesh, matching spline, a spline roller, a sharp utility knife, a small flat screwdriver or an awl, and ideally a second pair of hands. Pick a calm day, because a loose sheet of screen in the wind is a sail.</p>
+<p>Start in a corner. Lift the end of the old spline with the screwdriver and pull it out slowly along all four sides, then take the old mesh down. Clean the groove with a stiff brush. Dirt, algae and crumbs of old rubber are enough to keep new spline from seating.</p>
+<p>Cut the new piece two or three inches bigger than the opening on every side. Hold it over the opening with the weave running square to the frame, and tape or clamp the top so it hangs straight. Roll the spline into the top groove first, then work down the sides, and finish at the bottom. Keep the mesh smooth with your free hand as you go, but do not stretch it. Pressing the spline in tightens the screen by itself. Push the corners in with the screwdriver, gently, since that is where mesh usually gets cut.</p>
+<p>When all four sides are in, look at the panel from a few steps back. If there is a wave in it, pull that side out and roll it again now, while it is easy. Then trim the extra mesh with a new blade, running it along the outside edge of the groove and angling it toward the frame, away from the spline.</p>
+
+<h2 id="mistakes">Where it goes wrong</h2>
+<p>Most failed panels come down to a few habits. People reuse dried-out spline because it still looks fine. They pull the mesh drum-tight before rolling it in, and it either tears or bows a light door frame. They trim on the wrong side of the groove and slice the panel they just finished. Or they cut the mesh to the exact size of the opening and find that there is nothing left to hold on to. A little extra screen costs almost nothing. Starting over costs the afternoon.</p>
+
+<h2 id="permit">Permits and pool safety</h2>
+<p>Pasco County lists re-screening among the jobs that do not need a building permit, although that list does not apply in special flood hazard areas. Repairing or changing the aluminum frame is another story and often does need one. Rules differ from county to county, and your HOA may have an opinion about the color of the mesh, so a quick call before you start is worth it.</p>
+<p>One more thing matters far more than paperwork. In many Florida homes the cage is also the safety barrier around the pool. While a low panel or the door is out, a small child or a pet can get straight to the water. Finish the panel the same day, keep someone watching until it is closed, and do not leave a popped lower panel for next weekend. The door should close and latch by itself every time.</p>
+
+<h2 id="care">Making it last</h2>
+<p>Green film on the screen is algae, and it holds moisture against the mesh and the frame. A soft brush, mild soap and a garden hose take care of most of it. Be careful with a pressure washer, because up close it can tear the mesh or blow the spline out of the groove. Trim back branches that rub on the cage, and walk around it once before hurricane season and once after a big storm. A corner that has just started to lift takes five minutes. The same corner after a windy week is a new panel.</p>
+
+<h2 id="call">When to call someone</h2>
+<p>Call a screen enclosure company for roof panels, a two-story cage, a full rescreen, or anything wrong with the beams, posts, cables or anchors. I am a handyman, and I do not take that work.</p>
+<p>What I do repair is the smaller stuff: a torn low panel on the lanai, a screen door that drags or will not latch, a sliding screen that has jumped its track, and <a href="/services/window-screen-repair/">window screens</a> around the house. If the frame around the door is the real problem, I look at <a href="/services/door-installation/">door repair</a> too. Text me one photo of the damage and one from a few steps back, and I will tell you honestly whether it is a job for me. I am based in Wesley Chapel and work in {areas}.</p>
+<p><a class="btn-cta" href="/#home">Get a free estimate</a> <a class="btn-ghost-cta" href="sms:+16562311836">&#128172; Text a photo of the screen</a></p>
+
+<h2 id="faq">FAQ</h2>
+<div class="sp-faq">{faq}</div>
+'''))
+
 for _a in ARTICLES:
     _a['body'] = expand(_a['body'])
