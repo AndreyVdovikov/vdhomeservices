@@ -8,6 +8,7 @@ G_ATTIC = 'attic-ladder-installation-florida'
 G_HIRE = 'how-to-find-a-handyman-wesley-chapel'
 G_ROT = 'rotted-window-sill-siding-trim-repair-tampa-bay'
 G_SCREEN = 'pool-cage-lanai-screen-repair-florida'
+G_SLIDE = 'sliding-glass-door-hard-to-open-rollers-track'
 
 # guide -> (related guides, related services)
 GUIDE_LINKS = {
@@ -18,13 +19,14 @@ GUIDE_LINKS = {
  G_ROT:    ([G_DECK, G_HIRE, G_CAB], ['wood-rot-repair', 'painting', 'deck-repair']),
  G_CAB:    ([G_ACCENT, G_HIRE, G_DECK], ['cabinet-painting-renovation', 'new-kitchen-installation', 'painting']),
  G_ATTIC:  ([G_HIRE, G_DECK, G_CAB], ['drywall-repair', 'furniture-assembly', 'painting']),
- G_SCREEN: ([G_ROT, G_DECK, G_HIRE], ['window-screen-repair', 'door-installation', 'hurricane-shutters']),
+ G_SLIDE:  ([G_SCREEN, G_ROT, G_HIRE], ['door-installation', 'window-screen-repair', 'hurricane-shutters']),
+ G_SCREEN: ([G_SLIDE, G_ROT, G_HIRE], ['window-screen-repair', 'door-installation', 'hurricane-shutters']),
  G_HIRE:   ([G_MEDIA, G_TV, G_DECK], ['tv-shelf-mounting', 'picture-hanging', 'furniture-assembly']),
 }
 
 # service -> guides
 SERVICE_GUIDES = {
- 'window-screen-repair': [G_SCREEN, G_HIRE],
+ 'window-screen-repair': [G_SCREEN, G_SLIDE],
  'carpentry': [G_ACCENT, G_ROT, G_DECK],
  'tv-shelf-mounting': [G_TV, G_MEDIA, G_ACCENT],
  'media-accent-walls': [G_MEDIA, G_ACCENT, G_TV],
@@ -37,7 +39,7 @@ SERVICE_GUIDES = {
  'drywall-repair': [G_ATTIC, G_HIRE],
  'furniture-assembly': [G_HIRE, G_ATTIC],
  'picture-hanging': [G_TV, G_HIRE],
- 'door-installation': [G_SCREEN, G_HIRE],
+ 'door-installation': [G_SLIDE, G_SCREEN],
  'appliance-repair': [G_CAB, G_HIRE],
 }
 

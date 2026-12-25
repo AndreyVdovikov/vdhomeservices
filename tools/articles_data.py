@@ -680,5 +680,76 @@ ARTICLES.append(dict(
 <div class="sp-faq">{faq}</div>
 '''))
 
+ARTICLES.append(dict(
+ slug='sliding-glass-door-hard-to-open-rollers-track',
+ title="Sliding Glass Door Hard to Open? Clean the Track or Replace the Rollers",
+ h1="Sliding glass door <em>hard to open?</em> Start with the track, then the rollers",
+ desc="Why a sliding glass door gets heavy, how to clean the track, adjust the rollers and tell when sliding glass door roller replacement is needed. A plain guide for Florida homes from a local handyman.",
+ lead="If you need two hands and a shoulder to get to the patio, the door is probably not worn out. Most of the time it is dirt in the track or tired rollers underneath, and you can find out which in about half an hour.",
+ date='2026-12-24',
+ hero='new-white-sliding-glass-door-blue-siding-florida.jpg',
+ hero_alt='White sliding glass door in a blue-sided Florida home',
+ service='door-installation',
+ toc=[('why','Why it got heavy'),('clean','Clean the track first'),('adjust','Adjust the rollers'),('worn','Signs the rollers are done'),('replace','Replacing the rollers'),('track','When the track is the problem'),('keep','Keeping it easy'),('call','When to call someone'),('faq','FAQ')],
+ faq=[
+  ("Why is my sliding glass door so hard to open?","Usually the track is full of sand and dirt, or the rollers under the door are worn, rusted or set too low so the frame drags. Clean the track first, then try adjusting the rollers. If neither helps, the rollers probably need replacing."),
+  ("What is the best lubricant for a sliding glass door track?","A light coat of dry silicone spray on a clean track. Avoid grease and oily sprays, because they hold on to sand and turn into a paste that wears out the rollers."),
+  ("Can sliding glass door rollers be replaced without taking the door off?","On most doors, no. The rollers sit inside the bottom rail, so the moving panel has to come out of the frame. It is heavy, so plan on two people."),
+  ("How do I know which rollers to buy?","Take an old roller out and match it. Compare the size of the wheel, the shape and size of the housing, and whether it has one wheel or two. There are a lot of similar-looking rollers that will not fit."),
+  ("Should I replace one roller or both?","Both. A new roller next to a worn one carries more than its share, and the door will not sit level for long."),
+  ("Can you fix a sliding glass door that sticks?","I clean the track, adjust the door and replace the rollers when a matching part can be found, and I look at the lock at the same time. Text a photo of the door and the track to (656) 231-1836 for a free estimate."),
+ ],
+ body='''
+<p class="post-lead">You know the move. One hand on the handle, one on the frame, a little lift, a shove, and the door grinds open just far enough to let the dog out. People live with that for years because they assume the fix is a new door. Usually it is not. The door rides on two small sets of wheels in a metal track, and in Florida both of those spend their lives in sand, humidity and rain.</p>
+<p>If you would rather hand it to someone, here is my <a href="/services/door-installation/">door repair</a> page. If you want to try it yourself first, go in this order, because each step is cheaper than the next one.</p>
+
+<div class="post-toc" role="navigation" aria-label="In this guide"><b>In this guide</b>{toc}</div>
+
+<h2 id="why">Why it got heavy</h2>
+<p>There are three usual reasons. Sand, pet hair and dust collect in the track and the rollers have to climb over all of it. The rollers themselves wear flat, rust or seize, so they slide instead of rolling. Or the door has dropped a little on its adjustment screws and the metal frame is dragging along the track. All three feel the same from the handle, which is why it pays to start with the easy one.</p>
+
+<h2 id="clean">Clean the track first</h2>
+<p>Open the door all the way and look down. The worst of it is always in the corners and along the edges, where a broom never reaches. Vacuum out the loose dirt, then go over the track with an old toothbrush and warm water with a little dish soap. Packed grime comes up with a plastic putty knife. Wipe it dry, slide the door the other way, and do the half that was hidden underneath.</p>
+
+[[fig dirt-in-sliding-glass-door-track-corner.jpg | Dark dirt packed into the corner of a sliding glass door track next to a wood-look floor | The rest of this track looks clean. The dark clump in the corner is what the door runs into.]]
+
+<p>While you are down there, look for the small slots on the outside edge of the frame. Those are weep holes, and they let rainwater drain out of the track. If they are plugged, water sits in there with the rollers after every storm. Clear them with a toothpick or a piece of wire.</p>
+<p>When everything is dry, put a light coat of dry silicone spray on the track and slide the door back and forth a few times. Skip the grease and the oily sprays. They feel wonderful for a week, and then they collect sand and turn into grinding paste.</p>
+
+<h2 id="adjust">Adjust the rollers</h2>
+<p>If the track is clean and the door still drags, check its height. Near the bottom of the moving panel, at each end, there is usually a small hole, sometimes with a plastic plug in it. Behind it is a screw that raises or lowers that corner of the door.</p>
+
+[[fig sliding-glass-door-roller-adjustment-screw-diagram.png | Diagram of the bottom of a sliding glass door showing two rollers, the track and an adjustment screw at each end | Two rollers carry the whole door. Each end has its own adjustment screw.]]
+
+<p>Turn one screw a quarter turn and watch which way the corner moves, since not every door works in the same direction. Take the weight off by having someone lift the panel slightly with a flat bar while you turn. You are looking for the lowest height at which the frame no longer rubs. Then close the door slowly and look at the gap between its edge and the side of the frame. If the gap is the same at the top and the bottom, the door is level. If not, adjust one end until it is. This is also the fix for a lock that suddenly stopped lining up.</p>
+
+<h2 id="worn">Signs the rollers are done</h2>
+<p>Adjustment only helps rollers that still roll. If the door is level, the track is clean, and it still grinds, thumps once with every turn of the wheel, or moves in jerks, the wheels are worn. Rust-colored dust in a track you just cleaned is another giveaway, and so is an adjustment screw that turns without moving anything. At that point no amount of spray will bring it back.</p>
+
+<h2 id="replace">Replacing the rollers</h2>
+<p>The rollers are cheap and take a couple of screws. The hard part is the door. A glass panel can weigh well over a hundred pounds, it is awkward to hold, and wide or impact-rated panels are heavier still. This is a two-person job at the very least. Wear gloves and closed shoes, keep children and pets in another room, and do not start it an hour before a storm or late in the evening, because you will have an open hole in the house until it is done.</p>
+<p>Take the screen door out of the way first. Turn both adjustment screws until the rollers pull up into the door as far as they go. Many doors also have a small block or a couple of screws in the top track that stop the panel from being lifted out, which is a security feature, so look for that and remove it. Then, with one person on each side, lift the panel straight up into the top track, swing the bottom toward you, and bring it down. Set it on edge on something soft and lean it securely, or lay it on well-padded sawhorses with support in the middle. Never leave it balanced.</p>
+<p>Take out one old roller and match it before you buy anything. The wheel size, the housing and the number of wheels all have to agree, and there are dozens that look almost right. If you have a choice, stainless steel lasts better in our humidity than plain steel. Replace both sides at once. Put the panel back top first, lower it onto the track, set the height the way you did above, and put the anti-lift block back. People forget that last part, and without it the door can be lifted out from the outside.</p>
+
+<h2 id="track">When the track is the problem</h2>
+<p>Run a finger along the raised rail the wheels ride on. It should be smooth. If old rollers have been grinding on it for years, it will have flat spots, dents or a groove, and brand new wheels will drop into the same rough places. A shallow dent can sometimes be straightened. A rail that is worn along its length can often be covered with a stainless steel cap that gives the wheels a new surface.</p>
+<p>Then there are doors that are simply finished. If the frame is bent or pulling away from the wall, the bottom track is corroded through, or the wood under it is soft, new rollers are money spent on the wrong thing.</p>
+
+[[fig old-sliding-glass-door-damaged-frame-track-florida.jpg | Old sliding glass door with a damaged frame, loose trim and a worn bottom track on a blue house | An old door I looked at in April 2026. With the side of the frame coming apart and the bottom track in this shape, rollers would not have saved it.]]
+
+<p>Replacing the whole door is a different kind of job. In many places, Pasco County included, a new exterior door needs a building permit, so ask about that before anyone orders anything.</p>
+
+<h2 id="keep">Keeping it easy</h2>
+<p>Vacuum the track once a month, more often if you have a dog, a pool or a sandy yard. Wash it and spray it two or three times a year. Clear the weep holes before the summer rains. And when the door starts to feel a little heavy, deal with it then. A door that is forced for a year wears out the track along with the rollers, and the track is the expensive half.</p>
+
+<h2 id="call">When to call someone</h2>
+<p>Call if you do not have a strong second person, if the panel is very wide or impact glass, or if the door has already jumped off the track. Cracked glass and foggy double panes belong to a glass company.</p>
+<p>I clean and adjust sliding and patio doors, replace the rollers when a matching part can be found, and check the lock and the <a href="/services/window-screen-repair/">screen door</a> while I am there. If the door is past saving, I will say so instead of selling you rollers. If it is the screen on your lanai that is giving you trouble, I wrote a separate guide on <a href="/guides/pool-cage-lanai-screen-repair-florida/">replacing a torn lanai panel</a>. Text me a photo of the whole door and a close-up of the track. I am based in Wesley Chapel and work in {areas}.</p>
+<p><a class="btn-cta" href="/#home">Get a free estimate</a> <a class="btn-ghost-cta" href="sms:+16562311836">&#128172; Text a photo of the door</a></p>
+
+<h2 id="faq">FAQ</h2>
+<div class="sp-faq">{faq}</div>
+'''))
+
 for _a in ARTICLES:
     _a['body'] = expand(_a['body'])
