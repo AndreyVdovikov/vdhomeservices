@@ -612,8 +612,8 @@ ARTICLES.append(dict(
  desc="How to fix a torn or popped pool cage or lanai screen in Florida: what you can do yourself, how to pick the right spline and mesh, how to replace one panel, and when to call an enclosure company.",
  lead="A torn or popped screen usually does not mean a new pool cage. Here is how to tell what is wrong, how to replace one low panel yourself, and which parts of the job are better left alone.",
  date='2026-12-24',
- hero='wall-mounted-tv-screened-lanai-florida-wesley-chapel.jpg',
- hero_alt='Screened lanai with a paver floor and a wall-mounted TV at a Florida home in Wesley Chapel',
+ hero='pool-cage-screen-panels-beside-pool-florida.jpg',
+ hero_alt='Pool cage with tall screen panels and a screen door beside a swimming pool at a Florida home',
  service='window-screen-repair',
  toc=[('wrong','What went wrong'),('parts','Which panels you can do'),('spline','Spline: round or flat'),('mesh','Which mesh to buy'),('replace','Replacing one panel'),('mistakes','Where it goes wrong'),('permit','Permits and pool safety'),('care','Making it last'),('call','When to call someone'),('faq','FAQ')],
  faq=[
@@ -655,6 +655,8 @@ ARTICLES.append(dict(
 <p>You need mesh, matching spline, a spline roller, a sharp utility knife, a small flat screwdriver or an awl, and ideally a second pair of hands. Pick a calm day, because a loose sheet of screen in the wind is a sail.</p>
 <p>Start in a corner. Lift the end of the old spline with the screwdriver and pull it out slowly along all four sides, then take the old mesh down. Clean the groove with a stiff brush. Dirt, algae and crumbs of old rubber are enough to keep new spline from seating.</p>
 <p>Cut the new piece two or three inches bigger than the opening on every side. Hold it over the opening with the weave running square to the frame, and tape or clamp the top so it hangs straight. Roll the spline into the top groove first, then work down the sides, and finish at the bottom. Keep the mesh smooth with your free hand as you go, but do not stretch it. Pressing the spline in tightens the screen by itself. Push the corners in with the screwdriver, gently, since that is where mesh usually gets cut.</p>
+[[fig pool-cage-low-screen-panel-new-mesh-roll.jpg | Low pool cage screen panel with a roll of screen mesh lying along the bottom of the frame | A roll of mesh by a low panel, from one of my jobs in April 2025. Panels at this height are the ones you can reach safely.]]
+
 <p>When all four sides are in, look at the panel from a few steps back. If there is a wave in it, pull that side out and roll it again now, while it is easy. Then trim the extra mesh with a new blade, running it along the outside edge of the groove and angling it toward the frame, away from the spline.</p>
 
 <h2 id="mistakes">Where it goes wrong</h2>
@@ -663,6 +665,8 @@ ARTICLES.append(dict(
 <h2 id="permit">Permits and pool safety</h2>
 <p>Pasco County lists re-screening among the jobs that do not need a building permit, although that list does not apply in special flood hazard areas. Repairing or changing the aluminum frame is another story and often does need one. Rules differ from county to county, and your HOA may have an opinion about the color of the mesh, so a quick call before you start is worth it.</p>
 <p>One more thing matters far more than paperwork. In many Florida homes the cage is also the safety barrier around the pool. While a low panel or the door is out, a small child or a pet can get straight to the water. Finish the panel the same day, keep someone watching until it is closed, and do not leave a popped lower panel for next weekend. The door should close and latch by itself every time.</p>
+
+[[fig pool-cage-screen-door-pool-enclosure-florida.jpg | Screen door of a pool cage with a swimming pool behind it at a Florida home | The screen door is part of the barrier around the pool, so the latch matters as much as the mesh.]]
 
 <h2 id="care">Making it last</h2>
 <p>Green film on the screen is algae, and it holds moisture against the mesh and the frame. A soft brush, mild soap and a garden hose take care of most of it. Be careful with a pressure washer, because up close it can tear the mesh or blow the spline out of the groove. Trim back branches that rub on the cage, and walk around it once before hurricane season and once after a big storm. A corner that has just started to lift takes five minutes. The same corner after a windy week is a new panel.</p>
