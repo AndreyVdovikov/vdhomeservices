@@ -753,17 +753,18 @@ ARTICLES.append(dict(
 
 ARTICLES.append(dict(
  slug='how-to-patch-a-hole-in-drywall',
- title="How to Patch a Hole in Drywall After Removing an Alarm or Outlet",
- h1="How to patch a hole in drywall <em>after an old alarm, outlet or wall plate</em>",
- desc="How to patch a hole in drywall, small or large: clean the edges, fit a piece, back it with wood, tape, mud, texture and match the paint with a small sample jar. A guide from a local handyman.",
- lead="Take an old alarm keypad off the wall and you are left with a neat rectangular hole and a ring of the wrong color. Here is how I close one so that nobody asks what used to be there.",
+ title="The Alarm Is Gone, the Holes Aren't: How to Patch a Hole in Drywall",
+ h1="The alarm is gone, <em>the holes aren't</em>",
+ desc="How to patch a hole in drywall, small or large, after an old alarm, ADT panel, outlet or TV mount comes off the wall. Backing, mud, texture and matching the paint color, from a local handyman.",
+ lead="Take an old alarm keypad off the wall and you are left with a neat rectangular hole and a ring of the wrong color. Here is how to patch a hole in drywall so that nobody asks what used to be there.",
  date='2026-12-28',
  hero='drywall-hole-after-removing-old-alarm-keypad.jpg',
  hero_alt='Rectangular hole in a dark green drywall wall above a light switch after an old wall device was removed',
  service='drywall-repair',
- toc=[('remove','Take off the old device'),('clean','Clean up the hole'),('small','Patching a small hole'),('large','Patching a large hole'),('mud','Which compound to use'),('sand','Sanding and texture'),('paint','Matching the paint'),('stucco','If the hole is outside'),('call','When to call someone'),('faq','FAQ')],
+ toc=[('remove','Take off the old device'),('adt','Removing an ADT or other alarm panel'),('clean','Clean up the hole'),('small','Patching a small hole'),('large','Patching a large hole'),('screws','Screw, anchor and TV mount holes'),('mud','Which compound to use'),('sand','Sanding and texture'),('paint','Matching the paint color'),('stucco','If the hole is outside'),('call','When to call someone'),('faq','FAQ')],
  faq=[
   ("How do you patch a hole in drywall where an outlet or alarm keypad was?","Make sure there is no live wiring in the opening, clean the edges, cut a piece of drywall that fits closely, fix it in place, cover the seams with tape and compound, then sand, texture, prime and paint. If house wiring has to stay in the box, use a blank cover plate instead of a patch."),
+  ("How do I remove an ADT panel from the wall?","Cancel the monitoring or have the system put in test mode, disarm it, unplug the transformer and disconnect the backup battery. Then take the panel off its bracket, disconnect the wires and unscrew the bracket. Before you patch the hole, check that your smoke detectors do not depend on that system."),
   ("What size hole can I fix with just mesh and compound?","Nail holes need only filler. A hole up to a few inches across can be closed with a small piece of drywall or a self-adhesive mesh patch and compound. Anything larger should have wood behind it so the patch cannot flex."),
   ("Should I use regular joint compound or the fast-setting kind?","Both work. Regular premixed compound is easy to sand but usually needs a day between coats. Fast-setting compound costs a little more and lets you do several coats in one visit, but it is harder to sand and will not wait for you."),
   ("How do I match the paint on my wall?","Cut a small chip of the painted surface from the wall and take it to a paint counter such as the one at Home Depot. They scan it and mix the color. A small sample jar is normally enough for a few patches."),
@@ -772,16 +773,22 @@ ARTICLES.append(dict(
  ],
  body='''
 <p class="post-lead">I recently finished a job like this. The homeowners had an old alarm system they wanted gone, and once it came off the walls there were openings left by the doors, right above the light switches where everybody looks. The work was to take the old equipment down, close the holes and paint them to match. It is the same repair you need after removing an unused outlet box, a phone jack, an intercom or a thermostat that was bigger than the new one.</p>
-<p>It is not complicated work, but it goes in a certain order, and most ugly patches come from skipping a step. If you would rather hand it over, here is my <a href="/services/drywall-repair/">drywall repair</a> page. Otherwise, this is how it goes.</p>
+<p>Fixing a hole in the wall is not complicated work, but it goes in a certain order, and most ugly patches come from skipping a step. If you would rather hand it over, here is my <a href="/services/drywall-repair/">drywall repair</a> page. Otherwise, this is how it goes.</p>
 
 <div class="post-toc" role="navigation" aria-label="In this guide"><b>In this guide</b>{toc}</div>
 
 <h2 id="remove">Take off the old device</h2>
-<p>First find out what is behind it. Turn off the breaker for anything electrical and check the wires with a voltage tester before you touch them. Alarm keypads and phone jacks normally run on thin low-voltage wire. If the system is still monitored, call the alarm company first, then unplug its transformer and disconnect the backup battery so it does not start screaming at you halfway through.</p>
+<p>First find out what is behind it. Turn off the breaker for anything electrical and check the wires with a voltage tester before you touch them. Alarm keypads and phone jacks normally run on thin low-voltage wire.</p>
 
 [[fig open-wall-box-wires-after-alarm-removal.jpg | Open box in a beige wall with thin wires inside, above a white light switch | An open box with the old wires still inside. Find out what every wire is before you close anything.]]
 
 <p>Outlets are different. A box with house wiring in it must never be buried behind drywall, even if the wires are capped. Those connections have to stay reachable. Either an electrician disconnects that cable at the source and removes it from the box, or the box stays and gets a blank cover plate. A plain white plate looks a lot better than a fire inside the wall.</p>
+
+<h2 id="adt">Removing an ADT or other alarm panel</h2>
+<p>If the system is still monitored, start with the phone and not the screwdriver. Ask the alarm company to cancel the service or put the system in test mode, so nobody sends the police to your remodeling project. Ask too whether the equipment is yours or theirs, because that depends on your contract.</p>
+<p>An alarm panel has two sources of power, and people forget the second one. The first is a small transformer plugged into an outlet, often in a closet or the garage, sometimes held in place with a screw. The second is a backup battery inside the panel or the main metal box. Disarm the system, then disconnect both. If you leave the battery in, the panel can keep beeping or set off the siren while you are holding it.</p>
+<p>With the power gone, most keypads and panels lift or unscrew from a bracket on the wall, and the bracket comes off with a few more screws. Take a photo of the wires before you disconnect them. Once you are sure they belong only to the dead alarm, wrap each end in electrical tape and tuck the bundle back into the wall. Newer touchscreen panels are often wireless and leave little more than screw holes and a power wire.</p>
+<p>Check one more thing before you throw anything out. In some houses the smoke and carbon monoxide detectors are part of the alarm system and stop working along with it. If yours are, put working detectors up the same day.</p>
 
 <h2 id="clean">Clean up the hole</h2>
 <p>Pull out the empty box if it comes out without tearing up the wall. Then take a sharp utility knife and cut away everything loose: torn paper, crumbling gypsum, lifted paint around the edge. Old walls keep a few surprises here. In the photo at the top, there is a strip of somebody's old green wallpaper under the paint. Anything that peels has to go now, because compound spread over it will peel later. If the hole is ragged, cut it into a clean rectangle. It is much easier to fit a piece to straight sides.</p>
@@ -797,6 +804,10 @@ ARTICLES.append(dict(
 
 <p>Sink the screw heads just below the surface without tearing the paper. For a wide hole use two strips of wood. If the opening reaches a stud, screw into that too. Then tape and mud the seams the same way as on a small patch.</p>
 
+<h2 id="screws">Screw, anchor and TV mount holes</h2>
+<p>These are the easy ones, and most houses have dozens. For a screw hole, press the raised edge flat with the handle of your putty knife, fill it with spackle, let it dry and fill it once more, because the first pass always sinks a little. Do not try to yank a plastic anchor out. That turns a small hole into a big one. Cut off the rim or push the anchor just below the surface and fill over it.</p>
+<p>An old TV mount leaves a row of larger holes where the bolts went into the studs. The stud is right behind them, so there is nothing to back up. Fill them in two or three passes. If the mount was pulled out and tore the paper, trim the loose paper and treat it as a small patch.</p>
+
 <h2 id="mud">Which compound to use</h2>
 <p>Regular premixed joint compound is cheap, spreads nicely and sands easily. The catch is time, because each coat usually has to dry overnight, longer when it is humid. Fast-setting compound costs a little more. It comes as a powder you mix with water, and it hardens in the time printed on the bag, often 20 or 45 minutes. That lets me put on more than one coat in the same visit. Mix only what you can use, since it will harden in the bucket on schedule whether you are ready or not.</p>
 <p>Whichever you pick, two or three thin coats beat one thick one. Thick compound shrinks and cracks. Make each coat a little wider than the last, so the patch fades into the wall instead of standing out as a bump.</p>
@@ -807,7 +818,7 @@ ARTICLES.append(dict(
 <p>When it is dry, sand lightly with fine paper and check it with your hand and a flashlight held flat against the wall. The light shows every ridge you will otherwise discover after painting. Wear a dust mask. If the house was built before the 1980s, have the wall tested first, because old joint compound can contain asbestos and old paint can contain lead.</p>
 <p>Then look closely at the wall around the patch. Most Florida homes have texture, often the fine bumps called orange peel. A perfectly smooth square in the middle of a bumpy wall is as visible as the hole was. Orange peel comes in a spray can. Practice on cardboard until the bumps are the right size, then spray lightly over the patch and a little past it, and let it dry.</p>
 
-<h2 id="paint">Matching the paint</h2>
+<h2 id="paint">Matching the paint color on your wall</h2>
 <p>You do not need to remember what color it was. Cut a small chip of the painted surface, about the size of a quarter, from a spot that will be patched or covered anyway. Take it to the paint counter at Home Depot. They scan it and mix that color, and you do not have to buy a gallon. Ask for a sample, which is a small 8-ounce jar that costs a few dollars. For the few patches left by an alarm system, one jar per wall color is normally plenty.</p>
 <p>Ask them to match the shine as well as the color, since a satin spot on a flat wall catches the light. Prime the patch first, because bare compound soaks up paint and leaves a dull mark. Then use a small roller rather than a brush and feather the edges out. If the wall has faded over the years, even a good match can show, and painting that one wall from corner to corner solves it. I do that too, on the <a href="/services/painting/">painting</a> side of the job.</p>
 
