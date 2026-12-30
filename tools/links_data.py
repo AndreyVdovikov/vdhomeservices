@@ -10,6 +10,7 @@ G_ROT = 'rotted-window-sill-siding-trim-repair-tampa-bay'
 G_SCREEN = 'pool-cage-lanai-screen-repair-florida'
 G_SLIDE = 'sliding-glass-door-hard-to-open-rollers-track'
 G_DRYWALL = 'how-to-patch-a-hole-in-drywall'
+G_GIFT = 'christmas-gift-furniture-assembly'
 
 # guide -> (related guides, related services)
 GUIDE_LINKS = {
@@ -23,6 +24,7 @@ GUIDE_LINKS = {
  G_DRYWALL: ([G_TV, G_CAB, G_HIRE], ['drywall-repair', 'painting', 'tv-shelf-mounting']),
  G_SLIDE:  ([G_SCREEN, G_ROT, G_HIRE], ['door-installation', 'window-screen-repair', 'hurricane-shutters']),
  G_SCREEN: ([G_SLIDE, G_ROT, G_HIRE], ['window-screen-repair', 'door-installation', 'hurricane-shutters']),
+ G_GIFT:   ([G_TV, G_DRYWALL, G_HIRE], ['furniture-assembly', 'picture-hanging', 'tv-shelf-mounting']),
  G_HIRE:   ([G_MEDIA, G_TV, G_DECK], ['tv-shelf-mounting', 'picture-hanging', 'furniture-assembly']),
 }
 
@@ -39,7 +41,7 @@ SERVICE_GUIDES = {
  'new-kitchen-installation': [G_CAB, G_HIRE],
  'painting': [G_DRYWALL, G_CAB, G_ROT],
  'drywall-repair': [G_DRYWALL, G_ATTIC, G_HIRE],
- 'furniture-assembly': [G_HIRE, G_ATTIC],
+ 'furniture-assembly': [G_GIFT, G_HIRE, G_ATTIC],
  'picture-hanging': [G_TV, G_HIRE],
  'door-installation': [G_SLIDE, G_SCREEN],
  'appliance-repair': [G_CAB, G_HIRE],
@@ -50,6 +52,6 @@ POST_GUIDES = {
  'media-wall-fireplace-shelving-led': [G_MEDIA, G_ACCENT],
  'kitchen-island-slat-accent-panels': [G_ACCENT, G_CAB],
  'built-in-wood-shelving-led': [G_MEDIA, G_ACCENT],
- 'move-in-furniture-assembly': [G_HIRE, G_TV],
+ 'move-in-furniture-assembly': [G_GIFT, G_HIRE],
  'hurricane-shutter-installation': [G_HIRE, G_DECK],
 }

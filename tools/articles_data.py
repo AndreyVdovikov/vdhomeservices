@@ -836,5 +836,68 @@ ARTICLES.append(dict(
 <div class="sp-faq">{faq}</div>
 '''))
 
+ARTICLES.append(dict(
+ slug='christmas-gift-furniture-assembly',
+ title="Christmas Gift Still in the Box? Furniture Assembly After the Holidays",
+ h1="Christmas gift <em>still in the box?</em>",
+ desc="A desk, gaming chair, bed or dresser came for Christmas and nobody has opened the instructions. What to check first, where assembly goes wrong, and when to hand it to a handyman in Wesley Chapel.",
+ lead="The wrapping paper is gone, the tree is on its way out, and one big flat box is still leaning against the wall. Here is how to get it built, whether you do it yourself or call me.",
+ date='2026-12-29',
+ hero='assembled-black-desk-hutch-shelves-led-lights-wesley-chapel.jpg',
+ hero_alt='Assembled black desk with upper shelves, side drawers and purple LED lighting in a bedroom',
+ service='furniture-assembly',
+ toc=[('room','A desk, a chair and a repeat customer'),('box','Before you open every bag'),('desk','Building a desk with shelves'),('chair','Putting together a gaming chair'),('anchor','Anchor the tall pieces'),('call','When to hand it over'),('faq','FAQ')],
+ faq=[
+  ("How much does furniture assembly cost?","Most pieces run $60 to $100 each, depending on the size and how complicated they are. Text a photo of the box or a link to the item to (656) 231-1836 and I will give you a free estimate."),
+  ("Can you assemble several gifts in one visit?","Yes, and it usually makes more sense that way. Send me the whole list, and I will plan enough time to build everything in one trip."),
+  ("What if a part is missing from the box?","Do not throw the box away. Find the part number in the instructions and contact the seller or the manufacturer. Many of them will send the part. I check the parts before I start, so you find out early and not at the last step."),
+  ("Do I need to be home, and what should I prepare?","Someone should be there to let me in and show me where the piece goes. Leave the boxes closed if you can, in the room where the furniture will stay, with some clear floor next to them."),
+ ],
+ body='''
+<p class="post-lead">Every year it goes the same way. Somebody gets a desk, a gaming chair or a new bed for Christmas, everyone is happy, and then the box sits in the hallway because nobody wants to spend a day off with an Allen key. I just built two of those gifts, so this one is fresh.</p>
+
+<div class="post-toc" role="navigation" aria-label="In this guide"><b>In this guide</b>{toc}</div>
+
+<h2 id="room">A desk, a chair and a repeat customer</h2>
+<p>About a month ago a father hired me to put together a bed and a bookshelf for his daughter. This time he called me back for her desk and chair. The desk is the one in the photo above. It has a long shelf across the top, a raised shelf for a monitor with outlets built into it, a drawer unit on the side and a strip of LED lights. The chair is black and pink with a cat drawn on the back.</p>
+<p>He left me a review on Google afterwards, and one line in it stayed with me: &ldquo;As a father, it means a lot to have someone I can trust to help bring my daughter&rsquo;s room together.&rdquo; That is a good way to look at a box of panels and bolts.</p>
+
+<h2 id="box">Before you open every bag</h2>
+<p>Build the piece in the room where it is going to live. A desk with a hutch or a full-size bed may not fit through a bedroom door once it is together, and nobody enjoys learning that at the end. Clear some floor, open the box and lay the parts out before you put in the first screw.</p>
+
+[[fig desk-parts-unpacked-laid-out-before-assembly-wesley-chapel.jpg | Desk parts unpacked and laid out on the floor before assembly | Parts from another desk I built, laid out before the first screw goes in.]]
+
+<p>Then count everything against the list in the instructions. It is boring, and it saves the day more often than any tool. If a panel is cracked or a bag of bolts is missing, it is much better to know now than when half the frame is standing. Sort the screws by length too. Two that look the same can differ by a few millimeters, and the longer one is the one that comes out through the front of your new desk.</p>
+
+<h2 id="desk">Building a desk with shelves</h2>
+<p>The most common mistake is tightening every bolt as you go. Put them all in by hand first and leave them a little loose. When the whole frame is standing and square, go around and tighten them. If you lock the first corner down hard, the last holes will not line up, and then people start forcing things.</p>
+[[fig assembled-black-desk-side-drawers-tall-shelf-wesley-chapel.jpg | Assembled black desk with a raised monitor shelf, tall side shelf and fabric drawers | The whole desk, standing square, with the drawers in and the lights on.]]
+
+<p>Look closely at which side of each panel is finished and which way the holes face. On a dark desk like this one it is easy to put a shelf in backwards and notice it four steps later. For the last part, use a hand screwdriver or a drill on its lowest setting, because particle board strips quickly and does not forgive you.</p>
+<p>If the desk has lights and outlets, plan the cords before you push it against the wall. Plug it into a wall outlet instead of another power strip, and keep the cord where the chair will not roll over it.</p>
+
+<h2 id="chair">Putting together a gaming chair</h2>
+<p>A chair looks like the easy one, and mostly it is. The hard part is attaching the back, since you have to hold it in place and start the bolts at the same time. A second pair of hands helps. Again, start all the bolts before you tighten any of them.</p>
+
+[[fig assembled-pink-black-gaming-chair-footrest-wesley-chapel.jpg | Assembled black and pink gaming chair with headrest pillow, lumbar pillow and footrest | The finished chair, with the cat, both pillows and a footrest that slides out from under the seat.]]
+
+<p>When it is done, sit in it, lean back, and try the height lever and the footrest. After a week or two of use, check the bolts once more. Chairs move all day, and a bolt that was tight at Christmas can work itself a little loose by the middle of January.</p>
+
+<h2 id="anchor">Anchor the tall pieces</h2>
+<p>Please do not skip this one if there are kids in the house. A dresser or a bookcase can tip over when a child climbs it or opens several drawers at once. Dressers and similar clothing storage made since September 2023 <a href="https://www.anchorit.gov/" target="_blank" rel="noopener">have to come with an anchoring kit</a>, so look for a small bag with straps or brackets before you throw the packaging out. Bookcases are not covered by that rule, but they need an anchor just as much.</p>
+<p>The strap should go into a stud. In many Florida homes the outside walls are concrete block, and there you need masonry anchors and a different drill bit. If you are not sure what is behind the paint, ask before you drill.</p>
+
+<h2 id="call">When to hand it over</h2>
+<p>If you like this kind of work, one nightstand on a quiet evening is a pleasure. A desk with a hutch, a storage bed or four boxes at once is another story, and there is no shame in giving it to someone who does it for a living.</p>
+
+[[fig assembled-l-shaped-wood-desk-monitor-risers-wesley-chapel.jpg | Assembled L-shaped wood desk with two monitor risers | An L-shaped desk from another job. Pieces this size are easier to build right where they will stand.]]
+
+<p>I do <a href="/services/furniture-assembly/">furniture assembly</a> for any brand that comes in a box, and I can <a href="/services/picture-hanging/">hang the pictures</a> or <a href="/services/tv-shelf-mounting/">mount the TV</a> on the same visit. To see a rough total for a few things together, use my <a href="/handyman-job-builder/">job builder</a>. I am based in Wesley Chapel and work in {areas}.</p>
+<p><a class="btn-cta" href="/#home">Get a free estimate</a> <a class="btn-ghost-cta" href="sms:+16562311836">&#128172; Text a photo of the box</a></p>
+
+<h2 id="faq">FAQ</h2>
+<div class="sp-faq">{faq}</div>
+'''))
+
 for _a in ARTICLES:
     _a['body'] = expand(_a['body'])
